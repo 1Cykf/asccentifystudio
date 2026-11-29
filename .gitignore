@@ -1,0 +1,7 @@
+node_modules/
+.next/
+public/assets/
+public/service/
+backups/
+verification/
+*.tsbuildinfo

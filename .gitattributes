@@ -1,0 +1,8 @@
+# Preserve original exported bytes on every platform.
+/index.html -text
+/about/** -text
+/assets/** -text
+/contact/** -text
+/pp/** -text
+/service/** -text
+/work/** -text
