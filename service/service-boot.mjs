@@ -278,7 +278,7 @@ function ServiceTemplateWrapper({ children, style }) {
             if (infoBox && legacyPattern.test(infoBox.textContent || '')) {
                 infoBox.textContent = 'Asccentify Studio';
             }
-            const contactLink = drawerFooter.querySelector('a[href^="mailto:"]');
+            const contactLink = drawerFooter.querySelector('a[href^="mailto:"], a[href^="https://mail.google.com/mail/"]');
             if (contactLink) {
                 contactLink.setAttribute('href', '/contact');
                 contactLink.removeAttribute('target');
