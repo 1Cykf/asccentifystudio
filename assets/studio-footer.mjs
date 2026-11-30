@@ -246,10 +246,10 @@ const FOOTER_CSS = `
 /* ── Top Band: Brand Identity + Direct Inquiry ── */
 .asc-footer-top {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 32px 64px;
-  padding-bottom: 48px;
+  gap: 28px 64px;
+  padding-bottom: 36px;
   border-bottom: 1px solid var(--asc-footer-subdivider);
   flex-wrap: wrap;
 }
@@ -257,13 +257,13 @@ const FOOTER_CSS = `
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
 }
 .asc-footer-logo {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   text-decoration: none;
   width: fit-content;
   transition: opacity 0.25s ease;
@@ -272,15 +272,15 @@ const FOOTER_CSS = `
   opacity: 0.85;
 }
 .asc-footer-logo img {
-  width: 48px;
-  height: 35px;
+  width: 58px;
+  height: 43px;
   object-fit: contain;
   display: block;
 }
 .asc-footer-wordmark {
   font-family: "Asccentify Wordmark", "Stack Sans Text", sans-serif;
   font-weight: 600;
-  font-size: clamp(1.45rem, 2.2vw, 2.05rem);
+  font-size: clamp(1.75rem, 2.75vw, 2.65rem);
   line-height: 1;
   letter-spacing: -0.025em;
   white-space: nowrap;
@@ -615,11 +615,22 @@ const FOOTER_CSS = `
 
 .asc-footer-location-corner {
   display: flex;
+  flex-direction: column;
   align-items: flex-end;
   justify-content: flex-end;
   align-self: end;
   text-align: right;
+  gap: 6px;
   padding-bottom: 2px;
+}
+.asc-footer-based-in {
+  margin: 0;
+  font-family: "Fragment Mono", "Fragment Mono Placeholder", monospace;
+  font-size: calc(var(--framer-root-font-size, 1rem) * 0.62);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 .asc-footer-location {
   margin: 0;
@@ -733,6 +744,7 @@ const FOOTER_CSS = `
   }
   .asc-footer-location-corner {
     grid-column: 1 / -1;
+    align-items: flex-start;
     justify-content: flex-start;
     text-align: left;
   }
@@ -761,6 +773,7 @@ const FOOTER_CSS = `
   }
   .asc-footer-location-corner {
     grid-column: 1 / -1;
+    align-items: flex-start;
     justify-content: flex-start;
     text-align: left;
   }
@@ -857,8 +870,8 @@ export function StudioFooter({ isLight = false, style = {} }) {
             h("img", {
               src: "/assets/asccentify-logo.png",
               alt: "",
-              width: 48,
-              height: 35,
+              width: 58,
+              height: 43,
               style: isLight ? { filter: "brightness(0)" } : undefined,
             }),
             h(
@@ -962,6 +975,7 @@ export function StudioFooter({ isLight = false, style = {} }) {
         h(
           "div",
           { className: "asc-footer-location-corner asc-reveal asc-reveal-4" },
+          h("p", { className: "asc-footer-based-in", style: { color: palette.muted } }, "Based in"),
           h(
             "a",
             {

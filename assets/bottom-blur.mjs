@@ -211,7 +211,13 @@ a[href*="/work/"]:hover img {
 /* Tag pills (all 6 L/M/S Dark & Light variants) - use CSS scale so it never conflicts with Framer inline transform */
 .framer-12jn2.framer-164dn13 {
   scale: 1;
+  cursor: default !important;
+  user-select: none;
+  -webkit-user-select: none;
   transition: scale 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.framer-12jn2.framer-164dn13 * {
+  cursor: default !important;
 }
 .framer-12jn2.framer-164dn13:hover {
   scale: 1.08;
