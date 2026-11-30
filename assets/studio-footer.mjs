@@ -752,8 +752,17 @@ const FOOTER_CSS = `
   display: block;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
+@keyframes asc-arrow-jump {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-6px); }
+  55% { transform: translateY(-1px); }
+  75% { transform: translateY(-4px); }
+}
+.asc-footer[data-asc-visible="true"] .asc-footer-top-arrow {
+  animation: asc-arrow-jump 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.72s 2;
+}
 .asc-footer-top-btn:hover .asc-footer-top-arrow {
-  transform: translateY(-3px);
+  animation: asc-arrow-jump 0.85s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 /* ── Responsive ── */
