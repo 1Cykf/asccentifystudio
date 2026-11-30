@@ -195,7 +195,7 @@ function FooterInner({ variant = 'Desktop / Dark' }) {
                         createElement(
                             'a',
                             { className: 'framer-text framer-styles-preset-16vh2rd', 'data-styles-preset': 'NL2KJIFkE', href: '/contact' },
-                            'Start a Project'
+                            'talk to an expert'
                         )
                     )
                 )
@@ -282,7 +282,7 @@ function ServiceTemplateWrapper({ children, style }) {
             if (contactLink) {
                 contactLink.setAttribute('href', '/contact');
                 contactLink.removeAttribute('target');
-                contactLink.textContent = 'Start a Project';
+                contactLink.textContent = 'talk to an expert';
             }
         };
         sanitizeDrawer();
