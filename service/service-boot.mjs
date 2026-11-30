@@ -3,6 +3,7 @@
  * Reuses Framer's exact Loader, SmoothScroll, TopNav, MotionConfig, DarkPageTemplate,
  * and route hydration without editing any minified .mjs files or loading legacy /about copy.
  */
+import { StudioFooter } from '/assets/studio-footer.mjs';
 import {
     C as initReactRuntime,
     F as initBrowserEnv,
@@ -244,20 +245,7 @@ function FooterInner({ variant = 'Desktop / Dark' }) {
  * Clean Footer matching framer-V3ncb with PropertyOverrides for breakpoint hydration parity.
  */
 function ServiceFooter() {
-    const layoutCtx = useContext(LayoutVariantContext);
-    const activeBreakpoint = layoutCtx?.activeVariantId ?? 'XaNPZcQ3_';
-    return createElement(
-        PropertyOverrides,
-        {
-            breakpoint: activeBreakpoint,
-            overrides: {
-                Noo2MncX7: { variant: 'Tablet / Dark' },
-                WJ11zoEze: { variant: 'Phone / Dark' },
-                xKCxEkI0_: { variant: 'Small Desktop / Dark' },
-            },
-        },
-        createElement(FooterInner, { variant: 'Desktop / Dark' })
-    );
+    return createElement(StudioFooter, { isLight: false });
 }
 
 /**
