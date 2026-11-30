@@ -6,6 +6,7 @@ export const exportedPages = {
   "/about": "about/index.html",
   "/contact": "contact/index.html",
   "/pp": "pp/index.html",
+  "/terms": "terms/index.html",
   "/service": "service/index.html",
   "/work": "work/index.html",
   "/work/bsr": "work/bsr/index.html",
