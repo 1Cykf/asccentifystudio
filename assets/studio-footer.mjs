@@ -736,32 +736,24 @@ const FOOTER_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border-radius: 8px;
-  border: 1px solid var(--asc-top-btn-border);
+  padding: 4px 0;
+  border: none;
   background: transparent;
   color: var(--asc-top-btn-fg);
   cursor: pointer;
-  transition:
-    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .asc-footer-top-btn:hover {
   color: var(--asc-top-btn-hover-fg);
-  border-color: var(--asc-top-btn-hover-border);
-  background-color: var(--asc-top-btn-hover-bg);
 }
 .asc-footer-top-arrow {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
   display: block;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .asc-footer-top-btn:hover .asc-footer-top-arrow {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 /* ── Responsive ── */
