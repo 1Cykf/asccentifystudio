@@ -581,6 +581,32 @@ const FOOTER_CSS = `
   letter-spacing: 0;
   width: fit-content;
   white-space: nowrap;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.asc-footer[data-asc-anim="true"] .asc-footer-list .asc-footer-link {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+.asc-footer[data-asc-visible="true"] .asc-footer-list .asc-footer-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+.asc-footer[data-asc-visible="true"] .asc-footer-list .asc-footer-link:nth-child(1) { transition-delay: 0.58s; }
+.asc-footer[data-asc-visible="true"] .asc-footer-list .asc-footer-link:nth-child(2) { transition-delay: 0.70s; }
+.asc-footer[data-asc-visible="true"] .asc-footer-list .asc-footer-link:nth-child(3) { transition-delay: 0.82s; }
+.asc-footer[data-asc-visible="true"] .asc-footer-list .asc-footer-link:nth-child(4) { transition-delay: 0.94s; }
+
+.asc-footer-list:hover .asc-footer-link {
+  opacity: 0.42 !important;
+  transition-delay: 0ms !important;
+  transition-duration: 0.25s !important;
+}
+.asc-footer-list .asc-footer-link:hover {
+  opacity: 1 !important;
+  transition-delay: 0ms !important;
+  transition-duration: 0.25s !important;
 }
 .asc-footer-link-text {
   display: block;
@@ -617,11 +643,17 @@ const FOOTER_CSS = `
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  justify-content: flex-end;
-  align-self: end;
+  justify-content: space-between;
+  align-self: stretch;
   text-align: right;
-  gap: 6px;
+  gap: 20px;
   padding-bottom: 2px;
+}
+.asc-footer-location-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
 }
 .asc-footer-based-in {
   margin: 0;
@@ -700,6 +732,37 @@ const FOOTER_CSS = `
 .asc-footer-legal-link {
   font-size: calc(var(--framer-root-font-size, 1rem) * 0.76);
 }
+.asc-footer-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--asc-top-btn-border);
+  background: transparent;
+  color: var(--asc-top-btn-fg);
+  cursor: pointer;
+  transition:
+    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.asc-footer-top-btn:hover {
+  color: var(--asc-top-btn-hover-fg);
+  border-color: var(--asc-top-btn-hover-border);
+  background-color: var(--asc-top-btn-hover-bg);
+}
+.asc-footer-top-arrow {
+  width: 15px;
+  height: 15px;
+  display: block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.asc-footer-top-btn:hover .asc-footer-top-arrow {
+  transform: translateY(-2px);
+}
 
 /* ── Responsive ── */
 @media (max-width: 1599.98px) and (min-width: 1200px) {
@@ -742,7 +805,8 @@ const FOOTER_CSS = `
     padding: 34px 0 38px;
     column-gap: 32px;
   }
-  .asc-footer-location-corner {
+  .asc-footer-location-corner,
+  .asc-footer-location-meta {
     grid-column: 1 / -1;
     align-items: flex-start;
     justify-content: flex-start;
@@ -771,7 +835,8 @@ const FOOTER_CSS = `
   .asc-footer-col-connect {
     grid-column: 1 / -1;
   }
-  .asc-footer-location-corner {
+  .asc-footer-location-corner,
+  .asc-footer-location-meta {
     grid-column: 1 / -1;
     align-items: flex-start;
     justify-content: flex-start;
@@ -819,6 +884,11 @@ export function StudioFooter({ isLight = false, style = {} }) {
         menuItem: "#000000",
         menuHoverBg: "rgba(0, 0, 0, 0.06)",
         menuHoverFg: "#000000",
+        topBtnFg: "#687679",
+        topBtnBorder: "rgba(0, 0, 0, 0.16)",
+        topBtnHoverFg: "#000000",
+        topBtnHoverBorder: "rgba(0, 0, 0, 0.45)",
+        topBtnHoverBg: "rgba(0, 0, 0, 0.04)",
       }
     : {
         bg: "var(--token-89b67f64-c980-4093-a59b-826aca646ff7, #000000)",
@@ -832,6 +902,11 @@ export function StudioFooter({ isLight = false, style = {} }) {
         menuItem: "var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2)",
         menuHoverBg: "rgba(201, 208, 210, 0.08)",
         menuHoverFg: "var(--token-a95c7b0f-3d02-4bfd-a1a4-044fa7647703, #ffffff)",
+        topBtnFg: "var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2)",
+        topBtnBorder: "var(--token-f73340a2-29c6-4e1e-9122-76db6b3c3c9b, rgba(201, 208, 210, 0.24))",
+        topBtnHoverFg: "var(--token-a95c7b0f-3d02-4bfd-a1a4-044fa7647703, #ffffff)",
+        topBtnHoverBorder: "rgba(255, 255, 255, 0.55)",
+        topBtnHoverBg: "rgba(201, 208, 210, 0.08)",
       };
 
   return h(
@@ -848,6 +923,11 @@ export function StudioFooter({ isLight = false, style = {} }) {
         "--asc-menu-item": palette.menuItem,
         "--asc-menu-hover-bg": palette.menuHoverBg,
         "--asc-menu-hover-fg": palette.menuHoverFg,
+        "--asc-top-btn-fg": palette.topBtnFg,
+        "--asc-top-btn-border": palette.topBtnBorder,
+        "--asc-top-btn-hover-fg": palette.topBtnHoverFg,
+        "--asc-top-btn-hover-border": palette.topBtnHoverBorder,
+        "--asc-top-btn-hover-bg": palette.topBtnHoverBg,
         color: palette.body,
         backgroundColor: palette.bg,
         ...style,
@@ -975,21 +1055,22 @@ export function StudioFooter({ isLight = false, style = {} }) {
         h(
           "div",
           { className: "asc-footer-location-corner asc-reveal asc-reveal-4" },
-          h("p", { className: "asc-footer-based-in", style: { color: palette.muted } }, "Based in"),
           h(
-            "a",
+            "button",
             {
-              className: `asc-footer-location ${isLight ? "asc-footer-location--light" : "asc-footer-location--dark"}`,
-              href: "https://www.google.com/maps/search/?api=1&query=Gurugram%2C+Haryana%2C+India",
-              target: "_blank",
-              rel: "noopener noreferrer",
-              "aria-label": "View Gurugram, India on Google Maps",
-              style: { color: palette.heading },
+              type: "button",
+              className: "asc-footer-top-btn",
+              onClick: () => {
+                if (typeof window !== "undefined") {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              },
+              "aria-label": "Back to top",
             },
             h(
               "svg",
               {
-                className: "asc-footer-compass",
+                className: "asc-footer-top-arrow",
                 viewBox: "0 0 24 24",
                 fill: "none",
                 stroke: "currentColor",
@@ -998,10 +1079,41 @@ export function StudioFooter({ isLight = false, style = {} }) {
                 strokeLinejoin: "round",
                 "aria-hidden": "true",
               },
-              h("circle", { cx: "12", cy: "12", r: "10" }),
-              h("polygon", { points: "16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" })
-            ),
-            h("span", null, "Gurugram, India")
+              h("line", { x1: "12", y1: "19", x2: "12", y2: "5" }),
+              h("polyline", { points: "5 12 12 5 19 12" })
+            )
+          ),
+          h(
+            "div",
+            { className: "asc-footer-location-meta" },
+            h("p", { className: "asc-footer-based-in", style: { color: palette.muted } }, "Based in"),
+            h(
+              "a",
+              {
+                className: `asc-footer-location ${isLight ? "asc-footer-location--light" : "asc-footer-location--dark"}`,
+                href: "https://www.google.com/maps/search/?api=1&query=Gurugram%2C+Haryana%2C+India",
+                target: "_blank",
+                rel: "noopener noreferrer",
+                "aria-label": "View Gurugram, India on Google Maps",
+                style: { color: palette.heading },
+              },
+              h(
+                "svg",
+                {
+                  className: "asc-footer-compass",
+                  viewBox: "0 0 24 24",
+                  fill: "none",
+                  stroke: "currentColor",
+                  strokeWidth: "1.8",
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round",
+                  "aria-hidden": "true",
+                },
+                h("circle", { cx: "12", cy: "12", r: "10" }),
+                h("polygon", { points: "16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" })
+              ),
+              h("span", null, "Gurugram, India")
+            )
           )
         )
       ),
