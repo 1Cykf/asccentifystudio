@@ -508,19 +508,23 @@ const FOOTER_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 0;
-  border: none;
-  background: transparent;
-  color: var(--asc-top-btn-fg);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 6px;
+  background: #ffffff;
+  color: #000000;
   cursor: pointer;
-  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .asc-footer-top-btn:hover {
-  color: var(--asc-top-btn-hover-fg);
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
 }
 .asc-footer-top-arrow {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   display: block;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
