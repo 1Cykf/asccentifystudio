@@ -15,7 +15,7 @@ const BLUR_CSS = `
 }
 #${BOTTOM_BLUR_ID} {
   bottom: 0;
-  height: 148px;
+  height: 108px;
   transition: opacity 320ms cubic-bezier(0.25, 0, 0, 1);
 }
 #${TOP_BLUR_ID} {
@@ -106,7 +106,7 @@ const BLUR_CSS = `
 
 @media (max-width: 809.98px) {
   #${BOTTOM_BLUR_ID} {
-    height: 112px;
+    height: 84px;
   }
   #${TOP_BLUR_ID} {
     height: 96px;
@@ -145,41 +145,45 @@ const BLUR_CSS = `
   width: 24px;
   height: 38px;
   border-radius: 999px;
-  border: 1.5px solid rgba(201, 208, 210, 0.55);
-  background: linear-gradient(180deg, rgba(201, 208, 210, 0.08) 0%, rgba(0, 0, 0, 0.28) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   position: relative;
-  overflow: hidden;
   display: flex;
   justify-content: center;
-  box-shadow:
-    inset 0 1px 4px rgba(255, 255, 255, 0.08),
-    0 4px 18px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(180deg, rgba(201, 208, 210, 0.04) 0%, rgba(0, 0, 0, 0.32) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
-/* Soft top-half atmospheric blur diffusion while keeping bottom crisp */
+/* Blurred top half of the pill outline */
 #${HERO_CUE_ID} .asc-cue-mouse::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: 0;
   border-radius: inherit;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 58%);
-  mask-image: linear-gradient(to bottom, black 0%, transparent 58%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 58%);
+  border: 2.2px solid rgba(201, 208, 210, 0.92);
+  filter: blur(6.5px);
+  mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 78%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 78%);
   pointer-events: none;
-  z-index: 2;
+}
+/* Crisp, intact bottom half of the pill outline */
+#${HERO_CUE_ID} .asc-cue-mouse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid rgba(201, 208, 210, 0.78);
+  mask-image: linear-gradient(to bottom, transparent 12%, rgba(0, 0, 0, 0.45) 42%, black 66%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 12%, rgba(0, 0, 0, 0.45) 42%, black 66%, black 100%);
+  pointer-events: none;
 }
 #${HERO_CUE_ID} .asc-cue-dot {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #e2e7e9;
-  box-shadow: 0 0 6px rgba(201, 208, 210, 0.5);
+  background: #e6ebed;
+  box-shadow: 0 0 6px rgba(201, 208, 210, 0.55);
   position: absolute;
   top: 8px;
-  z-index: 1;
+  z-index: 2;
   animation: asc-cue-scroll-dot 1.85s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 @keyframes asc-cue-scroll-dot {
