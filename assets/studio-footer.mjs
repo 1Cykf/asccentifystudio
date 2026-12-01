@@ -9,64 +9,6 @@ const GMAIL_BASE =
 const observedFooters = new WeakSet();
 const wiredMenus = new WeakSet();
 
-function runTypewriter(labelEl, delayMs = 0, stepMs = 55) {
-  if (!labelEl) return;
-  const fullText = labelEl.dataset.ascText || labelEl.textContent || "";
-  if (!fullText) return;
-  labelEl.dataset.ascText = fullText;
-
-  if (labelEl._ascTyping) return;
-  labelEl._ascTyping = true;
-
-  // Preserve exact width/height so nothing jumps while typing
-  labelEl.innerHTML = "";
-  const sizer = document.createElement("span");
-  sizer.style.visibility = "hidden";
-  sizer.textContent = fullText;
-
-  const live = document.createElement("span");
-  live.className = "asc-type-live";
-
-  const cursor = document.createElement("span");
-  cursor.className = "asc-type-cursor";
-  cursor.setAttribute("aria-hidden", "true");
-  cursor.textContent = "_";
-
-  live.appendChild(document.createTextNode(""));
-  live.appendChild(cursor);
-  labelEl.appendChild(sizer);
-  labelEl.appendChild(live);
-
-  let idx = 0;
-  let timer = null;
-  const textNode = live.firstChild;
-
-  const start = () => {
-    timer = setInterval(() => {
-      if (!labelEl.isConnected) {
-        clearInterval(timer);
-        labelEl._ascTyping = false;
-        return;
-      }
-      idx++;
-      textNode.nodeValue = fullText.slice(0, idx);
-      if (idx >= fullText.length) {
-        clearInterval(timer);
-        setTimeout(() => {
-          cursor.classList.add("is-done");
-          labelEl._ascTyping = false;
-        }, 320);
-      }
-    }, stepMs);
-  };
-
-  if (delayMs > 0) {
-    setTimeout(start, delayMs);
-  } else {
-    start();
-  }
-}
-
 function mountFooterReveal(footerEl) {
   if (!footerEl || observedFooters.has(footerEl)) return;
   observedFooters.add(footerEl);
@@ -80,20 +22,8 @@ function mountFooterReveal(footerEl) {
     return;
   }
 
-  const labels = Array.from(footerEl.querySelectorAll(".asc-footer-label"));
-  for (const lbl of labels) {
-    const parent = lbl.closest(".asc-footer-col, .asc-footer-inquiry");
-    if (parent && !parent._ascHoverWired) {
-      parent._ascHoverWired = true;
-      parent.addEventListener("mouseenter", () => {
-        runTypewriter(lbl, 0, 115);
-      });
-    }
-  }
-
   const triggerAll = () => {
     footerEl.setAttribute("data-asc-visible", "true");
-    labels.forEach((lbl, i) => runTypewriter(lbl, 620 + i * 240, 135));
   };
 
   const rect = footerEl.getBoundingClientRect();
@@ -497,9 +427,9 @@ const FOOTER_CSS = `
   min-width: 0;
 }
 .asc-footer-label {
-  position: relative;
   margin: 0;
   padding-bottom: 10px;
+  border-bottom: 1px solid var(--asc-footer-subdivider);
   width: fit-content;
   font-family: "Fragment Mono", "Fragment Mono Placeholder", monospace;
   font-size: calc(var(--framer-root-font-size, 1rem) * 0.78);
@@ -507,60 +437,6 @@ const FOOTER_CSS = `
   letter-spacing: 0.22em;
   line-height: 1.2;
   text-transform: uppercase;
-  transition:
-    letter-spacing 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.asc-footer-label::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 1px;
-  background-color: currentColor;
-  opacity: 0.22;
-  transform: scaleX(1);
-  transform-origin: left center;
-  transition:
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.58s,
-    opacity 0.3s ease;
-}
-.asc-footer[data-asc-anim="true"] .asc-footer-label::after {
-  transform: scaleX(0);
-}
-.asc-footer[data-asc-visible="true"] .asc-footer-label::after {
-  transform: scaleX(1);
-}
-.asc-footer-col:hover .asc-footer-label,
-.asc-footer-inquiry:hover .asc-footer-label {
-  letter-spacing: 0.28em;
-  transform: translateX(2px);
-}
-.asc-footer-col:hover .asc-footer-label::after,
-.asc-footer-inquiry:hover .asc-footer-label::after {
-  opacity: 0.75;
-}
-.asc-type-live {
-  position: absolute;
-  left: 0;
-  top: 0;
-  white-space: nowrap;
-}
-.asc-type-cursor {
-  display: inline-block;
-  margin-left: 2px;
-  opacity: 0.9;
-  animation: asc-blink 0.6s steps(2, start) infinite;
-}
-.asc-type-cursor.is-done {
-  opacity: 0;
-  animation: none;
-  transition: opacity 0.25s ease;
-}
-@keyframes asc-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
 }
 .asc-footer-list {
   display: flex;
