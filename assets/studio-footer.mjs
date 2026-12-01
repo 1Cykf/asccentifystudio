@@ -371,7 +371,7 @@ const FOOTER_CSS = `
 }
 .asc-footer-link-text {
   display: block;
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .asc-footer-link-clone {
   position: absolute;
@@ -379,7 +379,7 @@ const FOOTER_CSS = `
   top: 0;
   display: block;
   transform: translateY(105%);
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .asc-footer-link:hover .asc-footer-link-text {
   transform: translateY(-105%);

@@ -152,7 +152,7 @@ const BLUR_CSS = `
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-/* Blurred top half of the pill outline */
+/* Blurred top-left corner fading diagonally to bottom-right */
 #${HERO_CUE_ID} .asc-cue-mouse::before {
   content: "";
   position: absolute;
@@ -160,19 +160,19 @@ const BLUR_CSS = `
   border-radius: inherit;
   border: 2.2px solid rgba(201, 208, 210, 0.92);
   filter: blur(6.5px);
-  mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 78%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 78%);
+  mask-image: linear-gradient(135deg, black 0%, black 38%, transparent 78%);
+  -webkit-mask-image: linear-gradient(135deg, black 0%, black 38%, transparent 78%);
   pointer-events: none;
 }
-/* Crisp, intact bottom half of the pill outline */
+/* Crisp, intact bottom-right half of the pill outline */
 #${HERO_CUE_ID} .asc-cue-mouse::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   border: 1.5px solid rgba(201, 208, 210, 0.78);
-  mask-image: linear-gradient(to bottom, transparent 12%, rgba(0, 0, 0, 0.45) 42%, black 66%, black 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 12%, rgba(0, 0, 0, 0.45) 42%, black 66%, black 100%);
+  mask-image: linear-gradient(135deg, transparent 15%, rgba(0, 0, 0, 0.45) 45%, black 70%, black 100%);
+  -webkit-mask-image: linear-gradient(135deg, transparent 15%, rgba(0, 0, 0, 0.45) 45%, black 70%, black 100%);
   pointer-events: none;
 }
 #${HERO_CUE_ID} .asc-cue-dot {
@@ -205,8 +205,8 @@ const BLUR_CSS = `
 }
 
 /* ── Subtle site-wide micro-interactions ── */
-a[data-framer-name^="Button Light"],
-.framer-CxdoA[data-framer-name^="Button Light"] {
+a[data-framer-name^="Button Light"]:not(section[data-framer-name="CTA"] a),
+.framer-CxdoA[data-framer-name^="Button Light"]:not(section[data-framer-name="CTA"] .framer-CxdoA) {
   background-color: #ffffff !important;
 }
 a[data-framer-name*="Button"],
@@ -232,20 +232,58 @@ a[href*="/work/"]:hover img {
   transform: scale(1.035);
 }
 
-/* Tag pills (all 6 L/M/S Dark & Light variants) - use CSS scale so it never conflicts with Framer inline transform */
+/* Tag pills (all 6 L/M/S Dark & Light variants) - static, no zoom animation, arrow cursor */
 .framer-12jn2.framer-164dn13 {
-  scale: 1;
   cursor: default !important;
   user-select: none;
   -webkit-user-select: none;
-  transition: scale 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 .framer-12jn2.framer-164dn13 * {
   cursor: default !important;
 }
-.framer-12jn2.framer-164dn13:hover {
-  scale: 1.08;
-  z-index: 2;
+
+/* Services tabs: clickable & hoverable, right panel always visible with smooth left-to-right fade on switch */
+.framer-m38ia-container,
+.framer-izqykg-container,
+.framer-vlki88-container {
+  cursor: pointer !important;
+}
+.framer-m38ia-container *,
+.framer-izqykg-container *,
+.framer-vlki88-container * {
+  cursor: pointer !important;
+}
+@keyframes asc-service-fade-in {
+  0% {
+    opacity: 0.45;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.framer-1e459bh-container {
+  will-change: transform, opacity;
+}
+.framer-1e459bh-container.asc-service-fade {
+  animation: asc-service-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.framer-MMks1,
+.framer-MMks1 p,
+.framer-MMks1 svg {
+  transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.framer-v9o8i .framer-h9988v,
+.framer-v9o8i .framer-1blj26e,
+.framer-v9o8i .framer-1as13su,
+.framer-v9o8i .framer-appdev-motion {
+  gap: 32px !important;
+}
+.framer-v9o8i .framer-sfoixd,
+.framer-v9o8i .framer-1m8tsvb,
+.framer-v9o8i .framer-g3xrap {
+  gap: 10px 8px !important;
 }
 
 /* ── White editorial CTA section ("Your business is better than it looks.") ── */
@@ -266,12 +304,25 @@ section[data-framer-name="CTA"] [data-framer-component-type="RichTextContainer"]
 section[data-framer-name="CTA"] [data-framer-name="Line"] {
   background-color: rgba(0, 0, 0, 0.14) !important;
 }
-section[data-framer-name="CTA"] a[data-framer-name^="Button Light"],
-section[data-framer-name="CTA"] .framer-CxdoA[data-framer-name^="Button Light"] {
+section[data-framer-name="CTA"] a,
+section[data-framer-name="CTA"] a:hover,
+section[data-framer-name="CTA"] a:focus,
+section[data-framer-name="CTA"] a:active,
+section.framer-608mq3 a,
+section.framer-608mq3 a:hover,
+section.framer-608mq3 a:focus,
+section.framer-608mq3 a:active {
+  background: #000000 !important;
   background-color: #000000 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  box-shadow: none !important;
 }
-section[data-framer-name="CTA"] a[data-framer-name^="Button Light"] p,
-section[data-framer-name="CTA"] .framer-CxdoA[data-framer-name^="Button Light"] p {
+section[data-framer-name="CTA"] a *,
+section[data-framer-name="CTA"] a:hover *,
+section.framer-608mq3 a *,
+section.framer-608mq3 a:hover * {
   color: #ffffff !important;
   --framer-text-color: #ffffff !important;
   --extracted-r6o4lv: #ffffff !important;
@@ -363,6 +414,37 @@ export function initEdgeBlurs() {
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
     window.addEventListener("resize", updateVisibility, { passive: true });
+
+    // Services tabs: 1st item stays selected by default, right panel always stays intact,
+    // and hovering any left item switches the right panel details with a smooth left-to-right fade.
+    if (!document.documentElement.dataset.ascServiceHoverWired) {
+      document.documentElement.dataset.ascServiceHoverWired = "true";
+      let lastHoveredTab = null;
+
+      document.addEventListener(
+        "pointerover",
+        (e) => {
+          const tab = e.target?.closest?.(
+            ".framer-m38ia-container, .framer-izqykg-container, .framer-vlki88-container"
+          );
+          if (!tab) {
+            lastHoveredTab = null;
+            return;
+          }
+          if (tab === lastHoveredTab) return;
+          lastHoveredTab = tab;
+
+          const section = tab.closest("section") || document;
+          const panels = section.querySelectorAll(".framer-1e459bh-container");
+          for (const panel of panels) {
+            panel.classList.remove("asc-service-fade");
+            void panel.offsetWidth;
+            panel.classList.add("asc-service-fade");
+          }
+        },
+        { passive: true }
+      );
+    }
   };
 
   if (document.readyState === "loading") {
