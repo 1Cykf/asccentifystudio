@@ -81,7 +81,7 @@ const FOOTER_CSS = `
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  border-top: 1px solid var(--asc-footer-border);
+  border-top: none;
   font-family: "Stack Sans Text", "Stack Sans Text Placeholder", "Inter", sans-serif;
   font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
   position: relative;

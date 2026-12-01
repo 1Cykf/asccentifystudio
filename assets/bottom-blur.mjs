@@ -1,6 +1,5 @@
 const BOTTOM_BLUR_ID = "asccentify-bottom-blur";
 const TOP_BLUR_ID = "asccentify-top-blur";
-const PROGRESS_ID = "asccentify-scroll-progress";
 const HERO_CUE_ID = "asccentify-hero-scroll-cue";
 const STYLE_ID = "asccentify-bottom-blur-style";
 
@@ -117,25 +116,6 @@ const BLUR_CSS = `
   }
 }
 
-/* ── Top hairline scroll progress bar ── */
-#${PROGRESS_ID} {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 1.5px;
-  z-index: 9999;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgba(201, 208, 210, 0.35), rgba(255, 255, 255, 0.85));
-  transform-origin: left center;
-  transform: scaleX(0);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-#${PROGRESS_ID}.is-active {
-  opacity: 1;
-}
-
 /* ── Hero scroll-down pill-dot mouse cue ── */
 #${HERO_CUE_ID} {
   position: fixed;
@@ -162,22 +142,45 @@ const BLUR_CSS = `
   transform: translate(-50%, 8px);
 }
 #${HERO_CUE_ID} .asc-cue-mouse {
-  width: 22px;
-  height: 36px;
+  width: 24px;
+  height: 38px;
   border-radius: 999px;
-  border: 1.8px solid rgba(201, 208, 210, 0.72);
+  border: 1.5px solid rgba(201, 208, 210, 0.55);
+  background: linear-gradient(180deg, rgba(201, 208, 210, 0.08) 0%, rgba(0, 0, 0, 0.28) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   position: relative;
+  overflow: hidden;
   display: flex;
   justify-content: center;
+  box-shadow:
+    inset 0 1px 4px rgba(255, 255, 255, 0.08),
+    0 4px 18px rgba(0, 0, 0, 0.45);
+}
+/* Soft top-half atmospheric blur diffusion while keeping bottom crisp */
+#${HERO_CUE_ID} .asc-cue-mouse::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 58%);
+  mask-image: linear-gradient(to bottom, black 0%, transparent 58%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 58%);
+  pointer-events: none;
+  z-index: 2;
 }
 #${HERO_CUE_ID} .asc-cue-dot {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #c9d0d2;
+  background: #e2e7e9;
+  box-shadow: 0 0 6px rgba(201, 208, 210, 0.5);
   position: absolute;
-  top: 7px;
-  animation: asc-cue-scroll-dot 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  top: 8px;
+  z-index: 1;
+  animation: asc-cue-scroll-dot 1.85s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 @keyframes asc-cue-scroll-dot {
   0% {
@@ -198,6 +201,10 @@ const BLUR_CSS = `
 }
 
 /* ── Subtle site-wide micro-interactions ── */
+a[data-framer-name^="Button Light"],
+.framer-CxdoA[data-framer-name^="Button Light"] {
+  background-color: #ffffff !important;
+}
 a[data-framer-name*="Button"],
 .framer-CxdoA[data-framer-name*="Button"] {
   transition:
@@ -235,6 +242,35 @@ a[href*="/work/"]:hover img {
 .framer-12jn2.framer-164dn13:hover {
   scale: 1.08;
   z-index: 2;
+}
+
+/* ── White editorial CTA section ("Your business is better than it looks.") ── */
+section[data-framer-name="CTA"] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: 0 0 0 100vmax #ffffff !important;
+  clip-path: inset(0 -100vmax) !important;
+  padding-top: 64px !important;
+  padding-bottom: 64px !important;
+}
+section[data-framer-name="CTA"] h2,
+section[data-framer-name="CTA"] p:not(.framer-styles-preset-3z6pgq),
+section[data-framer-name="CTA"] [data-framer-component-type="RichTextContainer"] p:not(.framer-styles-preset-3z6pgq) {
+  color: #000000 !important;
+  --framer-text-color: #000000 !important;
+}
+section[data-framer-name="CTA"] [data-framer-name="Line"] {
+  background-color: rgba(0, 0, 0, 0.14) !important;
+}
+section[data-framer-name="CTA"] a[data-framer-name^="Button Light"],
+section[data-framer-name="CTA"] .framer-CxdoA[data-framer-name^="Button Light"] {
+  background-color: #000000 !important;
+}
+section[data-framer-name="CTA"] a[data-framer-name^="Button Light"] p,
+section[data-framer-name="CTA"] .framer-CxdoA[data-framer-name^="Button Light"] p {
+  color: #ffffff !important;
+  --framer-text-color: #ffffff !important;
+  --extracted-r6o4lv: #ffffff !important;
 }
 
 /* Navbar logo subtle hover */
@@ -289,14 +325,6 @@ export function initEdgeBlurs() {
     const topEl = document.getElementById(TOP_BLUR_ID) || createLayers(TOP_BLUR_ID);
     if (!topEl.isConnected) document.body.appendChild(topEl);
 
-    let progressEl = document.getElementById(PROGRESS_ID);
-    if (!progressEl) {
-      progressEl = document.createElement("div");
-      progressEl.id = PROGRESS_ID;
-      progressEl.setAttribute("aria-hidden", "true");
-      document.body.appendChild(progressEl);
-    }
-
     let cueEl = document.getElementById(HERO_CUE_ID);
     const isHome = window.location.pathname === "/" || window.location.pathname === "/index.html";
     if (isHome && !cueEl) {
@@ -313,11 +341,6 @@ export function initEdgeBlurs() {
 
     const updateVisibility = () => {
       const doc = document.documentElement;
-      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      progressEl.style.transform = `scaleX(${ratio})`;
-      progressEl.classList.toggle("is-active", window.scrollY > 12);
-
       if (cueEl) {
         cueEl.classList.toggle("asc-cue-hidden", window.scrollY > 40);
       }
