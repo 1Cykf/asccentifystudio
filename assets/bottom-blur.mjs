@@ -256,7 +256,7 @@ a[href*="/work/"]:hover img {
 @keyframes asc-service-fade-in {
   0% {
     opacity: 0;
-    transform: translateX(-20px);
+    transform: translateX(-14px);
   }
   100% {
     opacity: 1;
@@ -284,13 +284,23 @@ a[href*="/work/"]:hover img {
 .framer-v9o8i .framer-1xgsdki,
 .framer-v9o8i .framer-appdev {
   will-change: transform, opacity;
+  backface-visibility: hidden;
   animation: none !important;
 }
-.framer-v9o8i.framer-7gxhyj:not(.framer-v-1wwhmfb):not(.framer-v-ap4d):not(.framer-v-1xwfqtu) .framer-uftoi2,
+.framer-v9o8i:not(.framer-v-1wwhmfb):not(.framer-v-ap4d):not(.framer-v-1xwfqtu) .framer-uftoi2,
 .framer-v9o8i.framer-v-1wwhmfb .framer-jqu9hv,
 .framer-v9o8i.framer-v-1xwfqtu .framer-1xgsdki,
 .framer-v9o8i.framer-v-ap4d .framer-appdev {
-  animation: asc-service-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation: asc-service-fade-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+@media (max-width: 1240px) and (min-width: 810px) {
+  .framer-H4KuY .framer-7x0tp8 {
+    max-width: 47% !important;
+  }
+  .framer-H4KuY .framer-x0a279,
+  .framer-H4KuY .framer-efjfmp {
+    width: 5% !important;
+  }
 }
 .framer-v9o8i .framer-h9988v,
 .framer-v9o8i .framer-1blj26e,

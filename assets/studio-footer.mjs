@@ -381,6 +381,17 @@ const FOOTER_CSS = `
   transform: translateY(105%);
   transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.asc-footer-link-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.asc-footer-social-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+}
 .asc-footer-link:hover .asc-footer-link-text {
   transform: translateY(-105%);
 }
@@ -611,15 +622,58 @@ const FOOTER_CSS = `
 }
 `;
 
-function RollLink({ href, label, className, target, rel }) {
+function InstagramIcon() {
+  return h(
+    "svg",
+    {
+      className: "asc-footer-social-icon",
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: "1.6",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": "true",
+    },
+    h("rect", { x: "2.5", y: "2.5", width: "19", height: "19", rx: "5", ry: "5" }),
+    h("circle", { cx: "12", cy: "12", r: "4.2" }),
+    h("circle", { cx: "17.5", cy: "6.5", r: "0.9", fill: "currentColor", stroke: "none" })
+  );
+}
+
+function LinkedInIcon() {
+  return h(
+    "svg",
+    {
+      className: "asc-footer-social-icon",
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: "1.6",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": "true",
+    },
+    h("rect", { x: "2.5", y: "2.5", width: "19", height: "19", rx: "3.5", ry: "3.5" }),
+    h("path", { d: "M8 11v5" }),
+    h("path", { d: "M8 8v.01" }),
+    h("path", { d: "M12 16v-5" }),
+    h("path", { d: "M16 16v-3a2 2 0 0 0-4 0" })
+  );
+}
+
+function RollLink({ href, label, icon = null, className, target, rel }) {
   const props = { className, href };
   if (target) props.target = target;
   if (rel) props.rel = rel;
+  const content = icon
+    ? h("span", { className: "asc-footer-link-inner" }, icon, label)
+    : label;
   return h(
     "a",
     props,
-    h("span", { className: "asc-footer-link-text" }, label),
-    h("span", { className: "asc-footer-link-clone", "aria-hidden": "true" }, label)
+    h("span", { className: "asc-footer-link-text" }, content),
+    h("span", { className: "asc-footer-link-clone", "aria-hidden": "true" }, content)
   );
 }
 
@@ -804,8 +858,22 @@ export function StudioFooter({ isLight = false, style = {} }) {
           h(
             "div",
             { className: "asc-footer-list" },
-            h(RollLink, { className: linkClass, href: "/contact", label: "Book a call \u2192" }),
-            h(RollLink, { className: linkClass, href: "/work/index", label: "Project Index" })
+            h(RollLink, {
+              className: linkClass,
+              href: "https://www.instagram.com/asccentify.studio",
+              label: "Instagram",
+              icon: h(InstagramIcon),
+              target: "_blank",
+              rel: "noopener noreferrer",
+            }),
+            h(RollLink, {
+              className: linkClass,
+              href: "https://www.linkedin.com/company/asccentify-studio/",
+              label: "LinkedIn",
+              icon: h(LinkedInIcon),
+              target: "_blank",
+              rel: "noopener noreferrer",
+            })
           )
         ),
         h(
