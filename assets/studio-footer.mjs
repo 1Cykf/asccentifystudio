@@ -326,6 +326,7 @@ const FOOTER_CSS = `
 .asc-footer-list {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
 }
 
@@ -359,8 +360,8 @@ const FOOTER_CSS = `
 .asc-footer[data-asc-visible="true"] .asc-footer-list .asc-footer-link:nth-child(3) { transition-delay: 0.82s; }
 .asc-footer[data-asc-visible="true"] .asc-footer-list .asc-footer-link:nth-child(4) { transition-delay: 0.94s; }
 
-.asc-footer-list:hover .asc-footer-link {
-  opacity: 0.42 !important;
+.asc-footer-list:has(.asc-footer-link:hover) .asc-footer-link:not(:hover) {
+  opacity: 0.35 !important;
   transition-delay: 0ms !important;
   transition-duration: 0.25s !important;
 }

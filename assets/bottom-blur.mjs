@@ -15,12 +15,12 @@ const BLUR_CSS = `
 }
 #${BOTTOM_BLUR_ID} {
   bottom: 0;
-  height: 108px;
+  height: 64px;
   transition: opacity 320ms cubic-bezier(0.25, 0, 0, 1);
 }
 #${TOP_BLUR_ID} {
   top: 0;
-  height: 132px;
+  height: 96px;
   transition: opacity 700ms cubic-bezier(0.25, 0, 0, 1);
 }
 #${BOTTOM_BLUR_ID}.asc-blur-hidden,
@@ -66,7 +66,7 @@ const BLUR_CSS = `
   -webkit-mask-image: linear-gradient(to bottom, transparent 68%, black 90%, black 100%);
 }
 #${BOTTOM_BLUR_ID} .asc-blur-fade {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.68) 100%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.38) 100%);
 }
 
 /* Progressive top navbar blur */
@@ -101,15 +101,15 @@ const BLUR_CSS = `
   -webkit-mask-image: linear-gradient(to top, transparent 68%, black 90%, black 100%);
 }
 #${TOP_BLUR_ID} .asc-blur-fade {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.42) 55%, rgba(0, 0, 0, 0) 100%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.24) 55%, rgba(0, 0, 0, 0) 100%);
 }
 
 @media (max-width: 809.98px) {
   #${BOTTOM_BLUR_ID} {
-    height: 84px;
+    height: 52px;
   }
   #${TOP_BLUR_ID} {
-    height: 96px;
+    height: 72px;
   }
   #${HERO_CUE_ID} {
     bottom: 20px;
@@ -434,8 +434,8 @@ export function initEdgeBlurs() {
       }
 
       const remaining = doc.scrollHeight - (window.scrollY + window.innerHeight);
-      // Hide bottom blur near the very bottom so the footer links remain razor-sharp.
-      bottomEl.classList.toggle("asc-blur-hidden", remaining <= 36);
+      // Hide bottom blur near the bottom so the footer links remain razor-sharp.
+      bottomEl.classList.toggle("asc-blur-hidden", remaining <= 120);
 
       const nav = document.querySelector(".framer-tR7CP");
       const navName = nav?.getAttribute("data-framer-name") || "";
