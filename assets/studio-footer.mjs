@@ -508,11 +508,11 @@ const FOOTER_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   padding: 0;
   border: 1px solid rgba(0, 0, 0, 0.14);
-  border-radius: 6px;
+  border-radius: 9999px;
   background: #ffffff;
   color: #000000;
   cursor: pointer;
@@ -523,8 +523,8 @@ const FOOTER_CSS = `
   transform: translateY(-2px);
 }
 .asc-footer-top-arrow {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   display: block;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
