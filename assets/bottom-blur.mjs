@@ -318,6 +318,12 @@ a[href*="/work/"]:hover img {
   gap: 14px 10px !important;
 }
 
+/* Navbar AS mark: slightly larger for the square 166x163 emblem */
+.framer-UPOM4 img[src*="asccentify-logo.png"] {
+  transform: scale(1.22) !important;
+  transform-origin: center !important;
+}
+
 /* ── White editorial CTA section ("Your business is better than it looks.") ── */
 section[data-framer-name="CTA"] {
   background-color: #ffffff !important;

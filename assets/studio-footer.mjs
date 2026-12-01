@@ -175,7 +175,7 @@ const FOOTER_CSS = `
 }
 .asc-footer-logo img {
   width: 44px;
-  height: 32px;
+  height: 44px;
   object-fit: contain;
   display: block;
 }
@@ -486,11 +486,10 @@ const FOOTER_CSS = `
   background-color: var(--asc-footer-subdivider);
 }
 .asc-footer-meta {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 12px 24px;
-  flex-wrap: wrap;
   font-family: "Stack Sans Text", "Stack Sans Text Placeholder", "Inter", sans-serif;
   font-size: calc(var(--framer-root-font-size, 1rem) * 0.76);
   font-weight: 300;
@@ -499,8 +498,18 @@ const FOOTER_CSS = `
 .asc-footer-meta-links {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 10px 24px;
+}
+.asc-footer-ventures {
+  justify-self: end;
+  font-family: "Stack Sans Text", "Stack Sans Text Placeholder", "Inter", sans-serif;
+  font-size: calc(var(--framer-root-font-size, 1rem) * 0.76);
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 .asc-footer-legal-link {
   font-size: calc(var(--framer-root-font-size, 1rem) * 0.76);
@@ -618,11 +627,16 @@ const FOOTER_CSS = `
     white-space: normal;
   }
   .asc-footer-meta {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
   }
   .asc-footer-meta-links {
+    justify-content: flex-start;
     gap: 8px 20px;
+  }
+  .asc-footer-ventures {
+    justify-self: start;
   }
 }
 `;
@@ -744,13 +758,6 @@ export function StudioFooter({ isLight = false, style = {} }) {
           h(
             "a",
             { className: "asc-footer-logo", href: "/", "aria-label": "Asccentify Studio home" },
-            h("img", {
-              src: "/assets/asccentify-logo.png",
-              alt: "",
-              width: 44,
-              height: 32,
-              style: isLight ? { filter: "brightness(0)" } : undefined,
-            }),
             h(
               "span",
               {
@@ -969,7 +976,8 @@ export function StudioFooter({ isLight = false, style = {} }) {
               href: "/terms",
               label: "Terms & Conditions",
             })
-          )
+          ),
+          h("span", { className: "asc-footer-ventures" }, "SR VENTURES")
         )
       )
     )
