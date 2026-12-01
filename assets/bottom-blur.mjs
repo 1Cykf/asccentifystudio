@@ -255,35 +255,57 @@ a[href*="/work/"]:hover img {
 }
 @keyframes asc-service-fade-in {
   0% {
-    opacity: 0.45;
-    transform: translateX(-10px);
+    opacity: 0;
+    transform: translateX(-20px);
   }
   100% {
     opacity: 1;
     transform: translateX(0);
   }
 }
-.framer-1e459bh-container {
+/* Neutralize conflicting Framer Motion opacity/transform inside service panels */
+.framer-v9o8i .framer-h9988v,
+.framer-v9o8i .framer-1blj26e,
+.framer-v9o8i .framer-1as13su,
+.framer-v9o8i .framer-appdev-motion,
+.framer-v9o8i .framer-16y0yo2,
+.framer-v9o8i .framer-4d2y9x,
+.framer-v9o8i .framer-1vnahba,
+.framer-v9o8i .framer-sfoixd > *,
+.framer-v9o8i .framer-1m8tsvb > *,
+.framer-v9o8i .framer-g3xrap > * {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+/* Single uniform left-to-right fade-in on whichever of the 4 service panels is active */
+.framer-v9o8i .framer-uftoi2,
+.framer-v9o8i .framer-jqu9hv,
+.framer-v9o8i .framer-1xgsdki,
+.framer-v9o8i .framer-appdev {
   will-change: transform, opacity;
+  animation: none !important;
 }
-.framer-1e459bh-container.asc-service-fade {
+.framer-v9o8i.framer-7gxhyj:not(.framer-v-1wwhmfb):not(.framer-v-ap4d):not(.framer-v-1xwfqtu) .framer-uftoi2,
+.framer-v9o8i.framer-v-1wwhmfb .framer-jqu9hv,
+.framer-v9o8i.framer-v-1xwfqtu .framer-1xgsdki,
+.framer-v9o8i.framer-v-ap4d .framer-appdev {
   animation: asc-service-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both !important;
-}
-.framer-MMks1,
-.framer-MMks1 p,
-.framer-MMks1 svg {
-  transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 .framer-v9o8i .framer-h9988v,
 .framer-v9o8i .framer-1blj26e,
 .framer-v9o8i .framer-1as13su,
 .framer-v9o8i .framer-appdev-motion {
-  gap: 32px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  gap: 52px !important;
 }
 .framer-v9o8i .framer-sfoixd,
 .framer-v9o8i .framer-1m8tsvb,
 .framer-v9o8i .framer-g3xrap {
-  gap: 10px 8px !important;
+  gap: 14px 10px !important;
 }
 
 /* ── White editorial CTA section ("Your business is better than it looks.") ── */
@@ -367,12 +389,13 @@ export function initEdgeBlurs() {
   const mount = () => {
     if (!document.body) return;
 
-    if (!document.getElementById(STYLE_ID)) {
-      const style = document.createElement("style");
+    let style = document.getElementById(STYLE_ID);
+    if (!style) {
+      style = document.createElement("style");
       style.id = STYLE_ID;
-      style.textContent = BLUR_CSS;
       document.head.appendChild(style);
     }
+    style.textContent = BLUR_CSS;
 
     const bottomEl = document.getElementById(BOTTOM_BLUR_ID) || createLayers(BOTTOM_BLUR_ID);
     if (!bottomEl.isConnected) document.body.appendChild(bottomEl);
@@ -415,36 +438,7 @@ export function initEdgeBlurs() {
     window.addEventListener("scroll", updateVisibility, { passive: true });
     window.addEventListener("resize", updateVisibility, { passive: true });
 
-    // Services tabs: 1st item stays selected by default, right panel always stays intact,
-    // and hovering any left item switches the right panel details with a smooth left-to-right fade.
-    if (!document.documentElement.dataset.ascServiceHoverWired) {
-      document.documentElement.dataset.ascServiceHoverWired = "true";
-      let lastHoveredTab = null;
-
-      document.addEventListener(
-        "pointerover",
-        (e) => {
-          const tab = e.target?.closest?.(
-            ".framer-m38ia-container, .framer-izqykg-container, .framer-vlki88-container"
-          );
-          if (!tab) {
-            lastHoveredTab = null;
-            return;
-          }
-          if (tab === lastHoveredTab) return;
-          lastHoveredTab = tab;
-
-          const section = tab.closest("section") || document;
-          const panels = section.querySelectorAll(".framer-1e459bh-container");
-          for (const panel of panels) {
-            panel.classList.remove("asc-service-fade");
-            void panel.offsetWidth;
-            panel.classList.add("asc-service-fade");
-          }
-        },
-        { passive: true }
-      );
-    }
+    // Service panel fade-in is now driven deterministically by CSS on .framer-v9o8i active variants.
   };
 
   if (document.readyState === "loading") {
