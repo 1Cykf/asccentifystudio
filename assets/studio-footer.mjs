@@ -7,7 +7,7 @@ const GMAIL_BASE =
   "https://mail.google.com/mail/?view=cm&fs=1&to=enquiry@asccentify-studio.com";
 
 const observedFooters = new WeakSet();
-const wiredMenus = new WeakSet();
+const wiredCopyBtns = new WeakSet();
 
 function mountFooterReveal(footerEl) {
   if (!footerEl || observedFooters.has(footerEl)) return;
@@ -48,59 +48,31 @@ function mountFooterReveal(footerEl) {
   io.observe(footerEl);
 }
 
-function mountEmailMenu(wrapEl) {
-  if (!wrapEl || wiredMenus.has(wrapEl) || typeof document === "undefined") return;
-  wiredMenus.add(wrapEl);
+function mountCopyButton(btnEl) {
+  if (!btnEl || wiredCopyBtns.has(btnEl) || typeof document === "undefined") return;
+  wiredCopyBtns.add(btnEl);
 
-  const trigger = wrapEl.querySelector("[data-asc-email-trigger]");
-  const menu = wrapEl.querySelector("[data-asc-email-menu]");
-  const copyBtn = wrapEl.querySelector("[data-asc-copy-email]");
-  const copyLabel = wrapEl.querySelector("[data-asc-copy-label]");
-  if (!trigger || !menu) return;
-
-  const setOpen = (open) => {
-    wrapEl.setAttribute("data-open", open ? "true" : "false");
-    trigger.setAttribute("aria-expanded", open ? "true" : "false");
-  };
-
-  trigger.addEventListener("click", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const isOpen = wrapEl.getAttribute("data-open") === "true";
-    setOpen(!isOpen);
-  });
-
-  if (copyBtn && copyLabel) {
-    let resetTimer = null;
-    copyBtn.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      try {
-        await navigator.clipboard.writeText(EMAIL);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = EMAIL;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      }
-      copyLabel.textContent = "Copied \u2713";
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
-        copyLabel.textContent = "Copy email";
-        setOpen(false);
-      }, 1100);
-    });
-  }
-
-  document.addEventListener("click", (e) => {
-    if (!wrapEl.contains(e.target)) setOpen(false);
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setOpen(false);
+  let resetTimer = null;
+  btnEl.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = EMAIL;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    btnEl.setAttribute("data-copied", "true");
+    btnEl.setAttribute("aria-label", "Copied email address");
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      btnEl.setAttribute("data-copied", "false");
+      btnEl.setAttribute("aria-label", "Copy email address");
+    }, 1400);
   });
 }
 
@@ -193,7 +165,7 @@ const FOOTER_CSS = `
 .asc-footer-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
   width: fit-content;
   transition: opacity 0.25s ease;
@@ -202,15 +174,15 @@ const FOOTER_CSS = `
   opacity: 0.85;
 }
 .asc-footer-logo img {
-  width: 34px;
-  height: 25px;
+  width: 44px;
+  height: 32px;
   object-fit: contain;
   display: block;
 }
 .asc-footer-wordmark {
   font-family: "Asccentify Wordmark", "Stack Sans Text", sans-serif;
   font-weight: 600;
-  font-size: 20px;
+  font-size: clamp(1.35rem, 1.8vw, 1.7rem);
   line-height: 1;
   letter-spacing: -0.025em;
   white-space: nowrap;
@@ -232,22 +204,18 @@ const FOOTER_CSS = `
   min-width: 0;
 }
 
-/* ── Email Dropdown Trigger & Menu ── */
-.asc-email-wrap {
-  position: relative;
+/* ── Direct Email Link + Copy Icon ── */
+.asc-email-row {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
+  gap: 12px;
 }
 .asc-footer-email-big {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   padding: 0 0 6px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
+  text-decoration: none;
   font-family: "Stack Sans Headline", "Stack Sans Headline Placeholder", "Inter", sans-serif;
   font-weight: 300;
   font-size: clamp(1.25rem, 2vw, 1.85rem);
@@ -271,143 +239,60 @@ const FOOTER_CSS = `
     transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.asc-footer-email-big:hover::after,
-.asc-email-wrap[data-open="true"] .asc-footer-email-big::after {
+.asc-footer-email-big:hover::after {
   transform: scaleX(1);
-  opacity: 1;
-}
-.asc-footer-email-chevron {
-  display: inline-block;
-  font-size: 0.62em;
-  opacity: 0.65;
-  transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.asc-email-wrap[data-open="true"] .asc-footer-email-chevron {
-  transform: rotate(180deg);
   opacity: 1;
 }
 .asc-footer-email-big--dark {
   color: var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2);
 }
-.asc-footer-email-big--dark:hover,
-.asc-email-wrap[data-open="true"] .asc-footer-email-big--dark {
+.asc-footer-email-big--dark:hover {
   color: var(--token-a95c7b0f-3d02-4bfd-a1a4-044fa7647703, #ffffff);
 }
 .asc-footer-email-big--light {
   color: var(--token-89b67f64-c980-4093-a59b-826aca646ff7, #000000);
 }
-.asc-footer-email-big--light:hover,
-.asc-email-wrap[data-open="true"] .asc-footer-email-big--light {
+.asc-footer-email-big--light:hover {
   color: var(--token-095b07f5-0eeb-4dec-b4e4-b400a5a02e21, #687679);
 }
-
-.asc-email-menu {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  margin-top: 10px;
-  min-width: 215px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  perspective: 420px;
-  transform-style: preserve-3d;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  z-index: 40;
-  visibility: hidden;
-  pointer-events: none;
-  transition: visibility 0.5s;
-}
-/* Invisible hover bridge so cursor can travel cleanly into boxes */
-.asc-email-menu::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -12px;
-  height: 12px;
-}
-.asc-email-wrap:hover .asc-email-menu,
-.asc-email-wrap:focus-within .asc-email-menu,
-.asc-email-wrap[data-open="true"] .asc-email-menu {
-  visibility: visible;
-  pointer-events: auto;
-}
-.asc-email-wrap:hover .asc-footer-email-big::after,
-.asc-email-wrap:focus-within .asc-footer-email-big::after {
-  transform: scaleX(1);
-  opacity: 1;
-}
-.asc-email-wrap:hover .asc-footer-email-chevron,
-.asc-email-wrap:focus-within .asc-footer-email-chevron {
-  transform: rotate(180deg);
-  opacity: 1;
-}
-.asc-email-menu-item {
-  width: 100%;
-  display: flex;
+.asc-copy-btn {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 11px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--asc-menu-border);
-  background: var(--asc-menu-bg);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
-  font-family: "Stack Sans Text", "Stack Sans Text Placeholder", "Inter", sans-serif;
-  font-size: calc(var(--framer-root-font-size, 1rem) * 0.82);
-  font-weight: 300;
-  line-height: 1.3;
-  text-decoration: none;
-  text-align: left;
+  justify-content: center;
+  padding: 5px;
+  margin-bottom: 4px;
+  border: none;
+  background: transparent;
+  color: var(--asc-copy-fg);
   cursor: pointer;
-  color: var(--asc-menu-item);
-  opacity: 0;
-  transform-origin: top center;
-  backface-visibility: hidden;
-  transform: rotateX(-95deg);
-  filter: brightness(0.65);
+  opacity: 0.7;
   transition:
-    opacity 0.14s ease 0ms,
-    transform 0.56s cubic-bezier(0.22, 1.24, 0.36, 1) 0ms,
-    filter 0.48s ease 0ms,
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.asc-email-wrap:hover .asc-email-menu-item,
-.asc-email-wrap:focus-within .asc-email-menu-item,
-.asc-email-wrap[data-open="true"] .asc-email-menu-item {
+.asc-copy-btn:hover {
+  color: var(--asc-copy-hover-fg);
   opacity: 1;
-  transform: rotateX(0deg);
-  filter: brightness(1);
+  transform: scale(1.08);
 }
-.asc-email-wrap:hover .asc-email-menu-item:nth-child(1),
-.asc-email-wrap:focus-within .asc-email-menu-item:nth-child(1),
-.asc-email-wrap[data-open="true"] .asc-email-menu-item:nth-child(1) {
-  transition-delay: 20ms, 20ms, 20ms, 0ms, 0ms, 0ms;
+.asc-copy-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
 }
-.asc-email-wrap:hover .asc-email-menu-item:nth-child(2),
-.asc-email-wrap:focus-within .asc-email-menu-item:nth-child(2),
-.asc-email-wrap[data-open="true"] .asc-email-menu-item:nth-child(2) {
-  transition-delay: 280ms, 280ms, 280ms, 0ms, 0ms, 0ms;
+.asc-copy-btn .asc-icon-check {
+  display: none;
 }
-.asc-email-menu-item:hover {
-  background-color: var(--asc-menu-hover-bg);
-  border-color: var(--asc-menu-hover-fg);
-  color: var(--asc-menu-hover-fg);
+.asc-copy-btn[data-copied="true"] {
+  color: var(--asc-copy-hover-fg);
+  opacity: 1;
 }
-.asc-email-menu-tag {
-  font-family: "Fragment Mono", "Fragment Mono Placeholder", monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.55;
+.asc-copy-btn[data-copied="true"] .asc-icon-copy {
+  display: none;
+}
+.asc-copy-btn[data-copied="true"] .asc-icon-check {
+  display: block;
 }
 
 /* ── Middle Band: 3 Columns + Right-Corner Location ── */
@@ -665,17 +550,11 @@ const FOOTER_CSS = `
     gap: 28px;
     padding-bottom: 36px;
   }
-  .asc-footer-inquiry,
-  .asc-email-wrap {
+  .asc-footer-inquiry {
     align-items: flex-start;
   }
   .asc-footer-email-big {
     text-align: left;
-  }
-  .asc-email-menu {
-    right: auto;
-    left: 0;
-    transform-origin: top left;
   }
   .asc-footer-nav {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -756,16 +635,10 @@ export function StudioFooter({ isLight = false, style = {} }) {
         muted: "var(--token-095b07f5-0eeb-4dec-b4e4-b400a5a02e21, #687679)",
         border: "rgba(0, 0, 0, 0.14)",
         subdivider: "rgba(0, 0, 0, 0.09)",
-        menuBg: "#ffffff",
-        menuBorder: "rgba(0, 0, 0, 0.14)",
-        menuItem: "#000000",
-        menuHoverBg: "rgba(0, 0, 0, 0.06)",
-        menuHoverFg: "#000000",
+        copyFg: "var(--token-095b07f5-0eeb-4dec-b4e4-b400a5a02e21, #687679)",
+        copyHoverFg: "var(--token-89b67f64-c980-4093-a59b-826aca646ff7, #000000)",
         topBtnFg: "#687679",
-        topBtnBorder: "rgba(0, 0, 0, 0.16)",
         topBtnHoverFg: "#000000",
-        topBtnHoverBorder: "rgba(0, 0, 0, 0.45)",
-        topBtnHoverBg: "rgba(0, 0, 0, 0.04)",
       }
     : {
         bg: "var(--token-89b67f64-c980-4093-a59b-826aca646ff7, #000000)",
@@ -774,16 +647,10 @@ export function StudioFooter({ isLight = false, style = {} }) {
         muted: "var(--token-fe4a4709-d130-45cb-b56c-f30ed01b9abe, #8d9496)",
         border: "var(--token-f73340a2-29c6-4e1e-9122-76db6b3c3c9b, rgba(201, 208, 210, 0.32))",
         subdivider: "rgba(201, 208, 210, 0.14)",
-        menuBg: "#000000",
-        menuBorder: "var(--token-f73340a2-29c6-4e1e-9122-76db6b3c3c9b, rgba(201, 208, 210, 0.32))",
-        menuItem: "var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2)",
-        menuHoverBg: "rgba(201, 208, 210, 0.08)",
-        menuHoverFg: "var(--token-a95c7b0f-3d02-4bfd-a1a4-044fa7647703, #ffffff)",
+        copyFg: "var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2)",
+        copyHoverFg: "var(--token-a95c7b0f-3d02-4bfd-a1a4-044fa7647703, #ffffff)",
         topBtnFg: "var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2)",
-        topBtnBorder: "var(--token-f73340a2-29c6-4e1e-9122-76db6b3c3c9b, rgba(201, 208, 210, 0.24))",
         topBtnHoverFg: "var(--token-a95c7b0f-3d02-4bfd-a1a4-044fa7647703, #ffffff)",
-        topBtnHoverBorder: "rgba(255, 255, 255, 0.55)",
-        topBtnHoverBg: "rgba(201, 208, 210, 0.08)",
       };
 
   return h(
@@ -795,16 +662,10 @@ export function StudioFooter({ isLight = false, style = {} }) {
       style: {
         "--asc-footer-border": palette.border,
         "--asc-footer-subdivider": palette.subdivider,
-        "--asc-menu-bg": palette.menuBg,
-        "--asc-menu-border": palette.menuBorder,
-        "--asc-menu-item": palette.menuItem,
-        "--asc-menu-hover-bg": palette.menuHoverBg,
-        "--asc-menu-hover-fg": palette.menuHoverFg,
+        "--asc-copy-fg": palette.copyFg,
+        "--asc-copy-hover-fg": palette.copyHoverFg,
         "--asc-top-btn-fg": palette.topBtnFg,
-        "--asc-top-btn-border": palette.topBtnBorder,
         "--asc-top-btn-hover-fg": palette.topBtnHoverFg,
-        "--asc-top-btn-hover-border": palette.topBtnHoverBorder,
-        "--asc-top-btn-hover-bg": palette.topBtnHoverBg,
         color: palette.body,
         backgroundColor: palette.bg,
         ...style,
@@ -827,8 +688,8 @@ export function StudioFooter({ isLight = false, style = {} }) {
             h("img", {
               src: "/assets/asccentify-logo.png",
               alt: "",
-              width: 34,
-              height: 25,
+              width: 44,
+              height: 32,
               style: isLight ? { filter: "brightness(0)" } : undefined,
             }),
             h(
@@ -851,44 +712,55 @@ export function StudioFooter({ isLight = false, style = {} }) {
           h("p", { className: "asc-footer-label", style: { color: palette.heading } }, "Direct Inquiry"),
           h(
             "div",
-            { className: "asc-email-wrap", ref: mountEmailMenu, "data-open": "false" },
+            { className: "asc-email-row" },
+            h(
+              "a",
+              {
+                className: emailBigClass,
+                href: GMAIL_BASE,
+                target: "_blank",
+                rel: "noopener noreferrer",
+              },
+              EMAIL
+            ),
             h(
               "button",
               {
                 type: "button",
-                className: emailBigClass,
-                "data-asc-email-trigger": "true",
-                "aria-haspopup": "menu",
-                "aria-expanded": "false",
+                className: "asc-copy-btn",
+                ref: mountCopyButton,
+                "data-copied": "false",
+                "aria-label": "Copy email address",
+                title: "Copy email address",
               },
-              h("span", null, EMAIL),
-              h("span", { className: "asc-footer-email-chevron", "aria-hidden": "true" }, "\u25BE")
-            ),
-            h(
-              "div",
-              { className: "asc-email-menu", role: "menu", "data-asc-email-menu": "true" },
               h(
-                "a",
+                "svg",
                 {
-                  className: "asc-email-menu-item",
-                  role: "menuitem",
-                  href: GMAIL_BASE,
-                  target: "_blank",
-                  rel: "noopener noreferrer",
+                  className: "asc-icon-copy",
+                  viewBox: "0 0 24 24",
+                  fill: "none",
+                  stroke: "currentColor",
+                  strokeWidth: "1.75",
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round",
+                  "aria-hidden": "true",
                 },
-                h("span", null, "Mail"),
-                h("span", { className: "asc-email-menu-tag" }, "\u2197")
+                h("rect", { x: "9", y: "9", width: "13", height: "13", rx: "2", ry: "2" }),
+                h("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" })
               ),
               h(
-                "button",
+                "svg",
                 {
-                  type: "button",
-                  className: "asc-email-menu-item",
-                  role: "menuitem",
-                  "data-asc-copy-email": "true",
+                  className: "asc-icon-check",
+                  viewBox: "0 0 24 24",
+                  fill: "none",
+                  stroke: "currentColor",
+                  strokeWidth: "2",
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round",
+                  "aria-hidden": "true",
                 },
-                h("span", { "data-asc-copy-label": "true" }, "Copy email"),
-                h("span", { className: "asc-email-menu-tag" }, "COPY")
+                h("polyline", { points: "20 6 9 17 4 12" })
               )
             )
           )
