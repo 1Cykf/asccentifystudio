@@ -136,52 +136,65 @@ const BLUR_CSS = `
   opacity: 1;
 }
 
-/* ── Hero scroll-down cue ── */
+/* ── Hero scroll-down pill-dot mouse cue ── */
 #${HERO_CUE_ID} {
   position: fixed;
   left: 50%;
   bottom: 28px;
   transform: translateX(-50%);
   z-index: 5;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  opacity: 0.72;
+  justify-content: center;
+  opacity: 0.82;
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s ease;
+}
+#${HERO_CUE_ID}:hover {
+  opacity: 1;
 }
 #${HERO_CUE_ID}.asc-cue-hidden {
   opacity: 0;
+  pointer-events: none;
   transform: translate(-50%, 8px);
 }
-#${HERO_CUE_ID} .asc-cue-label {
-  font-family: "Fragment Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(201, 208, 210, 0.7);
-}
-#${HERO_CUE_ID} .asc-cue-line {
-  width: 1px;
-  height: 24px;
-  background: rgba(201, 208, 210, 0.22);
+#${HERO_CUE_ID} .asc-cue-mouse {
+  width: 22px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.8px solid rgba(201, 208, 210, 0.72);
   position: relative;
-  overflow: hidden;
+  display: flex;
+  justify-content: center;
 }
-#${HERO_CUE_ID} .asc-cue-line::after {
-  content: "";
+#${HERO_CUE_ID} .asc-cue-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c9d0d2;
   position: absolute;
-  left: 0;
-  top: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to bottom, transparent, #ffffff, transparent);
-  animation: asc-cue-drop 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  top: 7px;
+  animation: asc-cue-scroll-dot 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
-@keyframes asc-cue-drop {
-  0% { top: -100%; }
-  65%, 100% { top: 100%; }
+@keyframes asc-cue-scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(15px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
 }
 
 /* ── Subtle site-wide micro-interactions ── */
@@ -234,7 +247,7 @@ a[href*="/work/"]:hover img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #${HERO_CUE_ID} .asc-cue-line::after {
+  #${HERO_CUE_ID} .asc-cue-dot {
     animation: none !important;
   }
   a[href*="/work/"] img,
@@ -287,10 +300,14 @@ export function initEdgeBlurs() {
     let cueEl = document.getElementById(HERO_CUE_ID);
     const isHome = window.location.pathname === "/" || window.location.pathname === "/index.html";
     if (isHome && !cueEl) {
-      cueEl = document.createElement("div");
+      cueEl = document.createElement("button");
       cueEl.id = HERO_CUE_ID;
-      cueEl.setAttribute("aria-hidden", "true");
-      cueEl.innerHTML = `<span class="asc-cue-label">Scroll</span><span class="asc-cue-line"></span>`;
+      cueEl.type = "button";
+      cueEl.setAttribute("aria-label", "Scroll down");
+      cueEl.innerHTML = `<span class="asc-cue-mouse"><span class="asc-cue-dot"></span></span>`;
+      cueEl.addEventListener("click", () => {
+        window.scrollTo({ top: window.innerHeight * 0.9, behavior: "smooth" });
+      });
       document.body.appendChild(cueEl);
     }
 

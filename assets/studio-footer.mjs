@@ -193,7 +193,7 @@ const FOOTER_CSS = `
 .asc-footer-logo {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   text-decoration: none;
   width: fit-content;
   transition: opacity 0.25s ease;
@@ -202,15 +202,15 @@ const FOOTER_CSS = `
   opacity: 0.85;
 }
 .asc-footer-logo img {
-  width: 58px;
-  height: 43px;
+  width: 34px;
+  height: 25px;
   object-fit: contain;
   display: block;
 }
 .asc-footer-wordmark {
   font-family: "Asccentify Wordmark", "Stack Sans Text", sans-serif;
   font-weight: 600;
-  font-size: clamp(1.75rem, 2.75vw, 2.65rem);
+  font-size: 20px;
   line-height: 1;
   letter-spacing: -0.025em;
   white-space: nowrap;
@@ -827,13 +827,20 @@ export function StudioFooter({ isLight = false, style = {} }) {
             h("img", {
               src: "/assets/asccentify-logo.png",
               alt: "",
-              width: 58,
-              height: 43,
+              width: 34,
+              height: 25,
               style: isLight ? { filter: "brightness(0)" } : undefined,
             }),
             h(
               "span",
-              { className: "asc-footer-wordmark", style: { color: palette.heading } },
+              {
+                className: "asc-footer-wordmark",
+                style: {
+                  color: isLight
+                    ? palette.heading
+                    : "var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2)",
+                },
+              },
               "Asccentify Studio"
             )
           )
