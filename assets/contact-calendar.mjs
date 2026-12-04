@@ -6,8 +6,9 @@ let initialized = false;
 function mountCalendar(element) {
   if (!element || mounted.has(element)) return;
   mounted.add(element);
-  queueMicrotask(() => {
+  requestAnimationFrame(() => {
     if (!element.isConnected) { mounted.delete(element); return; }
+    if (element.querySelector("iframe")) return;
     (function (C, A, L) {
       let p = function (a, ar) { a.q.push(ar); };
       let d = C.document;
@@ -47,6 +48,15 @@ function mountCalendar(element) {
       config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark" },
       calLink: "asccentify-studio/30min",
     });
+    setTimeout(() => {
+      if (element.isConnected && !element.querySelector("iframe") && window.Cal?.ns?.["30min"]) {
+        window.Cal.ns["30min"]("inline", {
+          elementOrSelector: element,
+          config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark" },
+          calLink: "asccentify-studio/30min",
+        });
+      }
+    }, 1200);
     Cal.ns["30min"]("ui", {
       theme: "dark",
       hideEventTypeDetails: false,
@@ -86,7 +96,7 @@ export function renderContactCalendar(jsx) {
   return jsx("div", {
     id: "my-cal-inline-30min",
     ref: mountCalendar,
-    // Let Cal's dimension messages size the iframe for each booking step.
+    // Let Cal's dimension messages size the iframe cleanly.
     style: { width: "100%", minWidth: 0, height: "auto", maxHeight: "none", overflow: "visible" },
   });
 }

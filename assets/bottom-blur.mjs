@@ -106,13 +106,226 @@ const BLUR_CSS = `
 
 @media (max-width: 809.98px) {
   #${BOTTOM_BLUR_ID} {
-    height: 52px;
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   #${TOP_BLUR_ID} {
-    height: 72px;
+    height: 60px;
   }
   #${HERO_CUE_ID} {
-    bottom: 20px;
+    bottom: 24px;
+  }
+}
+
+/* ── Mobile & Tablet spacing, typography fit, and overlap prevention ── */
+.framer-1iid61v-container,
+.framer-17c1dpc-container {
+  z-index: 30 !important;
+}
+
+@media (max-width: 1199.98px) and (min-width: 810px) {
+  .framer-H4KuY .framer-1j9iudb {
+    gap: 28px !important;
+  }
+  .framer-H4KuY .framer-7x0tp8 {
+    max-width: 44% !important;
+    gap: 44px !important;
+  }
+  .framer-H4KuY .framer-7x0tp8 h3 {
+    font-size: clamp(19px, 2.55vw, 27px) !important;
+    line-height: 1.18 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+  }
+  .framer-H4KuY .framer-v9o8i.framer-7gxhyj {
+    width: 50% !important;
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+  }
+  .framer-i9orE .framer-115rr1i {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .framer-i9orE .framer-17uuuhg {
+    gap: 72px !important;
+  }
+  .framer-i9orE .framer-2srn8u-container,
+  .framer-0XRIV .framer-gamvxc,
+  .framer-iMRuZ .framer-gnnd5i {
+    gap: 72px !important;
+  }
+}
+
+@media (max-width: 809.98px) {
+  /* Homepage mobile hero, spacing, and typography consistency */
+  .framer-i9orE .framer-7o1u1h {
+    height: auto !important;
+    min-height: min(100svh, 760px) !important;
+    padding: 96px 0 48px !important;
+  }
+  .framer-i9orE .framer-15bue4i {
+    gap: 20px !important;
+  }
+  .framer-i9orE .framer-7o1u1h h1,
+  .framer-0XRIV .framer-24t0f5 h1,
+  .framer-iMRuZ .framer-tqgdfg h1,
+  .framer-in23k .framer-1xhkvuk h1,
+  .framer-in23k .framer-1xhkvuk p.framer-styles-preset-x3mnon {
+    font-size: clamp(36px, 9.6vw, 42px) !important;
+    line-height: 1.08 !important;
+  }
+  .framer-i9orE .framer-1w8htw7 {
+    padding-top: 0 !important;
+    padding-bottom: 48px !important;
+    gap: 24px !important;
+  }
+  .framer-i9orE .framer-115rr1i {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 12px 0 !important;
+  }
+  .framer-i9orE .framer-17uuuhg {
+    gap: 48px !important;
+    padding-top: 20px !important;
+    padding-bottom: 12px !important;
+  }
+  .framer-i9orE .framer-se1uv2 {
+    gap: 16px !important;
+  }
+  .framer-i9orE .framer-1xzt7k3 {
+    width: auto !important;
+    padding: 0 !important;
+  }
+  .framer-i9orE .framer-yxtt7q {
+    width: auto !important;
+    flex: none !important;
+    white-space: nowrap !important;
+  }
+  .framer-i9orE .framer-yxtt7q h2,
+  .framer-i9orE .framer-yxtt7q p {
+    font-family: "Fragment Mono", "Fragment Mono Placeholder", monospace !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.16em !important;
+    white-space: nowrap !important;
+    text-transform: uppercase !important;
+  }
+  .framer-i9orE .framer-y6upx6 {
+    gap: 32px !important;
+  }
+  .framer-i9orE .framer-7qm5a6,
+  .framer-i9orE .framer-rnry9v,
+  .framer-i9orE .framer-y7j47k {
+    height: 20px !important;
+    min-height: 0 !important;
+  }
+  /* What We Do + Approach section headings & spacing */
+  .framer-i9orE .framer-pplifo h3,
+  .framer-0XRIV .framer-11d6a3b h3,
+  .framer-0XRIV .framer-1j54zx0 h3,
+  .framer-0XRIV .framer-1xyn6p0 h3,
+  .framer-0XRIV .framer-1n71yz5 h3 {
+    font-size: clamp(28px, 7.8vw, 33px) !important;
+    line-height: 1.15 !important;
+  }
+  .framer-i9orE .framer-yyc0jv {
+    gap: 18px !important;
+    padding: 8px 0 !important;
+  }
+  /* Keep native sticky card-stack animation on mobile while curving corners & keeping SEE PROJECT visible */
+  .framer-12QTo.framer-v-1les39s.framer-udhipa {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+  }
+  .framer-12QTo.framer-v-1les39s .framer-4p33rx {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+  }
+  .framer-12QTo.framer-v-1les39s .framer-ke6r5r {
+    padding: 18px 20px 22px !important;
+    flex: none !important;
+    height: min-content !important;
+  }
+  .framer-12QTo.framer-v-1les39s .framer-10hu105 {
+    gap: 14px !important;
+  }
+  .framer-i9orE .framer-2srn8u-container {
+    padding-bottom: 36px !important;
+  }
+  section[data-framer-name="CTA"] {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+  section[data-framer-name="CTA"] h2,
+  .framer-0XRIV .framer-1j3d84q h2,
+  .framer-0XRIV .framer-1039660 h2 {
+    font-size: clamp(32px, 8.8vw, 38px) !important;
+    line-height: 1.12 !important;
+  }
+  /* Service, About, and Work mobile breathing + overflow & reveal fixes */
+  .framer-0XRIV .framer-1r2zmwe {
+    overflow: clip !important;
+  }
+  .framer-0XRIV .framer-24t0f5 {
+    padding-top: 96px !important;
+    padding-bottom: 40px !important;
+    gap: 20px !important;
+  }
+  .framer-0XRIV .framer-hvccmb,
+  .framer-0XRIV .framer-pqg6x7,
+  .framer-0XRIV .framer-fewioi,
+  .framer-0XRIV .framer-bum973 {
+    height: 44px !important;
+  }
+  .framer-0XRIV .framer-mazlah,
+  .framer-0XRIV .framer-1xxeidm,
+  .framer-0XRIV .framer-1spavyv,
+  .framer-0XRIV .framer-qpm2eu,
+  .framer-0XRIV .framer-1i1a9sr,
+  .framer-0XRIV .framer-fcwzfh,
+  .framer-0XRIV .framer-1rljyt3,
+  .framer-0XRIV .framer-1kp7d49 {
+    opacity: 1 !important;
+    transform: none !important;
+    position: relative !important;
+    top: auto !important;
+  }
+  .framer-iMRuZ .framer-tqgdfg {
+    padding-top: 96px !important;
+    gap: 32px !important;
+  }
+  /* Mobile Footer single-line links, full underline, and clean font hierarchy */
+  .asc-footer-nav {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr) !important;
+    column-gap: 16px !important;
+    row-gap: 28px !important;
+    padding: 28px 0 32px !important;
+  }
+  .asc-footer-link {
+    font-size: 14.5px !important;
+    white-space: nowrap !important;
+  }
+  .asc-footer-label {
+    font-size: 11px !important;
+    letter-spacing: 0.18em !important;
+  }
+  .asc-footer-email-big {
+    font-size: clamp(16.5px, 4.4vw, 19.5px) !important;
+    word-break: normal !important;
+  }
+  .asc-footer-email-big::after {
+    transform: scaleX(1) !important;
+  }
+  .asc-footer-brand {
+    font-size: 19px !important;
   }
 }
 
@@ -227,6 +440,10 @@ a[data-framer-name*="Button"]:active,
 /* Smooth portfolio card image zoom on hover */
 a[href*="/work/"] img {
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.framer-12QTo.framer-udhipa {
+  border-radius: 16px !important;
+  overflow: hidden !important;
 }
 a[href*="/work/"]:hover img {
   transform: scale(1.035);
@@ -413,8 +630,13 @@ export function initEdgeBlurs() {
     }
     style.textContent = BLUR_CSS;
 
-    const bottomEl = document.getElementById(BOTTOM_BLUR_ID) || createLayers(BOTTOM_BLUR_ID);
-    if (!bottomEl.isConnected) document.body.appendChild(bottomEl);
+    let bottomEl = null;
+    if (window.innerWidth >= 810) {
+      bottomEl = document.getElementById(BOTTOM_BLUR_ID) || createLayers(BOTTOM_BLUR_ID);
+      if (!bottomEl.isConnected) document.body.appendChild(bottomEl);
+    } else {
+      document.getElementById(BOTTOM_BLUR_ID)?.remove();
+    }
 
     const topEl = document.getElementById(TOP_BLUR_ID) || createLayers(TOP_BLUR_ID);
     if (!topEl.isConnected) document.body.appendChild(topEl);
@@ -439,9 +661,18 @@ export function initEdgeBlurs() {
         cueEl.classList.toggle("asc-cue-hidden", window.scrollY > 40);
       }
 
-      const remaining = doc.scrollHeight - (window.scrollY + window.innerHeight);
-      // Hide bottom blur near the bottom so the footer links remain razor-sharp.
-      bottomEl.classList.toggle("asc-blur-hidden", remaining <= 120);
+      if (window.innerWidth < 810) {
+        bottomEl?.remove();
+        bottomEl = null;
+      } else {
+        if (!bottomEl || !bottomEl.isConnected) {
+          bottomEl = document.getElementById(BOTTOM_BLUR_ID) || createLayers(BOTTOM_BLUR_ID);
+          document.body.appendChild(bottomEl);
+        }
+        const remaining = doc.scrollHeight - (window.scrollY + window.innerHeight);
+        // Hide bottom blur near the bottom so the footer links remain razor-sharp.
+        bottomEl.classList.toggle("asc-blur-hidden", remaining <= 120);
+      }
 
       const nav = document.querySelector(".framer-tR7CP");
       const navName = nav?.getAttribute("data-framer-name") || "";
@@ -463,5 +694,8 @@ export function initEdgeBlurs() {
     mount();
   }
 }
+
+import "./services-dropdown.mjs";
+import "./contact-cards-live.mjs";
 
 initEdgeBlurs();
