@@ -327,6 +327,86 @@ const BLUR_CSS = `
   .asc-footer-brand {
     font-size: 19px !important;
   }
+  /* Mobile hamburger drawer: turn "talk to an expert" into a crisp bottom-right CTA button */
+  nav.framer-tR7CP .framer-136ix80 {
+    display: none !important;
+  }
+  nav.framer-tR7CP .framer-hwse7b {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  nav.framer-tR7CP .framer-ssk38l {
+    margin-top: auto !important;
+    margin-bottom: 16px !important;
+    align-self: flex-end !important;
+    width: auto !important;
+  }
+  nav.framer-tR7CP .framer-ssk38l p,
+  nav.framer-tR7CP .framer-ssk38l a {
+    font-family: "Stack Sans Text", "Stack Sans Text Placeholder", sans-serif !important;
+    font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on !important;
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.2 !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+  }
+  nav.framer-tR7CP .framer-ssk38l a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px 18px !important;
+    border-radius: 7px !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    --framer-text-color: #000000 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+    white-space: nowrap !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  nav.framer-tR7CP .framer-ssk38l a:hover {
+    transform: translateY(-2px);
+  }
+  nav.framer-tR7CP .framer-ssk38l a:active {
+    transform: scale(0.97) !important;
+  }
+  nav.framer-tR7CP.framer-v-f9bkap .framer-ssk38l a {
+    background: #000000 !important;
+    color: #ffffff !important;
+    --framer-text-color: #ffffff !important;
+  }
+  nav.framer-tR7CP .framer-ssk38l a .asc-mobile-cta-roll {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: 1.2em;
+    line-height: 1.2em;
+  }
+  nav.framer-tR7CP .framer-ssk38l a .asc-mobile-cta-line {
+    display: block;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  nav.framer-tR7CP .framer-ssk38l a .asc-mobile-cta-clone {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    transform: translateY(115%);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  nav.framer-tR7CP .framer-ssk38l a:hover .asc-mobile-cta-line,
+  nav.framer-tR7CP .framer-ssk38l a:focus-visible .asc-mobile-cta-line,
+  nav.framer-tR7CP .framer-ssk38l a:active .asc-mobile-cta-line,
+  nav.framer-tR7CP .framer-ssk38l a.asc-cta-switched .asc-mobile-cta-line {
+    transform: translateY(-115%);
+  }
+  nav.framer-tR7CP .framer-ssk38l a:hover .asc-mobile-cta-clone,
+  nav.framer-tR7CP .framer-ssk38l a:focus-visible .asc-mobile-cta-clone,
+  nav.framer-tR7CP .framer-ssk38l a:active .asc-mobile-cta-clone,
+  nav.framer-tR7CP .framer-ssk38l a.asc-cta-switched .asc-mobile-cta-clone {
+    transform: translateY(0);
+  }
 }
 
 /* ── Hero scroll-down pill-dot mouse cue ── */
@@ -657,8 +737,42 @@ export function initEdgeBlurs() {
 
     const updateVisibility = () => {
       const doc = document.documentElement;
+      const nav = [...document.querySelectorAll(".framer-tR7CP")].find((n) => n.getBoundingClientRect().width > 0) || document.querySelector(".framer-tR7CP");
+      const navName = nav?.getAttribute("data-framer-name") || "";
+      const isLightNav = navName.includes("Light");
+      const isMobileMenuOpen = navName.includes("Open");
+
+      if (nav) {
+        const mobCta = nav.querySelector(".framer-ssk38l a");
+        if (mobCta && !mobCta.querySelector(".asc-mobile-cta-roll")) {
+          const label = mobCta.textContent?.trim() || "TALK TO AN EXPERT";
+          mobCta.textContent = "";
+          const roll = document.createElement("span");
+          roll.className = "asc-mobile-cta-roll";
+          const line1 = document.createElement("span");
+          line1.className = "asc-mobile-cta-line";
+          line1.textContent = label;
+          const line2 = document.createElement("span");
+          line2.className = "asc-mobile-cta-clone";
+          line2.setAttribute("aria-hidden", "true");
+          line2.textContent = label;
+          roll.append(line1, line2);
+          mobCta.appendChild(roll);
+        }
+        if (mobCta && isMobileMenuOpen && !mobCta.dataset.ascSwitched) {
+          mobCta.dataset.ascSwitched = "1";
+          setTimeout(() => {
+            mobCta.classList.add("asc-cta-switched");
+            setTimeout(() => mobCta.classList.remove("asc-cta-switched"), 550);
+          }, 260);
+        } else if (mobCta && !isMobileMenuOpen) {
+          delete mobCta.dataset.ascSwitched;
+          mobCta.classList.remove("asc-cta-switched");
+        }
+      }
+
       if (cueEl) {
-        cueEl.classList.toggle("asc-cue-hidden", window.scrollY > 40);
+        cueEl.classList.toggle("asc-cue-hidden", window.scrollY > 40 || isMobileMenuOpen);
       }
 
       if (window.innerWidth < 810) {
@@ -674,16 +788,17 @@ export function initEdgeBlurs() {
         bottomEl.classList.toggle("asc-blur-hidden", remaining <= 120);
       }
 
-      const nav = document.querySelector(".framer-tR7CP");
-      const navName = nav?.getAttribute("data-framer-name") || "";
-      const isLightNav = navName.includes("Light");
-      const isMobileMenuOpen = navName.includes("Open");
       topEl.classList.toggle("asc-blur-hidden", window.scrollY <= 10 || isLightNav || isMobileMenuOpen);
     };
 
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
     window.addEventListener("resize", updateVisibility, { passive: true });
+    new MutationObserver(updateVisibility).observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-framer-name"],
+      subtree: true,
+    });
 
     // Service panel fade-in is now driven deterministically by CSS on .framer-v9o8i active variants.
   };
