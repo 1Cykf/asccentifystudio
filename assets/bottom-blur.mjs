@@ -407,6 +407,57 @@ const BLUR_CSS = `
   nav.framer-tR7CP .framer-ssk38l a.asc-cta-switched .asc-mobile-cta-clone {
     transform: translateY(0);
   }
+  /* Mobile menu open stagger: hairline dividers draw left-to-right, links slide in 60ms apart, CTA pops cleanly */
+  @keyframes asc-menu-line-draw {
+    0% {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+  @keyframes asc-menu-item-in {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes asc-menu-cta-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  nav.framer-tR7CP.asc-menu-open .framer-qupo6v p {
+    animation: asc-menu-item-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  }
+  nav.framer-tR7CP.asc-menu-open .framer-1153c4i {
+    transform-origin: left center !important;
+    animation: asc-menu-line-draw 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+  nav.framer-tR7CP.asc-menu-open .framer-1crn9bq p {
+    animation: asc-menu-item-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+  nav.framer-tR7CP.asc-menu-open .framer-1i9oi0v {
+    transform-origin: left center !important;
+    animation: asc-menu-line-draw 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  }
+  nav.framer-tR7CP.asc-menu-open .framer-osdhh0 p {
+    animation: asc-menu-item-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  }
+  nav.framer-tR7CP.asc-menu-open .framer-ssk38l a {
+    animation: asc-menu-cta-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  }
 }
 
 /* ── Hero scroll-down pill-dot mouse cue ── */
@@ -743,6 +794,7 @@ export function initEdgeBlurs() {
       const isMobileMenuOpen = navName.includes("Open");
 
       if (nav) {
+        nav.classList.toggle("asc-menu-open", isMobileMenuOpen);
         const mobCta = nav.querySelector(".framer-ssk38l a");
         if (mobCta && !mobCta.querySelector(".asc-mobile-cta-roll")) {
           const label = mobCta.textContent?.trim() || "TALK TO AN EXPERT";

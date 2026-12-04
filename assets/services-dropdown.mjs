@@ -187,13 +187,17 @@ nav.framer-tR7CP {
   border: 1px solid transparent;
   text-decoration: none;
   color: inherit;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #${DROPDOWN_ID} .asc-dd-item:hover,
 #${DROPDOWN_ID} .asc-dd-item:focus-visible {
   background-color: var(--dd-item-hover);
   border-color: var(--dd-side-border);
+  transform: translateX(4px);
   outline: none;
 }
 
@@ -209,12 +213,27 @@ nav.framer-tR7CP {
   justify-content: center;
   flex: none;
   margin-top: 1px;
-  transition: border-color 0.18s ease, color 0.18s ease;
+  transition:
+    border-color 0.24s ease,
+    color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#${DROPDOWN_ID} .asc-dd-item:hover .asc-dd-icon {
+#${DROPDOWN_ID} .asc-dd-item:hover .asc-dd-icon,
+#${DROPDOWN_ID} .asc-dd-item:focus-visible .asc-dd-icon {
   border-color: var(--dd-title);
   color: var(--dd-title);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06), 0 0 18px rgba(229, 233, 234, 0.16);
+  transform: scale(1.06);
+}
+
+#${DROPDOWN_ID}[data-theme="light"] .asc-dd-item:hover .asc-dd-icon,
+#${DROPDOWN_ID}[data-theme="light"] .asc-dd-item:focus-visible .asc-dd-icon {
+  background: rgba(18, 21, 22, 0.06);
+  box-shadow: 0 0 0 4px rgba(18, 21, 22, 0.05), 0 0 14px rgba(18, 21, 22, 0.1);
 }
 
 #${DROPDOWN_ID} .asc-dd-item-body {
@@ -271,12 +290,20 @@ nav.framer-tR7CP {
   align-items: center;
   gap: 6px;
   opacity: 0.86;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#${DROPDOWN_ID} .asc-dd-foot-arrow {
+  display: inline-block;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #${DROPDOWN_ID} .asc-dd-foot-link:hover {
   opacity: 1;
-  transform: translateX(2px);
+}
+
+#${DROPDOWN_ID} .asc-dd-foot-link:hover .asc-dd-foot-arrow {
+  transform: translateX(5px);
 }
 
 #${DROPDOWN_ID} .asc-dd-side {
@@ -445,7 +472,7 @@ function buildPanel() {
       <div class="asc-dd-grid">${itemsHtml}</div>
       <div class="asc-dd-foot">
         <span class="asc-dd-foot-meta">04 Disciplines · Brand, Web, Apps &amp; Design</span>
-        <a class="asc-dd-foot-link" href="/service">All services <span aria-hidden="true">→</span></a>
+        <a class="asc-dd-foot-link" href="/service">All services <span class="asc-dd-foot-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="asc-dd-side">
