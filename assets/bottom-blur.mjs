@@ -170,24 +170,66 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
 }
 
 @media (min-width: 810px) {
-  /* Contain 3D Hero scene cleanly inside Hero & separate CTA from scroll cue with generous section breathing room */
+  /* Contain 3D Hero scene cleanly inside Hero & tuck Hero copy+CTA into the bottom-left corner like Fragment */
   .framer-i9orE .framer-7o1u1h {
     overflow: clip !important;
-    padding-bottom: 112px !important;
+    width: calc(100% + 96px) !important;
+    max-width: none !important;
+    margin-left: -48px !important;
+    margin-right: -48px !important;
+    padding-left: 36px !important;
+    padding-right: 36px !important;
+    padding-bottom: 48px !important;
+  }
+  .framer-i9orE .framer-7o1u1h .framer-15bue4i {
+    gap: 32px !important;
+  }
+  .framer-i9orE .framer-gejurk {
+    gap: 28px !important;
+  }
+  .framer-i9orE .framer-nkwvob {
+    width: auto !important;
+    max-width: 390px !important;
+  }
+  .framer-i9orE .framer-nkwvob p {
+    font-size: 15.5px !important;
+    --framer-font-size: 15.5px !important;
+    line-height: 1.48 !important;
+    white-space: normal !important;
   }
   .framer-i9orE .framer-115rr1i {
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
   }
+  /* Unify all section mono kicker titles (About Us, What We Do, Recent Work, subpages) at About Us size */
+  .framer-i9orE .framer-1u9ixmh h2,
+  .framer-i9orE .framer-2d6jj3 h2,
+  .framer-i9orE .framer-1l60z81 h2,
+  .framer-i9orE .framer-yxtt7q h2,
+  .framer-0XRIV .framer-1i73eqc .framer-styles-preset-1iu62qj,
+  .framer-0XRIV .framer-1e4jmnw .framer-styles-preset-1iu62qj,
+  .framer-0XRIV .framer-mazlah .framer-styles-preset-1iu62qj,
+  .framer-0XRIV .framer-wnvsd6 .framer-styles-preset-1iu62qj,
+  .framer-0XRIV .framer-pi2p2q .framer-styles-preset-1iu62qj,
+  .framer-iMRuZ .framer-1io2ukm .framer-styles-preset-1iu62qj {
+    font-size: 22.8px !important;
+    --framer-font-size: 22.8px !important;
+    letter-spacing: 0.2em !important;
+    line-height: 1.2 !important;
+  }
   .framer-i9orE .framer-17uuuhg {
     padding-top: 24px !important;
     padding-bottom: 24px !important;
     gap: 120px !important;
   }
-  .framer-i9orE .framer-ddz0mt,
-  .framer-i9orE .framer-y7w02v {
+  .framer-i9orE .framer-ddz0mt {
     height: 160px !important;
+    min-height: 0 !important;
+  }
+  .framer-i9orE .framer-y7w02v {
+    display: none !important;
+    height: 0 !important;
     min-height: 0 !important;
   }
   .framer-i9orE .framer-tbuj4d {
@@ -223,9 +265,12 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
   .framer-i9orE .framer-17uuuhg {
     gap: 96px !important;
   }
-  .framer-i9orE .framer-ddz0mt,
-  .framer-i9orE .framer-y7w02v {
+  .framer-i9orE .framer-ddz0mt {
     height: 120px !important;
+  }
+  .framer-i9orE .framer-y7w02v {
+    display: none !important;
+    height: 0 !important;
   }
   .framer-i9orE .framer-tbuj4d {
     height: 108px !important;
@@ -269,9 +314,13 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
     margin: 0 !important;
   }
   .framer-i9orE .framer-ddz0mt,
-  .framer-i9orE .framer-y7w02v,
   .framer-i9orE .framer-tbuj4d {
     height: 96px !important;
+    min-height: 0 !important;
+  }
+  .framer-i9orE .framer-y7w02v {
+    display: none !important;
+    height: 0 !important;
     min-height: 0 !important;
   }
   .framer-i9orE .framer-scyxmf {
@@ -296,9 +345,19 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
     white-space: nowrap !important;
   }
   .framer-i9orE .framer-yxtt7q h2,
-  .framer-i9orE .framer-yxtt7q p {
+  .framer-i9orE .framer-yxtt7q p,
+  .framer-i9orE .framer-1u9ixmh h2,
+  .framer-i9orE .framer-2d6jj3 h2,
+  .framer-i9orE .framer-1l60z81 h2,
+  .framer-0XRIV .framer-1i73eqc .framer-styles-preset-1iu62qj,
+  .framer-0XRIV .framer-1e4jmnw .framer-styles-preset-1iu62qj,
+  .framer-0XRIV .framer-mazlah .framer-styles-preset-1iu62qj,
+  .framer-0XRIV .framer-wnvsd6 .framer-styles-preset-1iu62qj,
+  .framer-0XRIV .framer-pi2p2q .framer-styles-preset-1iu62qj,
+  .framer-iMRuZ .framer-1io2ukm .framer-styles-preset-1iu62qj {
     font-family: "Fragment Mono", "Fragment Mono Placeholder", monospace !important;
-    font-size: 11px !important;
+    font-size: 16px !important;
+    --framer-font-size: 16px !important;
     line-height: 1.2 !important;
     letter-spacing: 0.16em !important;
     white-space: nowrap !important;
@@ -642,7 +701,7 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
 /* ── Subtle site-wide micro-interactions ── */
 a[data-framer-name^="Button Light"]:not(section[data-framer-name="CTA"] a),
 .framer-CxdoA[data-framer-name^="Button Light"]:not(section[data-framer-name="CTA"] .framer-CxdoA) {
-  background-color: #ffffff !important;
+  background-color: #c9d0d2 !important;
 }
 a[data-framer-name*="Button"],
 .framer-CxdoA[data-framer-name*="Button"] {
@@ -805,15 +864,15 @@ a[href*="/work/"]:hover img {
   transform-origin: center !important;
 }
 
-/* Navbar "TALK TO AN EXPERT" CTA: 3 overlapping team avatars, square-rounded (8px), same color */
+/* Navbar "TALK TO AN EXPERT" CTA: 3 overlapping team avatars, square-rounded (8px), cohesive platinum #c9d0d2 */
 nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"] {
   display: inline-flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 10px !important;
-  padding: 0 20px 0 11px !important;
-  height: 48px !important;
+  gap: 9px !important;
+  padding: 0 18px 0 10px !important;
+  height: 44px !important;
   width: auto !important;
   border-radius: 8px !important;
 }
@@ -824,17 +883,17 @@ nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"] .as
   pointer-events: none;
 }
 nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"] .asc-nav-cta-avatar {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
   overflow: hidden;
-  border: 2px solid #ffffff;
+  border: 2px solid #c9d0d2;
   background: #1a1e20;
   box-sizing: border-box;
   flex: none;
 }
 nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"] .asc-nav-cta-avatar + .asc-nav-cta-avatar {
-  margin-left: -8px;
+  margin-left: -7px;
 }
 nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"] .asc-nav-cta-avatar img {
   display: block !important;
@@ -985,6 +1044,9 @@ export function initEdgeBlurs() {
         } else {
           ctaLink.prepend(wrap);
         }
+      });
+      document.querySelectorAll(".framer-i9orE .framer-nkwvob p br").forEach((br) => {
+        br.replaceWith(document.createTextNode(" "));
       });
     };
 

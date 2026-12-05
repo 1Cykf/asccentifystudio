@@ -38,6 +38,19 @@ nav.framer-tR7CP {
   nav.framer-tR7CP .framer-1g9lty3 .framer-efelhb-container {
     display: none !important;
   }
+  nav.framer-tR7CP .framer-1g9lty3 .framer-1wvjjh7,
+  nav.framer-tR7CP .framer-1g9lty3 .framer-9ycfc6 {
+    position: static !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+  nav.framer-tR7CP .framer-1g9lty3 .framer-3d6qea-container {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 5 !important;
+  }
   nav.framer-tR7CP .framer-3d6qea-container a[aria-label="Services"] {
     display: inline-flex !important;
     align-items: center !important;
@@ -83,14 +96,14 @@ nav.framer-tR7CP {
   --dd-side-border: rgba(201, 208, 210, 0.13);
   --dd-chip-bg: #1a1e20;
   --dd-chip-ring: #111416;
-  --dd-cta-bg: #ffffff;
+  --dd-cta-bg: #c9d0d2;
   --dd-cta-fg: #000000;
   --dd-divider: rgba(201, 208, 210, 0.1);
 
   position: fixed;
   top: 70px;
-  right: 24px;
-  left: auto;
+  left: 50%;
+  right: auto;
   width: min(860px, calc(100vw - 32px));
   z-index: 40;
   background: var(--dd-bg);
@@ -106,7 +119,7 @@ nav.framer-tR7CP {
   gap: 18px;
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(0, -8px, 0) scale(0.985);
+  transform: translate3d(-50%, -8px, 0) scale(0.985);
   transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -143,7 +156,7 @@ nav.framer-tR7CP {
 #${DROPDOWN_ID}[data-open="true"] {
   opacity: 1;
   pointer-events: auto;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(-50%, 0, 0) scale(1);
 }
 
 @media (max-width: 809.98px) {
