@@ -21,7 +21,7 @@ const BLUR_CSS = `
 #${TOP_BLUR_ID} {
   top: 0;
   height: 96px;
-  transition: opacity 700ms cubic-bezier(0.25, 0, 0, 1);
+  transition: opacity 200ms cubic-bezier(0.25, 0, 0, 1);
 }
 #${BOTTOM_BLUR_ID}.asc-blur-hidden,
 #${TOP_BLUR_ID}.asc-blur-hidden {
@@ -120,10 +120,80 @@ const BLUR_CSS = `
   }
 }
 
-/* ── Mobile & Tablet spacing, typography fit, and overlap prevention ── */
+/* Remove dark 320px Framer nav shadow smudge over the white CTA and switch fixed nav cleanly to dark ink */
+.framer-tR7CP .framer-cq0icq {
+  transition: opacity 200ms cubic-bezier(0.25, 0, 0, 1);
+}
+html.asc-hide-cta-shadow nav.framer-tR7CP .framer-cq0icq {
+  opacity: 0 !important;
+  box-shadow: none !important;
+}
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(9, 11, 12, 0.08) !important;
+}
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-cq0icq {
+  opacity: 0 !important;
+  box-shadow: none !important;
+}
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-UPOM4 .framer-u17h4z::after {
+  color: #090b0c !important;
+}
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-UPOM4 .framer-h8ofvn img {
+  filter: brightness(0) !important;
+}
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-3d6qea-container p {
+  color: #090b0c !important;
+  --framer-text-color: #090b0c !important;
+}
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) #asc-services-chevron {
+  color: #090b0c !important;
+}
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1ufpp1n-container a,
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1ufpp1n-container a[data-framer-name^="Button Light"] {
+  background-color: #090b0c !important;
+}
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1ufpp1n-container p {
+  color: #ffffff !important;
+  --framer-text-color: #ffffff !important;
+}
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-container svg {
+  filter: brightness(0) !important;
+}
+
+/* ── Desktop, Tablet & Mobile spacing, typography fit, and overlap prevention ── */
 .framer-1iid61v-container,
 .framer-17c1dpc-container {
   z-index: 30 !important;
+}
+
+@media (min-width: 810px) {
+  /* Contain 3D Hero scene cleanly inside Hero & separate CTA from scroll cue with generous section breathing room */
+  .framer-i9orE .framer-7o1u1h {
+    overflow: clip !important;
+    padding-bottom: 112px !important;
+  }
+  .framer-i9orE .framer-115rr1i {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .framer-i9orE .framer-17uuuhg {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+    gap: 120px !important;
+  }
+  .framer-i9orE .framer-ddz0mt,
+  .framer-i9orE .framer-y7w02v {
+    height: 160px !important;
+    min-height: 0 !important;
+  }
+  .framer-i9orE .framer-tbuj4d {
+    height: 140px !important;
+    min-height: 0 !important;
+  }
 }
 
 @media (max-width: 1199.98px) and (min-width: 810px) {
@@ -151,12 +221,19 @@ const BLUR_CSS = `
     overflow: visible !important;
   }
   .framer-i9orE .framer-17uuuhg {
-    gap: 72px !important;
+    gap: 96px !important;
+  }
+  .framer-i9orE .framer-ddz0mt,
+  .framer-i9orE .framer-y7w02v {
+    height: 120px !important;
+  }
+  .framer-i9orE .framer-tbuj4d {
+    height: 108px !important;
   }
   .framer-i9orE .framer-2srn8u-container,
   .framer-0XRIV .framer-gamvxc,
   .framer-iMRuZ .framer-gnnd5i {
-    gap: 72px !important;
+    gap: 96px !important;
   }
 }
 
@@ -164,11 +241,12 @@ const BLUR_CSS = `
   /* Homepage mobile hero, spacing, and typography consistency */
   .framer-i9orE .framer-7o1u1h {
     height: auto !important;
-    min-height: min(100svh, 760px) !important;
-    padding: 96px 0 48px !important;
+    min-height: min(100svh, 800px) !important;
+    padding: 108px 0 64px !important;
+    overflow: clip !important;
   }
   .framer-i9orE .framer-15bue4i {
-    gap: 20px !important;
+    gap: 24px !important;
   }
   .framer-i9orE .framer-7o1u1h h1,
   .framer-0XRIV .framer-24t0f5 h1,
@@ -180,22 +258,33 @@ const BLUR_CSS = `
   }
   .framer-i9orE .framer-1w8htw7 {
     padding-top: 0 !important;
-    padding-bottom: 48px !important;
-    gap: 24px !important;
+    padding-bottom: 72px !important;
+    gap: 32px !important;
   }
+  .framer-i9orE.framer-v-hicsjt .framer-115rr1i,
   .framer-i9orE .framer-115rr1i {
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
-    margin: 12px 0 !important;
+    margin: 0 !important;
+  }
+  .framer-i9orE .framer-ddz0mt,
+  .framer-i9orE .framer-y7w02v,
+  .framer-i9orE .framer-tbuj4d {
+    height: 96px !important;
+    min-height: 0 !important;
+  }
+  .framer-i9orE .framer-scyxmf {
+    gap: 44px !important;
+    padding-top: 20px !important;
   }
   .framer-i9orE .framer-17uuuhg {
-    gap: 48px !important;
-    padding-top: 20px !important;
-    padding-bottom: 12px !important;
+    gap: 64px !important;
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
   }
   .framer-i9orE .framer-se1uv2 {
-    gap: 16px !important;
+    gap: 24px !important;
   }
   .framer-i9orE .framer-1xzt7k3 {
     width: auto !important;
@@ -216,12 +305,12 @@ const BLUR_CSS = `
     text-transform: uppercase !important;
   }
   .framer-i9orE .framer-y6upx6 {
-    gap: 32px !important;
+    gap: 52px !important;
   }
   .framer-i9orE .framer-7qm5a6,
   .framer-i9orE .framer-rnry9v,
   .framer-i9orE .framer-y7j47k {
-    height: 20px !important;
+    height: 28px !important;
     min-height: 0 !important;
   }
   /* What We Do + Approach section headings & spacing */
@@ -234,8 +323,8 @@ const BLUR_CSS = `
     line-height: 1.15 !important;
   }
   .framer-i9orE .framer-yyc0jv {
-    gap: 18px !important;
-    padding: 8px 0 !important;
+    gap: 24px !important;
+    padding: 16px 0 !important;
   }
   /* Keep native sticky card-stack animation on mobile while curving corners & keeping SEE PROJECT visible */
   .framer-12QTo.framer-v-1les39s.framer-udhipa {
@@ -250,19 +339,20 @@ const BLUR_CSS = `
     width: 100% !important;
   }
   .framer-12QTo.framer-v-1les39s .framer-ke6r5r {
-    padding: 18px 20px 22px !important;
+    padding: 20px 20px 24px !important;
+    gap: 20px !important;
     flex: none !important;
     height: min-content !important;
   }
   .framer-12QTo.framer-v-1les39s .framer-10hu105 {
-    gap: 14px !important;
+    gap: 24px !important;
   }
   .framer-i9orE .framer-2srn8u-container {
-    padding-bottom: 36px !important;
+    padding-bottom: 48px !important;
   }
   section[data-framer-name="CTA"] {
-    padding-top: 56px !important;
-    padding-bottom: 56px !important;
+    padding-top: 84px !important;
+    padding-bottom: 84px !important;
   }
   section[data-framer-name="CTA"] h2,
   .framer-0XRIV .framer-1j3d84q h2,
@@ -275,15 +365,15 @@ const BLUR_CSS = `
     overflow: clip !important;
   }
   .framer-0XRIV .framer-24t0f5 {
-    padding-top: 96px !important;
-    padding-bottom: 40px !important;
-    gap: 20px !important;
+    padding-top: 108px !important;
+    padding-bottom: 56px !important;
+    gap: 28px !important;
   }
   .framer-0XRIV .framer-hvccmb,
   .framer-0XRIV .framer-pqg6x7,
   .framer-0XRIV .framer-fewioi,
   .framer-0XRIV .framer-bum973 {
-    height: 44px !important;
+    height: 88px !important;
   }
   .framer-0XRIV .framer-mazlah,
   .framer-0XRIV .framer-1xxeidm,
@@ -328,7 +418,8 @@ const BLUR_CSS = `
     font-size: 19px !important;
   }
   /* Mobile hamburger drawer: turn "talk to an expert" into a crisp bottom-right CTA button */
-  nav.framer-tR7CP .framer-136ix80 {
+  nav.framer-tR7CP .framer-136ix80,
+  nav.framer-tR7CP .framer-1hidt7v {
     display: none !important;
   }
   nav.framer-tR7CP .framer-hwse7b {
@@ -666,10 +757,95 @@ a[href*="/work/"]:hover img {
   gap: 14px 10px !important;
 }
 
+/* Airy, legible editorial body typography (spaced words & lines in a single cohesive flow) */
+.framer-i9orE .framer-s03i3i {
+  max-width: 960px !important;
+}
+.framer-i9orE .framer-s03i3i p {
+  font-family: "Stack Sans Text", "Stack Sans Text Placeholder", sans-serif !important;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on !important;
+  font-weight: 300 !important;
+  font-size: clamp(17.5px, 1.4vw, 21px) !important;
+  line-height: 1.88 !important;
+  letter-spacing: 0.022em !important;
+  word-spacing: 0.06em !important;
+  color: rgba(235, 240, 242, 0.9) !important;
+}
+.framer-v9o8i p.framer-styles-preset-11q6ylj,
+.framer-i9orE .framer-pplifo p.framer-styles-preset-11q6ylj,
+.framer-0XRIV p.framer-styles-preset-1h4t8fd,
+.framer-0XRIV p.framer-styles-preset-1764v71 {
+  font-family: "Stack Sans Text", "Stack Sans Text Placeholder", sans-serif !important;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on !important;
+  font-weight: 300 !important;
+  line-height: 1.82 !important;
+  letter-spacing: 0.018em !important;
+  word-spacing: 0.045em !important;
+}
+@media (max-width: 809.98px) {
+  .framer-i9orE .framer-s03i3i p {
+    font-size: 17px !important;
+    line-height: 1.82 !important;
+    letter-spacing: 0.02em !important;
+    word-spacing: 0.05em !important;
+  }
+}
+
+/* Remove "LEARN MORE ->" links on About and What We Do sections */
+.framer-i9orE .framer-hbo8-container,
+.framer-i9orE .framer-9s8nbw-container,
+.framer-i9orE .framer-18nik69-container,
+.framer-i9orE a[aria-label^="Learn More"] {
+  display: none !important;
+}
+
 /* Navbar AS mark: slightly larger for the square 166x163 emblem */
 .framer-UPOM4 img[src*="asccentify-logo.png"] {
   transform: scale(1.22) !important;
   transform-origin: center !important;
+}
+
+/* Navbar "TALK TO AN EXPERT" CTA: 3 overlapping team avatars, square-rounded (8px), same color */
+nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"] {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 0 20px 0 11px !important;
+  height: 48px !important;
+  width: auto !important;
+  border-radius: 8px !important;
+}
+nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"] .asc-nav-cta-avatars {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: none !important;
+  pointer-events: none;
+}
+nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"] .asc-nav-cta-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  background: #1a1e20;
+  box-sizing: border-box;
+  flex: none;
+}
+nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"] .asc-nav-cta-avatar + .asc-nav-cta-avatar {
+  margin-left: -8px;
+}
+nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"] .asc-nav-cta-avatar img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+}
+html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1ufpp1n-container a[aria-label="talk to an expert"] .asc-nav-cta-avatar,
+nav.framer-tR7CP[data-framer-name*="Light"] .framer-1ufpp1n-container a[aria-label="talk to an expert"] .asc-nav-cta-avatar {
+  border-color: #090b0c;
 }
 
 /* ── White editorial CTA section ("Your business is better than it looks.") ── */
@@ -786,7 +962,34 @@ export function initEdgeBlurs() {
       document.body.appendChild(cueEl);
     }
 
+    const ensureNavCtaAvatars = () => {
+      document.querySelectorAll('nav.framer-tR7CP .framer-1ufpp1n-container a[aria-label="talk to an expert"]').forEach((ctaLink) => {
+        if (ctaLink.querySelector(".asc-nav-cta-avatars")) return;
+        const wrap = document.createElement("span");
+        wrap.className = "asc-nav-cta-avatars";
+        wrap.setAttribute("aria-hidden", "true");
+        for (const src of ["/assets/avatar-1.png", "/assets/avatar-2.png", "/assets/avatar-3.png"]) {
+          const item = document.createElement("span");
+          item.className = "asc-nav-cta-avatar";
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = "";
+          img.loading = "eager";
+          img.decoding = "async";
+          item.appendChild(img);
+          wrap.appendChild(item);
+        }
+        const textBox = ctaLink.querySelector(".framer-wzq0cy");
+        if (textBox) {
+          ctaLink.insertBefore(wrap, textBox);
+        } else {
+          ctaLink.prepend(wrap);
+        }
+      });
+    };
+
     const updateVisibility = () => {
+      ensureNavCtaAvatars();
       const doc = document.documentElement;
       const nav = [...document.querySelectorAll(".framer-tR7CP")].find((n) => n.getBoundingClientRect().width > 0) || document.querySelector(".framer-tR7CP");
       const navName = nav?.getAttribute("data-framer-name") || "";
@@ -840,7 +1043,13 @@ export function initEdgeBlurs() {
         bottomEl.classList.toggle("asc-blur-hidden", remaining <= 120);
       }
 
-      topEl.classList.toggle("asc-blur-hidden", window.scrollY <= 10 || isLightNav || isMobileMenuOpen);
+      const cta = document.querySelector('section[data-framer-name="CTA"]');
+      const ctaRect = cta?.getBoundingClientRect();
+      const isNearWhiteCta = Boolean(ctaRect && ctaRect.top < 260 && ctaRect.bottom > 8);
+      const isOverWhiteCta = Boolean(ctaRect && ctaRect.top < 54 && ctaRect.bottom > 28);
+      doc.classList.toggle("asc-hide-cta-shadow", isNearWhiteCta && !isLightNav && !isMobileMenuOpen);
+      doc.classList.toggle("asc-over-white-cta", isOverWhiteCta && !isLightNav && !isMobileMenuOpen);
+      topEl.classList.toggle("asc-blur-hidden", window.scrollY <= 10 || isLightNav || isMobileMenuOpen || isOverWhiteCta);
     };
 
     updateVisibility();
@@ -848,6 +1057,7 @@ export function initEdgeBlurs() {
     window.addEventListener("resize", updateVisibility, { passive: true });
     new MutationObserver(updateVisibility).observe(document.body, {
       attributes: true,
+      childList: true,
       attributeFilter: ["data-framer-name"],
       subtree: true,
     });

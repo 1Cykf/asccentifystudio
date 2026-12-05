@@ -38,19 +38,6 @@ nav.framer-tR7CP {
   nav.framer-tR7CP .framer-1g9lty3 .framer-efelhb-container {
     display: none !important;
   }
-  nav.framer-tR7CP .framer-1g9lty3 .framer-1wvjjh7,
-  nav.framer-tR7CP .framer-1g9lty3 .framer-9ycfc6 {
-    position: static !important;
-    transform: none !important;
-    will-change: auto !important;
-  }
-  nav.framer-tR7CP .framer-1g9lty3 .framer-3d6qea-container {
-    position: absolute !important;
-    left: 50% !important;
-    top: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    z-index: 5 !important;
-  }
   nav.framer-tR7CP .framer-3d6qea-container a[aria-label="Services"] {
     display: inline-flex !important;
     align-items: center !important;
@@ -102,7 +89,8 @@ nav.framer-tR7CP {
 
   position: fixed;
   top: 70px;
-  left: 50%;
+  right: 24px;
+  left: auto;
   width: min(860px, calc(100vw - 32px));
   z-index: 40;
   background: var(--dd-bg);
@@ -118,7 +106,7 @@ nav.framer-tR7CP {
   gap: 18px;
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(-50%, -8px, 0) scale(0.985);
+  transform: translate3d(0, -8px, 0) scale(0.985);
   transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -155,7 +143,7 @@ nav.framer-tR7CP {
 #${DROPDOWN_ID}[data-open="true"] {
   opacity: 1;
   pointer-events: auto;
-  transform: translate3d(-50%, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @media (max-width: 809.98px) {
@@ -167,15 +155,14 @@ nav.framer-tR7CP {
 #${DROPDOWN_ID} .asc-dd-left {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  justify-content: center;
   min-width: 0;
 }
 
 #${DROPDOWN_ID} .asc-dd-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
 #${DROPDOWN_ID} .asc-dd-item {
@@ -244,10 +231,10 @@ nav.framer-tR7CP {
 }
 
 #${DROPDOWN_ID} .asc-dd-item-title {
-  font-family: "Stack Sans Headline", "Stack Sans Headline Placeholder", sans-serif;
+  font-family: "Stack Sans Text", "Stack Sans Text Placeholder", sans-serif;
   font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
-  font-size: 14.5px;
-  font-weight: 300;
+  font-size: 15px;
+  font-weight: 400;
   line-height: 1.25;
   color: var(--dd-title);
   letter-spacing: 0em;
@@ -260,50 +247,6 @@ nav.framer-tR7CP {
   font-weight: 300;
   line-height: 1.45;
   color: var(--dd-desc);
-}
-
-#${DROPDOWN_ID} .asc-dd-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px 2px;
-  border-top: 1px solid var(--dd-divider);
-}
-
-#${DROPDOWN_ID} .asc-dd-foot-meta {
-  font-family: "Fragment Mono", "Fragment Mono Placeholder", monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--dd-muted);
-}
-
-#${DROPDOWN_ID} .asc-dd-foot-link {
-  font-family: "Fragment Mono", "Fragment Mono Placeholder", monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--dd-title);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  opacity: 0.86;
-  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#${DROPDOWN_ID} .asc-dd-foot-arrow {
-  display: inline-block;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#${DROPDOWN_ID} .asc-dd-foot-link:hover {
-  opacity: 1;
-}
-
-#${DROPDOWN_ID} .asc-dd-foot-link:hover .asc-dd-foot-arrow {
-  transform: translateX(5px);
 }
 
 #${DROPDOWN_ID} .asc-dd-side {
@@ -386,7 +329,7 @@ nav.framer-tR7CP {
   font-family: "Stack Sans Headline", "Stack Sans Headline Placeholder", sans-serif;
   font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
   font-size: 19px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.2;
   letter-spacing: 0em;
   color: var(--dd-title);
@@ -408,25 +351,61 @@ nav.framer-tR7CP {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   width: 100%;
-  padding: 11px 16px;
-  border-radius: 999px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
   background: var(--dd-cta-bg);
   color: var(--dd-cta-fg);
-  font-family: "Fragment Mono", "Fragment Mono Placeholder", monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-family: "Stack Sans Text", "Stack Sans Text Placeholder", sans-serif;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
   box-sizing: border-box;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  white-space: nowrap;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+#${DROPDOWN_ID} .asc-dd-cta-roll {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+
+#${DROPDOWN_ID} .asc-dd-cta-line,
+#${DROPDOWN_ID} .asc-dd-cta-clone {
+  display: block;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#${DROPDOWN_ID} .asc-dd-cta-clone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(115%);
 }
 
 #${DROPDOWN_ID} .asc-dd-cta:hover {
-  transform: translateY(-1px);
-  opacity: 0.92;
+  transform: translateY(-2px);
+  opacity: 0.94;
+}
+
+#${DROPDOWN_ID} .asc-dd-cta:active {
+  transform: scale(0.97);
+}
+
+#${DROPDOWN_ID} .asc-dd-cta:hover .asc-dd-cta-line {
+  transform: translateY(-115%);
+}
+
+#${DROPDOWN_ID} .asc-dd-cta:hover .asc-dd-cta-clone {
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -457,23 +436,19 @@ function buildPanel() {
   ).join("");
 
   const TEAM_AVATARS = [
-    { src: "/assets/avatar-1.png", alt: "Creative Director" },
-    { src: "/assets/avatar-2.png", alt: "Product Designer" },
-    { src: "/assets/avatar-3.png", alt: "Lead Engineer" },
-    { src: "/assets/avatar-4.png", alt: "Brand Strategist" },
+    "/assets/avatar-1.png",
+    "/assets/avatar-2.png",
+    "/assets/avatar-3.png",
+    "/assets/avatar-4.png",
   ];
 
   const stackBadges = TEAM_AVATARS.map(
-    (a) => `<span class="asc-dd-badge" title="${a.alt}"><img src="${a.src}" alt="${a.alt}" loading="eager" decoding="async" /></span>`,
+    (src) => `<span class="asc-dd-badge"><img src="${src}" alt="" loading="eager" decoding="async" /></span>`,
   ).join("");
 
   el.innerHTML = `
     <div class="asc-dd-left">
       <div class="asc-dd-grid">${itemsHtml}</div>
-      <div class="asc-dd-foot">
-        <span class="asc-dd-foot-meta">04 Disciplines · Brand, Web, Apps &amp; Design</span>
-        <a class="asc-dd-foot-link" href="/service">All services <span class="asc-dd-foot-arrow" aria-hidden="true">→</span></a>
-      </div>
     </div>
     <div class="asc-dd-side">
       <div class="asc-dd-side-top">
@@ -483,8 +458,7 @@ function buildPanel() {
         <p class="asc-dd-side-desc">Book a 30-min discovery call. We look at what you have and map out what to build first.</p>
       </div>
       <a class="asc-dd-cta" href="/contact">
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M5.2 1.8v2.4M10.8 1.8v2.4M2.2 6.8h11.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        Talk to an expert
+        <span class="asc-dd-cta-roll"><span class="asc-dd-cta-line">Talk to an expert</span><span class="asc-dd-cta-clone" aria-hidden="true">Talk to an expert</span></span>
       </a>
     </div>`;
 
