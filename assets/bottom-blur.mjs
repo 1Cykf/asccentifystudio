@@ -170,7 +170,7 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
 }
 
 @media (min-width: 810px) {
-  /* Contain 3D Hero scene cleanly inside Hero & tuck Hero copy+CTA into the bottom-left corner like Fragment */
+  /* Contain 3D Hero scene cleanly inside Hero & tuck Hero copy+CTA into the bottom-left corner (Image 1 layout) */
   .framer-i9orE .framer-7o1u1h {
     overflow: clip !important;
     width: calc(100% + 96px) !important;
@@ -188,8 +188,10 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
     gap: 28px !important;
   }
   .framer-i9orE .framer-nkwvob {
-    width: auto !important;
-    max-width: 390px !important;
+    width: 395px !important;
+    min-width: 395px !important;
+    max-width: 395px !important;
+    flex: none !important;
   }
   .framer-i9orE .framer-nkwvob p {
     font-size: 15.5px !important;
@@ -213,9 +215,9 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
   .framer-0XRIV .framer-wnvsd6 .framer-styles-preset-1iu62qj,
   .framer-0XRIV .framer-pi2p2q .framer-styles-preset-1iu62qj,
   .framer-iMRuZ .framer-1io2ukm .framer-styles-preset-1iu62qj {
-    font-size: 22.8px !important;
-    --framer-font-size: 22.8px !important;
-    letter-spacing: 0.2em !important;
+    font-size: 15px !important;
+    --framer-font-size: 15px !important;
+    letter-spacing: 0.18em !important;
     line-height: 1.2 !important;
   }
   .framer-i9orE .framer-17uuuhg {
@@ -286,8 +288,8 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
   /* Homepage mobile hero, spacing, and typography consistency */
   .framer-i9orE .framer-7o1u1h {
     height: auto !important;
-    min-height: min(100svh, 800px) !important;
-    padding: 108px 0 64px !important;
+    min-height: min(100svh, 740px) !important;
+    padding: 108px 0 40px !important;
     overflow: clip !important;
   }
   .framer-i9orE .framer-15bue4i {
@@ -313,11 +315,14 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
     overflow: visible !important;
     margin: 0 !important;
   }
-  .framer-i9orE .framer-ddz0mt,
+  .framer-i9orE .framer-115rr1i .trusted-teams {
+    padding: 40px 20px 32px !important;
+  }
   .framer-i9orE .framer-tbuj4d {
-    height: 96px !important;
+    height: 72px !important;
     min-height: 0 !important;
   }
+  .framer-i9orE .framer-ddz0mt,
   .framer-i9orE .framer-y7w02v {
     display: none !important;
     height: 0 !important;
@@ -328,9 +333,9 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
     padding-top: 20px !important;
   }
   .framer-i9orE .framer-17uuuhg {
-    gap: 64px !important;
-    padding-top: 24px !important;
-    padding-bottom: 24px !important;
+    gap: 52px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
   }
   .framer-i9orE .framer-se1uv2 {
     gap: 24px !important;
@@ -356,8 +361,8 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
   .framer-0XRIV .framer-pi2p2q .framer-styles-preset-1iu62qj,
   .framer-iMRuZ .framer-1io2ukm .framer-styles-preset-1iu62qj {
     font-family: "Fragment Mono", "Fragment Mono Placeholder", monospace !important;
-    font-size: 16px !important;
-    --framer-font-size: 16px !important;
+    font-size: 13px !important;
+    --framer-font-size: 13px !important;
     line-height: 1.2 !important;
     letter-spacing: 0.16em !important;
     white-space: nowrap !important;
@@ -956,6 +961,30 @@ section.framer-608mq3 a:hover * {
 .framer-UPOM4:hover {
   transform: scale(1.04);
   opacity: 0.9;
+}
+
+/* Contact page (/contact): scale down oversized display headings & match Discovery Call / What Happens */
+.framer-in23k .framer-styles-preset-kmfmac,
+.framer-in23k .asc-call-expect__head h2 {
+  font-size: clamp(32px, 3.8vw, 54px) !important;
+  --framer-font-size: clamp(32px, 3.8vw, 54px) !important;
+  line-height: 1.08 !important;
+  --framer-line-height: 1.08 !important;
+}
+.framer-in23k .asc-call-expect__head h2 {
+  max-width: 24ch !important;
+}
+.framer-in23k .framer-styles-preset-1h4t8fd {
+  font-size: clamp(16px, 1.35vw, 20px) !important;
+  --framer-font-size: clamp(16px, 1.35vw, 20px) !important;
+  line-height: 1.45 !important;
+}
+.framer-in23k .framer-styles-preset-1iu62qj,
+.framer-in23k .asc-call-expect__head p {
+  font-size: 13px !important;
+  --framer-font-size: 13px !important;
+  letter-spacing: 0.18em !important;
+  line-height: 1.2 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
