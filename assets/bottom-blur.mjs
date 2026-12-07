@@ -230,8 +230,7 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
     min-height: 0 !important;
   }
   .framer-i9orE .framer-y7w02v {
-    display: none !important;
-    height: 0 !important;
+    height: 64px !important;
     min-height: 0 !important;
   }
   .framer-i9orE .framer-tbuj4d {
@@ -271,8 +270,7 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
     height: 120px !important;
   }
   .framer-i9orE .framer-y7w02v {
-    display: none !important;
-    height: 0 !important;
+    height: 52px !important;
   }
   .framer-i9orE .framer-tbuj4d {
     height: 108px !important;
@@ -324,8 +322,7 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
   }
   .framer-i9orE .framer-ddz0mt,
   .framer-i9orE .framer-y7w02v {
-    display: none !important;
-    height: 0 !important;
+    height: 64px !important;
     min-height: 0 !important;
   }
   .framer-i9orE .framer-scyxmf {
@@ -496,6 +493,62 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
     align-self: flex-end !important;
     width: auto !important;
   }
+  nav.framer-tR7CP .asc-mobile-services {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: -10px 0 0;
+    padding: 0;
+    width: 100%;
+  }
+  nav.framer-tR7CP .asc-mobile-svc-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 6px 6px 2px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.78);
+    font-family: "Instrument Sans", "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+  nav.framer-tR7CP[data-framer-name*="Light"] .asc-mobile-svc-link {
+    color: rgba(17, 17, 17, 0.78);
+  }
+  nav.framer-tR7CP .asc-mobile-svc-link:active {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+  nav.framer-tR7CP[data-framer-name*="Light"] .asc-mobile-svc-link:active {
+    background-color: rgba(0, 0, 0, 0.06);
+    color: #000000;
+  }
+  nav.framer-tR7CP .asc-mobile-svc-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  nav.framer-tR7CP .asc-mobile-svc-ico {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    opacity: 0.65;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  nav.framer-tR7CP .asc-mobile-svc-arrow {
+    font-size: 12px;
+    opacity: 0.42;
+    flex-shrink: 0;
+  }
   nav.framer-tR7CP .framer-ssk38l p,
   nav.framer-tR7CP .framer-ssk38l a {
     font-family: "Stack Sans Text", "Stack Sans Text Placeholder", sans-serif !important;
@@ -596,22 +649,34 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
   nav.framer-tR7CP.asc-menu-open .framer-qupo6v p {
     animation: asc-menu-item-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
   }
+  nav.framer-tR7CP.asc-menu-open .asc-mobile-svc-link:nth-child(1) {
+    animation: asc-menu-item-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+  }
+  nav.framer-tR7CP.asc-menu-open .asc-mobile-svc-link:nth-child(2) {
+    animation: asc-menu-item-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both;
+  }
+  nav.framer-tR7CP.asc-menu-open .asc-mobile-svc-link:nth-child(3) {
+    animation: asc-menu-item-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+  nav.framer-tR7CP.asc-menu-open .asc-mobile-svc-link:nth-child(4) {
+    animation: asc-menu-item-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
   nav.framer-tR7CP.asc-menu-open .framer-1153c4i {
     transform-origin: left center !important;
-    animation: asc-menu-line-draw 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    animation: asc-menu-line-draw 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.17s both;
   }
   nav.framer-tR7CP.asc-menu-open .framer-1crn9bq p {
-    animation: asc-menu-item-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    animation: asc-menu-item-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.19s both;
   }
   nav.framer-tR7CP.asc-menu-open .framer-1i9oi0v {
     transform-origin: left center !important;
-    animation: asc-menu-line-draw 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+    animation: asc-menu-line-draw 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
   }
   nav.framer-tR7CP.asc-menu-open .framer-osdhh0 p {
-    animation: asc-menu-item-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    animation: asc-menu-item-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
   }
   nav.framer-tR7CP.asc-menu-open .framer-ssk38l a {
-    animation: asc-menu-cta-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+    animation: asc-menu-cta-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.29s both;
   }
 }
 
@@ -857,8 +922,8 @@ a[href*="/work/"]:hover img {
 
 /* Remove "LEARN MORE ->" links on About and What We Do sections */
 .framer-i9orE .framer-hbo8-container,
-.framer-i9orE .framer-9s8nbw-container,
-.framer-i9orE .framer-18nik69-container,
+.framer-i9orE .framer-19s8nbw-container,
+.framer-i9orE .framer-8nik69-container,
 .framer-i9orE a[aria-label^="Learn More"] {
   display: none !important;
 }
@@ -1079,6 +1144,64 @@ export function initEdgeBlurs() {
       });
     };
 
+    const MOBILE_SERVICES = [
+      {
+        title: "Creative Posting",
+        href: "/service#ways-1",
+        svg: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+      },
+      {
+        title: "Website Development",
+        href: "/service#ways-2",
+        svg: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><path d="M9 14l-2 2 2 2"/><path d="M15 14l2 2-2 2"/></svg>`,
+      },
+      {
+        title: "App Development",
+        href: "/service#ways-3",
+        svg: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>`,
+      },
+      {
+        title: "Product Design",
+        href: "/service#ways-4",
+        svg: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+      },
+    ];
+
+    const ensureMobileServicesList = (navEl) => {
+      if (!navEl || window.innerWidth >= 810) return;
+      const hw = navEl.querySelector(".framer-hwse7b");
+      const servicesRow = hw?.querySelector(".framer-qupo6v");
+      if (!hw || !servicesRow || hw.querySelector(".asc-mobile-services")) return;
+
+      const list = document.createElement("div");
+      list.className = "asc-mobile-services";
+      for (const svc of MOBILE_SERVICES) {
+        const a = document.createElement("a");
+        a.className = "asc-mobile-svc-link";
+        a.href = svc.href;
+        a.innerHTML = `<span class="asc-mobile-svc-left"><span class="asc-mobile-svc-ico" aria-hidden="true">${svc.svg}</span><span>${svc.title}</span></span><span class="asc-mobile-svc-arrow" aria-hidden="true">&#8599;</span>`;
+        a.addEventListener("click", (e) => {
+          const closeBtn = navEl.querySelector('button[class*="framer-edtgd"]');
+          if (window.location.pathname === "/service") {
+            const hashId = svc.href.split("#")[1];
+            const dest = hashId ? document.getElementById(hashId) : null;
+            if (dest) {
+              e.preventDefault();
+              closeBtn?.click();
+              setTimeout(() => {
+                dest.scrollIntoView({ behavior: "smooth", block: "start" });
+                history.replaceState(null, "", svc.href);
+              }, 120);
+              return;
+            }
+          }
+          closeBtn?.click();
+        });
+        list.appendChild(a);
+      }
+      servicesRow.insertAdjacentElement("afterend", list);
+    };
+
     const updateVisibility = () => {
       ensureNavCtaAvatars();
       const doc = document.documentElement;
@@ -1089,6 +1212,7 @@ export function initEdgeBlurs() {
 
       if (nav) {
         nav.classList.toggle("asc-menu-open", isMobileMenuOpen);
+        if (isMobileMenuOpen) ensureMobileServicesList(nav);
         const mobCta = nav.querySelector(".framer-ssk38l a");
         if (mobCta && !mobCta.querySelector(".asc-mobile-cta-roll")) {
           const label = mobCta.textContent?.trim() || "TALK TO AN EXPERT";
@@ -1165,5 +1289,6 @@ export function initEdgeBlurs() {
 
 import "./services-dropdown.mjs";
 import "./contact-cards-live.mjs";
+import "./testimonials-carousel.mjs";
 
 initEdgeBlurs();
