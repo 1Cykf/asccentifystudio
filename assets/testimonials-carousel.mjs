@@ -28,7 +28,7 @@ const TESTIMONIALS = [
     role: "Founder & CEO, Outsmartt",
     quote: "",
     avatar: "",
-    logo: "outsmartt",
+    logo: "",
   },
   {
     name: "Sparsh Sharma",
@@ -211,13 +211,6 @@ const TESTI_CSS = `
   text-transform: uppercase;
   color: var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2);
 }
-#${SECTION_ID} .asc-testi-dotmark {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #c9d0d2;
-  flex: none;
-}
 #${SECTION_ID} .asc-testi-heading {
   margin: 0;
   font-family: "Stack Sans Headline", "Stack Sans Headline Placeholder", sans-serif;
@@ -227,9 +220,6 @@ const TESTI_CSS = `
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2);
-}
-#${SECTION_ID} .asc-testi-heading span {
-  color: #ffffff;
 }
 #${SECTION_ID} .asc-testi-controls {
   display: inline-flex;
@@ -311,14 +301,25 @@ const TESTI_CSS = `
   gap: 14px;
   min-width: 0;
 }
+#${SECTION_ID} .asc-testi-stack {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
 #${SECTION_ID} .asc-testi-avatar {
-  width: 46px;
-  height: 46px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   background: #101214;
-  border: 1px solid rgba(201, 208, 210, 0.16);
+  border: 1px solid rgba(201, 208, 210, 0.22);
+  box-sizing: border-box;
   flex: none;
   overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+#${SECTION_ID} .asc-testi-avatar[data-avatar-placeholder="blank"] {
+  border: 1px dashed rgba(201, 208, 210, 0.22);
 }
 #${SECTION_ID} .asc-testi-avatar img {
   display: block;
@@ -327,18 +328,77 @@ const TESTI_CSS = `
   object-fit: cover;
   object-position: center 20%;
 }
+#${SECTION_ID} .asc-testi-logo-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin-left: -13px;
+  flex: none;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #08090a;
+  user-select: none;
+  pointer-events: none;
+}
+#${SECTION_ID} .asc-testi-logo-circle[data-logo-placeholder="blank"] {
+  background: #101214;
+  box-shadow: inset 0 0 0 1px rgba(201, 208, 210, 0.2);
+}
+#${SECTION_ID} .asc-testi-logo--thumbpin {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+#${SECTION_ID} .asc-testi-thumbpin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #e51924;
+  display: block;
+}
+#${SECTION_ID} .asc-testi-logo--scale {
+  background: #000000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+#${SECTION_ID} .asc-testi-logo--backend {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+#${SECTION_ID} .asc-testi-backend {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+  font-family: "Stack Sans Text", "Inter", sans-serif;
+  line-height: 1;
+}
+#${SECTION_ID} .asc-testi-backend-box {
+  width: 15px;
+  height: 18px;
+  border-radius: 3px;
+  background: #353739;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+#${SECTION_ID} .asc-testi-backend-e {
+  font-size: 12px;
+  font-weight: 800;
+  color: #353739;
+  letter-spacing: -0.03em;
+}
 #${SECTION_ID} .asc-testi-names {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
-}
-#${SECTION_ID} .asc-testi-name-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  flex-wrap: wrap;
 }
 #${SECTION_ID} .asc-testi-name {
   margin: 0;
@@ -363,79 +423,6 @@ const TESTI_CSS = `
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-#${SECTION_ID} .asc-testi-brand {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  user-select: none;
-  pointer-events: none;
-}
-#${SECTION_ID} .asc-testi-thumbpin-tile {
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-}
-#${SECTION_ID} .asc-testi-thumbpin-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 1.5px;
-  background: #e51924;
-  display: block;
-}
-#${SECTION_ID} .asc-testi-scale {
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-}
-#${SECTION_ID} .asc-testi-outsmartt {
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
-  background: #0c1a14;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-}
-#${SECTION_ID} .asc-testi-backend {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font-family: "Stack Sans Text", "Inter", sans-serif;
-  line-height: 1;
-}
-#${SECTION_ID} .asc-testi-backend-box {
-  width: 20px;
-  height: 22px;
-  border-radius: 5px;
-  background: #2f3134;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #ffffff;
-}
-#${SECTION_ID} .asc-testi-backend-e {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: #d6dadc;
-  letter-spacing: -0.02em;
 }
 #${SECTION_ID} .asc-testi-quote {
   margin: 0;
@@ -495,9 +482,14 @@ const TESTI_CSS = `
   #${SECTION_ID} .asc-testi-person {
     gap: 10px;
   }
-  #${SECTION_ID} .asc-testi-avatar {
-    width: 40px;
-    height: 40px;
+  #${SECTION_ID} .asc-testi-avatar,
+  #${SECTION_ID} .asc-testi-logo-circle {
+    width: 38px;
+    height: 38px;
+  }
+  #${SECTION_ID} .asc-testi-logo-circle {
+    margin-left: -11px;
+    border-width: 2px;
   }
   #${SECTION_ID} .asc-testi-btn {
     width: 38px;
@@ -520,20 +512,17 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function renderLogo(kind) {
+function renderLogoCircle(kind) {
   if (kind === "thumbpin") {
-    return `<span class="asc-testi-brand" aria-label="Thumbpin"><span class="asc-testi-thumbpin-tile"><span class="asc-testi-thumbpin-dot"></span></span></span>`;
+    return `<div class="asc-testi-logo-circle asc-testi-logo--thumbpin" aria-label="Thumbpin"><span class="asc-testi-thumbpin-dot"></span></div>`;
   }
   if (kind === "scale") {
-    return `<span class="asc-testi-brand" aria-label="Scale Engineer"><span class="asc-testi-scale"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="9" height="3"/><rect x="11" y="5" width="3" height="6"/><rect x="8" y="5" width="3" height="3"/><rect x="5" y="8" width="3" height="3"/><rect x="2" y="11" width="3" height="3"/></svg></span></span>`;
-  }
-  if (kind === "outsmartt") {
-    return `<span class="asc-testi-brand" aria-label="OutSmartt"><span class="asc-testi-outsmartt"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="4" cy="10" r="1.8" fill="currentColor"/><circle cx="11.5" cy="10" r="4.8" stroke="currentColor" stroke-width="2.1"/></svg></span></span>`;
+    return `<div class="asc-testi-logo-circle asc-testi-logo--scale" aria-label="Scale Engineer"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="9" height="3"/><rect x="11" y="5" width="3" height="6"/><rect x="8" y="5" width="3" height="3"/><rect x="5" y="8" width="3" height="3"/><rect x="2" y="11" width="3" height="3"/></svg></div>`;
   }
   if (kind === "backend") {
-    return `<span class="asc-testi-brand" aria-label="Backend Engineer"><span class="asc-testi-backend"><span class="asc-testi-backend-box">B</span><span class="asc-testi-backend-e">e.</span></span></span>`;
+    return `<div class="asc-testi-logo-circle asc-testi-logo--backend" aria-label="Backend Engineer"><span class="asc-testi-backend"><span class="asc-testi-backend-box">B</span><span class="asc-testi-backend-e">e.</span></span></div>`;
   }
-  return "";
+  return `<div class="asc-testi-logo-circle" data-logo-placeholder="blank"></div>`;
 }
 
 function buildTrustedSection() {
@@ -571,12 +560,12 @@ function buildSection() {
         ${quoteHtml}
         <div class="asc-testi-meta">
           <div class="asc-testi-person">
-            <div class="asc-testi-avatar" data-avatar-placeholder="${item.avatar ? "filled" : "blank"}" aria-hidden="true">${avatarInner}</div>
+            <div class="asc-testi-stack" aria-hidden="true">
+              <div class="asc-testi-avatar" data-avatar-placeholder="${item.avatar ? "filled" : "blank"}">${avatarInner}</div>
+              ${renderLogoCircle(item.logo)}
+            </div>
             <div class="asc-testi-names">
-              <div class="asc-testi-name-row">
-                <h3 class="asc-testi-name">${escapeHtml(item.name)}</h3>
-                ${renderLogo(item.logo)}
-              </div>
+              <h3 class="asc-testi-name">${escapeHtml(item.name)}</h3>
               <p class="asc-testi-role">${escapeHtml(item.role)}</p>
             </div>
           </div>
@@ -597,7 +586,7 @@ function buildSection() {
   sec.innerHTML = `
     <div class="asc-testi-head">
       <div class="asc-testi-titlewrap">
-        <p class="asc-testi-kicker"><span class="asc-testi-dotmark" aria-hidden="true"></span>Testimonial</p>
+        <p class="asc-testi-kicker">Testimonial</p>
         <h2 class="asc-testi-heading">What companies <span>think about us</span></h2>
       </div>
       <div class="asc-testi-controls">
