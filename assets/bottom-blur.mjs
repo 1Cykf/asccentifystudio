@@ -1147,22 +1147,22 @@ export function initEdgeBlurs() {
     const MOBILE_SERVICES = [
       {
         title: "Creative Posting",
-        href: "/service#ways-1",
+        href: "/creative-posting",
         svg: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
       },
       {
         title: "Website Development",
-        href: "/service#ways-2",
+        href: "/website-development",
         svg: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><path d="M9 14l-2 2 2 2"/><path d="M15 14l2 2-2 2"/></svg>`,
       },
       {
         title: "App Development",
-        href: "/service#ways-3",
+        href: "/app-development",
         svg: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>`,
       },
       {
         title: "Product Design",
-        href: "/service#ways-4",
+        href: "/product-design",
         svg: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
       },
     ];
@@ -1171,7 +1171,15 @@ export function initEdgeBlurs() {
       if (!navEl || window.innerWidth >= 810) return;
       const hw = navEl.querySelector(".framer-hwse7b");
       const servicesRow = hw?.querySelector(".framer-qupo6v");
-      if (!hw || !servicesRow || hw.querySelector(".asc-mobile-services")) return;
+      if (!hw || !servicesRow) return;
+
+      const servicesAnchor = servicesRow.querySelector("a");
+      if (servicesAnchor && !servicesAnchor.dataset.ascNoNav) {
+        servicesAnchor.dataset.ascNoNav = "1";
+        servicesAnchor.addEventListener("click", (e) => e.preventDefault());
+      }
+
+      if (hw.querySelector(".asc-mobile-services")) return;
 
       const list = document.createElement("div");
       list.className = "asc-mobile-services";
@@ -1180,21 +1188,8 @@ export function initEdgeBlurs() {
         a.className = "asc-mobile-svc-link";
         a.href = svc.href;
         a.innerHTML = `<span class="asc-mobile-svc-left"><span class="asc-mobile-svc-ico" aria-hidden="true">${svc.svg}</span><span>${svc.title}</span></span><span class="asc-mobile-svc-arrow" aria-hidden="true">&#8599;</span>`;
-        a.addEventListener("click", (e) => {
+        a.addEventListener("click", () => {
           const closeBtn = navEl.querySelector('button[class*="framer-edtgd"]');
-          if (window.location.pathname === "/service") {
-            const hashId = svc.href.split("#")[1];
-            const dest = hashId ? document.getElementById(hashId) : null;
-            if (dest) {
-              e.preventDefault();
-              closeBtn?.click();
-              setTimeout(() => {
-                dest.scrollIntoView({ behavior: "smooth", block: "start" });
-                history.replaceState(null, "", svc.href);
-              }, 120);
-              return;
-            }
-          }
           closeBtn?.click();
         });
         list.appendChild(a);
@@ -1290,6 +1285,5 @@ export function initEdgeBlurs() {
 import "./services-dropdown.mjs";
 import "./contact-cards-live.mjs";
 import "./testimonials-carousel.mjs";
-import "./services-illustrations-trial.mjs";
 
 initEdgeBlurs();

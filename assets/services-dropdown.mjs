@@ -6,25 +6,25 @@ const SERVICES = [
   {
     title: "Creative Posting",
     desc: "Planned social media visuals that keep your brand recognisable in every post.",
-    href: "/service#ways-1",
+    href: "/creative-posting",
     icon: `<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.4" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1.4" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1.4" stroke="currentColor" stroke-width="1.4"/><path d="M12.75 10.2v5.1M10.2 12.75h5.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`,
   },
   {
     title: "Website Development",
     desc: "Fast, responsive websites that explain what you do and make contact easy.",
-    href: "/service#ways-2",
+    href: "/website-development",
     icon: `<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M6.2 5.4 2.6 9l3.6 3.6M11.8 5.4 15.4 9l-3.6 3.6M10 4.2 8 13.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   },
   {
     title: "App Development",
     desc: "Mobile apps with clear flows, from early screens to a working product.",
-    href: "/service#ways-3",
+    href: "/app-development",
     icon: `<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="5" y="2.25" width="8" height="13.5" rx="1.8" stroke="currentColor" stroke-width="1.4"/><path d="M7.8 13.25h2.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`,
   },
   {
     title: "Product Design",
     desc: "Research, wireframes and polished interfaces shaped around your users.",
-    href: "/service#ways-4",
+    href: "/product-design",
     icon: `<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.75" width="13" height="12.5" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.75h13M7.25 6.75v8.5" stroke="currentColor" stroke-width="1.4"/></svg>`,
   },
 ];
@@ -558,25 +558,18 @@ export function initServicesDropdown() {
 
     document.addEventListener("click", (e) => {
       const t = e.target;
-      if (window.innerWidth >= 810 && isTriggerEl(t)) {
+      if (isTriggerEl(t)) {
         e.preventDefault();
-        const currentlyOpen = panel.getAttribute("data-open") === "true";
-        setOpen(!currentlyOpen);
+        if (window.innerWidth >= 810) {
+          const currentlyOpen = panel.getAttribute("data-open") === "true";
+          setOpen(!currentlyOpen);
+        }
         return;
       }
       if (panel.contains(t)) {
         const link = t instanceof Element ? t.closest("a") : null;
         if (link) {
           setOpen(false);
-          const href = link.getAttribute("href");
-          if (href && href.includes("#") && window.location.pathname === "/service") {
-            const hashId = href.split("#")[1];
-            const dest = document.getElementById(hashId);
-            if (dest) {
-              e.preventDefault();
-              dest.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-          }
         }
         return;
       }

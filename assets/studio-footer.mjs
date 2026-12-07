@@ -838,10 +838,10 @@ export function StudioFooter({ isLight = false, style = {} }) {
           h(
             "div",
             { className: "asc-footer-list" },
-            h(RollLink, { className: linkClass, href: "/service", label: "Creative Posting" }),
-            h(RollLink, { className: linkClass, href: "/service", label: "Website Development" }),
-            h(RollLink, { className: linkClass, href: "/service", label: "App Development" }),
-            h(RollLink, { className: linkClass, href: "/service", label: "Product Design" })
+            h(RollLink, { className: linkClass, href: "/creative-posting", label: "Creative Posting" }),
+            h(RollLink, { className: linkClass, href: "/website-development", label: "Website Development" }),
+            h(RollLink, { className: linkClass, href: "/app-development", label: "App Development" }),
+            h(RollLink, { className: linkClass, href: "/product-design", label: "Product Design" })
           )
         ),
         h(

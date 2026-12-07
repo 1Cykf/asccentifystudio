@@ -36,7 +36,6 @@ const htmlFiles = [
   "contact/index.html",
   "pp/index.html",
   "terms/index.html",
-  "service/index.html",
   "work/index.html",
   "work/bsr/index.html",
   "work/ewm/index.html",
