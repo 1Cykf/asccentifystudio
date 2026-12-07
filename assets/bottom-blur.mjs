@@ -646,6 +646,10 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
       transform: translateY(0) scale(1);
     }
   }
+  nav.framer-tR7CP.asc-menu-open .framer-qupo6v a {
+    pointer-events: none !important;
+    cursor: default !important;
+  }
   nav.framer-tR7CP.asc-menu-open .framer-qupo6v p {
     animation: asc-menu-item-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
   }
@@ -1176,7 +1180,15 @@ export function initEdgeBlurs() {
       const servicesAnchor = servicesRow.querySelector("a");
       if (servicesAnchor && !servicesAnchor.dataset.ascNoNav) {
         servicesAnchor.dataset.ascNoNav = "1";
-        servicesAnchor.addEventListener("click", (e) => e.preventDefault());
+        servicesAnchor.removeAttribute("href");
+        servicesAnchor.addEventListener(
+          "click",
+          (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          },
+          { capture: true },
+        );
       }
 
       if (hw.querySelector(".asc-mobile-services")) return;
@@ -1285,5 +1297,6 @@ export function initEdgeBlurs() {
 import "./services-dropdown.mjs";
 import "./contact-cards-live.mjs";
 import "./testimonials-carousel.mjs";
+import "./contact-faqs.mjs";
 
 initEdgeBlurs();

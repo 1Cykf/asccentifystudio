@@ -55,6 +55,7 @@ nav.framer-tR7CP {
     display: inline-flex !important;
     align-items: center !important;
     gap: 6px !important;
+    cursor: default !important;
   }
   nav.framer-tR7CP .framer-3d6qea-container a[aria-label="Services"]::after {
     content: "";
@@ -540,6 +541,38 @@ export function initServicesDropdown() {
       target instanceof Element &&
       Boolean(target.closest('nav.framer-tR7CP .framer-3d6qea-container a[aria-label="Services"]'));
 
+    const isMobileTriggerEl = (target) =>
+      target instanceof Element &&
+      Boolean(target.closest("nav.framer-tR7CP .framer-qupo6v a"));
+
+    const blockTriggerEvent = (e) => {
+      if (isTriggerEl(e.target) || isMobileTriggerEl(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+        return true;
+      }
+      return false;
+    };
+
+    const neutralizeServiceTriggers = () => {
+      document
+        .querySelectorAll('nav.framer-tR7CP .framer-3d6qea-container a[aria-label="Services"], nav.framer-tR7CP .framer-qupo6v a')
+        .forEach((el) => {
+          if (el.hasAttribute("href")) el.removeAttribute("href");
+          el.setAttribute("role", "button");
+          el.setAttribute("aria-disabled", "true");
+        });
+    };
+
+    requestAnimationFrame(neutralizeServiceTriggers);
+    new MutationObserver(neutralizeServiceTriggers).observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["href"],
+    });
+
     document.addEventListener("pointerover", (e) => {
       if (e.pointerType === "touch") return;
       if (isTriggerEl(e.target) || panel.contains(e.target)) {
@@ -556,16 +589,21 @@ export function initServicesDropdown() {
       }
     });
 
+    // Block in capture phase so Framer's React #main router never sees clicks on the Services button.
+    document.addEventListener("click", blockTriggerEvent, { capture: true });
+    document.addEventListener("auxclick", blockTriggerEvent, { capture: true });
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if ((e.key === "Enter" || e.key === " ") && (isTriggerEl(e.target) || isMobileTriggerEl(e.target))) {
+          blockTriggerEvent(e);
+        }
+      },
+      { capture: true },
+    );
+
     document.addEventListener("click", (e) => {
       const t = e.target;
-      if (isTriggerEl(t)) {
-        e.preventDefault();
-        if (window.innerWidth >= 810) {
-          const currentlyOpen = panel.getAttribute("data-open") === "true";
-          setOpen(!currentlyOpen);
-        }
-        return;
-      }
       if (panel.contains(t)) {
         const link = t instanceof Element ? t.closest("a") : null;
         if (link) {
