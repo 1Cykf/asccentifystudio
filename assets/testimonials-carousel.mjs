@@ -27,8 +27,8 @@ const TESTIMONIALS = [
     name: "Prafull Kumar",
     role: "Founder & CEO, Outsmartt",
     quote: "",
-    avatar: "",
-    logo: "",
+    avatar: "/assets/testimonial-prafull.jpg",
+    logo: "outsmartt",
   },
   {
     name: "Sparsh Sharma",
@@ -365,6 +365,11 @@ const TESTI_CSS = `
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
   color: #ffffff;
 }
+#${SECTION_ID} .asc-testi-logo--outsmartt {
+  background: #11221b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
 #${SECTION_ID} .asc-testi-logo--backend {
   background: #ffffff;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
@@ -518,6 +523,9 @@ function renderLogoCircle(kind) {
   }
   if (kind === "scale") {
     return `<div class="asc-testi-logo-circle asc-testi-logo--scale" aria-label="Scale Engineer"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="9" height="3"/><rect x="11" y="5" width="3" height="6"/><rect x="8" y="5" width="3" height="3"/><rect x="5" y="8" width="3" height="3"/><rect x="2" y="11" width="3" height="3"/></svg></div>`;
+  }
+  if (kind === "outsmartt") {
+    return `<div class="asc-testi-logo-circle asc-testi-logo--outsmartt" aria-label="OutSmartt"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="3.8" cy="10" r="1.9" fill="currentColor"/><circle cx="11.8" cy="10" r="4.9" stroke="currentColor" stroke-width="2.2"/></svg></div>`;
   }
   if (kind === "backend") {
     return `<div class="asc-testi-logo-circle asc-testi-logo--backend" aria-label="Backend Engineer"><span class="asc-testi-backend"><span class="asc-testi-backend-box">B</span><span class="asc-testi-backend-e">e.</span></span></div>`;
