@@ -1290,5 +1290,6 @@ export function initEdgeBlurs() {
 import "./services-dropdown.mjs";
 import "./contact-cards-live.mjs";
 import "./testimonials-carousel.mjs";
+import "./services-illustrations-trial.mjs";
 
 initEdgeBlurs();
