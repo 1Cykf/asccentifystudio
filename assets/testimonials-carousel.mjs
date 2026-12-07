@@ -264,7 +264,7 @@ const TESTI_CSS = `
   display: flex;
   gap: 18px;
   will-change: transform;
-  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 #${SECTION_ID} .asc-testi-track.asc-no-anim {
   transition: none !important;
@@ -686,12 +686,15 @@ function wireCarousel(sec) {
     { passive: true },
   );
 
-  sec.addEventListener("mouseenter", () => {
-    paused = true;
-  });
-  sec.addEventListener("mouseleave", () => {
-    paused = false;
-  });
+  const viewport = sec.querySelector(".asc-testi-viewport");
+  if (viewport) {
+    viewport.addEventListener("mouseenter", () => {
+      paused = true;
+    });
+    viewport.addEventListener("mouseleave", () => {
+      paused = false;
+    });
+  }
 
   requestAnimationFrame(() => render(false));
   if (typeof ResizeObserver !== "undefined") {
@@ -702,7 +705,7 @@ function wireCarousel(sec) {
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     setInterval(() => {
       if (!paused && sec.isConnected) stepTo(1);
-    }, 6200);
+    }, 2800);
   }
 }
 

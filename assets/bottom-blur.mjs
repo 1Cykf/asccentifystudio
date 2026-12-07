@@ -226,11 +226,11 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
     gap: 120px !important;
   }
   .framer-i9orE .framer-ddz0mt {
-    height: 160px !important;
+    height: 148px !important;
     min-height: 0 !important;
   }
   .framer-i9orE .framer-y7w02v {
-    height: 64px !important;
+    height: 174px !important;
     min-height: 0 !important;
   }
   .framer-i9orE .framer-tbuj4d {
@@ -267,10 +267,10 @@ html.asc-over-white-cta nav.framer-tR7CP:not(.asc-menu-open) .framer-1gp9hf9-con
     gap: 96px !important;
   }
   .framer-i9orE .framer-ddz0mt {
-    height: 120px !important;
+    height: 116px !important;
   }
   .framer-i9orE .framer-y7w02v {
-    height: 52px !important;
+    height: 128px !important;
   }
   .framer-i9orE .framer-tbuj4d {
     height: 108px !important;
