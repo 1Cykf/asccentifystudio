@@ -230,7 +230,7 @@ const TESTI_CSS = `
 #${SECTION_ID} .asc-testi-btn {
   width: 42px;
   height: 42px;
-  border-radius: 0;
+  border-radius: 10px;
   border: 1px solid rgba(201, 208, 210, 0.22);
   background: rgba(201, 208, 210, 0.05);
   color: #c9d0d2;
