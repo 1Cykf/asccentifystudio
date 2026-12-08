@@ -1,4 +1,4 @@
-// Dark editorial FAQs accordion section mounted on /contact above the footer.
+// Editorial hairline FAQs accordion section mounted on /contact matching the studio dark theme.
 const SECTION_ID = "asc-contact-faqs";
 const STYLE_ID = "asc-contact-faqs-style";
 
@@ -40,33 +40,28 @@ const FAQS = [
 const FAQ_CSS = `
 #${SECTION_ID} {
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 40px;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.45fr);
+  gap: 56px;
+  align-items: start;
   width: 100%;
-  padding: 64px 0 40px;
+  padding: 72px 0 40px;
   color: var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2);
 }
 #${SECTION_ID} .asc-faq-head {
+  position: sticky;
+  top: 112px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
-  text-align: center;
-  width: 100%;
+  text-align: left;
+  min-width: 0;
 }
 #${SECTION_ID} .asc-faq-kicker {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   margin: 0;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(201, 208, 210, 0.05);
-  border: 1px solid rgba(201, 208, 210, 0.14);
   font-family: "Fragment Mono", "Fragment Mono Placeholder", monospace;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.18em;
   line-height: 1.2;
@@ -83,27 +78,35 @@ const FAQ_CSS = `
   letter-spacing: -0.02em;
   color: var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2);
 }
+#${SECTION_ID} .asc-faq-sub {
+  margin: 4px 0 0;
+  max-width: 30ch;
+  font-family: "Stack Sans Text", "Stack Sans Text Placeholder", sans-serif;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #8d9496;
+}
 #${SECTION_ID} .asc-faq-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   width: 100%;
-  max-width: 780px;
-  margin: 0 auto;
+  min-width: 0;
+  border-top: 1px solid rgba(201, 208, 210, 0.16);
 }
 #${SECTION_ID} .asc-faq-item {
   box-sizing: border-box;
   width: 100%;
-  background: #08090a;
-  border: 1px solid rgba(201, 208, 210, 0.14);
-  border-radius: 14px;
-  transition: border-color 0.22s ease, background-color 0.22s ease;
-  overflow: hidden;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(201, 208, 210, 0.16);
+  transition: border-color 0.24s ease;
 }
 #${SECTION_ID} .asc-faq-item:hover,
 #${SECTION_ID} .asc-faq-item[data-open="true"] {
-  border-color: rgba(201, 208, 210, 0.28);
-  background: #0c0e10;
+  border-bottom-color: rgba(201, 208, 210, 0.34);
 }
 #${SECTION_ID} .asc-faq-trigger {
   box-sizing: border-box;
@@ -112,49 +115,70 @@ const FAQ_CSS = `
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px 24px;
+  padding: 24px 4px;
   border: none;
   background: transparent;
-  color: #e5e9ea;
+  color: #7d8588;
   text-align: left;
   cursor: pointer;
+  transition: color 0.22s ease;
+}
+#${SECTION_ID} .asc-faq-trigger:hover {
+  color: #d7dddd;
+}
+#${SECTION_ID} .asc-faq-item[data-open="true"] .asc-faq-trigger {
+  color: #ffffff;
 }
 #${SECTION_ID} .asc-faq-trigger:focus-visible {
   outline: 1px solid rgba(201, 208, 210, 0.45);
   outline-offset: -2px;
 }
-#${SECTION_ID} .asc-faq-question {
-  font-family: "Stack Sans Text", "Stack Sans Text Placeholder", sans-serif;
-  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
-  font-size: 16.5px;
-  font-weight: 400;
-  line-height: 1.45;
+#${SECTION_ID} .asc-faq-qwrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+#${SECTION_ID} .asc-faq-diamond {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #5b6265;
+  transition: color 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#${SECTION_ID} .asc-faq-trigger:hover .asc-faq-diamond {
+  color: #a6afb2;
+}
+#${SECTION_ID} .asc-faq-item[data-open="true"] .asc-faq-diamond {
   color: #e5e9ea;
+  transform: rotate(90deg);
+}
+#${SECTION_ID} .asc-faq-question {
+  font-family: "Stack Sans Headline", "Stack Sans Headline Placeholder", sans-serif;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  font-size: clamp(19px, 1.75vw, 24px);
+  font-weight: 200;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: inherit;
 }
 #${SECTION_ID} .asc-faq-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  border: 1px solid rgba(201, 208, 210, 0.22);
-  background: rgba(201, 208, 210, 0.04);
-  color: #c9d0d2;
+  width: 24px;
+  height: 24px;
+  color: #7d8588;
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
     color 0.22s ease,
     transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 #${SECTION_ID} .asc-faq-trigger:hover .asc-faq-icon {
-  border-color: rgba(201, 208, 210, 0.42);
+  color: #d7dddd;
 }
 #${SECTION_ID} .asc-faq-item[data-open="true"] .asc-faq-icon {
-  background: #c9d0d2;
-  border-color: #c9d0d2;
-  color: #08090a;
+  color: #ffffff;
   transform: rotate(45deg);
 }
 #${SECTION_ID} .asc-faq-panel {
@@ -175,33 +199,43 @@ const FAQ_CSS = `
 }
 #${SECTION_ID} .asc-faq-answer {
   margin: 0;
-  padding: 0 24px 22px;
+  padding: 0 36px 26px 34px;
+  max-width: 62ch;
   font-family: "Stack Sans Text", "Stack Sans Text Placeholder", sans-serif;
   font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 300;
   line-height: 1.65;
-  color: #9ea6a8;
+  color: #a6aeb0;
+}
+
+@media (max-width: 1020px) {
+  #${SECTION_ID} {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  #${SECTION_ID} .asc-faq-head {
+    position: static;
+  }
 }
 
 @media (max-width: 809.98px) {
   #${SECTION_ID} {
     gap: 28px;
-    padding: 44px 0 24px;
+    padding: 48px 0 24px;
   }
   #${SECTION_ID} .asc-faq-trigger {
-    padding: 18px 18px;
+    padding: 20px 2px;
     gap: 14px;
   }
-  #${SECTION_ID} .asc-faq-question {
-    font-size: 15.5px;
+  #${SECTION_ID} .asc-faq-qwrap {
+    gap: 12px;
   }
-  #${SECTION_ID} .asc-faq-icon {
-    width: 28px;
-    height: 28px;
+  #${SECTION_ID} .asc-faq-question {
+    font-size: 18px;
   }
   #${SECTION_ID} .asc-faq-answer {
-    padding: 0 18px 18px;
+    padding: 0 18px 22px 28px;
     font-size: 14.5px;
   }
 }
@@ -209,6 +243,8 @@ const FAQ_CSS = `
 @media (prefers-reduced-motion: reduce) {
   #${SECTION_ID} .asc-faq-panel,
   #${SECTION_ID} .asc-faq-icon,
+  #${SECTION_ID} .asc-faq-diamond,
+  #${SECTION_ID} .asc-faq-trigger,
   #${SECTION_ID} .asc-faq-item {
     transition: none !important;
   }
@@ -241,10 +277,16 @@ function buildFaqSection() {
           aria-expanded="false"
           aria-controls="${aId}"
         >
-          <span class="asc-faq-question">${escapeHtml(item.q)}</span>
+          <span class="asc-faq-qwrap">
+            <svg class="asc-faq-diamond" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.75 14.25 8 8 14.25 1.75 8Z" stroke="currentColor" stroke-width="1.15"/>
+              <circle cx="8" cy="8" r="1.2" fill="currentColor"/>
+            </svg>
+            <span class="asc-faq-question">${escapeHtml(item.q)}</span>
+          </span>
           <span class="asc-faq-icon" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-              <path d="M7 2.2v9.6M2.2 7h9.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
             </svg>
           </span>
         </button>
@@ -260,6 +302,7 @@ function buildFaqSection() {
     <div class="asc-faq-head">
       <p class="asc-faq-kicker">FAQs</p>
       <h2 class="asc-faq-heading">Before you book</h2>
+      <p class="asc-faq-sub">Everything you might want to check before hopping on a call with us.</p>
     </div>
     <div class="asc-faq-list">${rowsHtml}</div>
   `;
@@ -314,7 +357,6 @@ export function initContactFaqs() {
     if (!existing) {
       anchor.insertAdjacentElement("afterend", buildFaqSection());
     } else if (existing.previousElementSibling !== anchor) {
-      // Keep FAQs directly after Testimonials if Testimonials mounts later.
       anchor.insertAdjacentElement("afterend", existing);
     }
   };
