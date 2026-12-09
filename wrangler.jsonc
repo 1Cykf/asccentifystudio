@@ -1,0 +1,19 @@
+// Cloudflare Workers deployment, free plan friendly. The site is static files in out/
+// (built by `bun run build`); the small Worker in worker/index.ts only handles video
+// range requests. Cloudflare's GitHub build runs `bun run build`, then `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "asccentify-studio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    // /about serves out/about.html; /about/ and /about.html redirect to /about.
+    "html_handling": "drop-trailing-slash",
+    // Unknown URLs get out/404.html with a 404 status.
+    "not_found_handling": "404-page",
+    // Only video requests reach the Worker; everything else is served as plain files.
+    "run_worker_first": ["/assets/*.mp4"]
+  }
+}
