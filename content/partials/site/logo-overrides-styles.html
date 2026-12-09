@@ -1,0 +1,81 @@
+<style id="custom-logo-overrides">
+@font-face {
+  font-family: "Asccentify Wordmark";
+  src: url("/assets/poppins-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+/* Hide duplicate split-path layers so logo stays single-layer and static */
+.framer-UPOM4 .framer-hodjae,
+.framer-UPOM4 .framer-h4cmyu,
+.framer-UPOM4 .framer-1m3tqsn,
+.framer-UPOM4 .framer-1fbk9m1 {
+  display: none !important;
+}
+/* Static logo: disable load and hover animations */
+.framer-UPOM4,
+.framer-UPOM4:hover,
+.framer-UPOM4 * {
+  animation: none !important;
+  transition: none !important;
+}
+.framer-UPOM4,
+.framer-UPOM4:hover {
+  transform: none !important;
+}
+/* Icon + Fragment-style geometric wordmark layout */
+.framer-UPOM4 .framer-u17h4z,
+.framer-UPOM4 .framer-ran5q6 {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  height: 38px !important;
+}
+.framer-UPOM4 .framer-h8ofvn,
+.framer-UPOM4 .framer-1mm8371 {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  flex: none !important;
+  width: 40px !important;
+  height: 29px !important;
+  aspect-ratio: auto !important;
+}
+.framer-UPOM4 .framer-u17h4z::after,
+.framer-UPOM4 .framer-ran5q6::after {
+  content: "Asccentify Studio";
+  font-family: "Asccentify Wordmark", "Stack Sans Text", sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: var(--token-25c6a125-c456-4a8b-ab9f-41881ab19959, #c9d0d2);
+}
+.framer-UPOM4 .framer-ran5q6::after {
+  color: var(--token-89b67f64-c980-4093-a59b-826aca646ff7, #000000);
+}
+/* Small footer / mobile variant */
+.framer-UPOM4.framer-v-10udmyt .framer-u17h4z,
+.framer-UPOM4.framer-v-k86lsp .framer-ran5q6 {
+  gap: 8px !important;
+  height: 30px !important;
+}
+.framer-UPOM4.framer-v-10udmyt .framer-h8ofvn,
+.framer-UPOM4.framer-v-k86lsp .framer-1mm8371 {
+  width: 32px !important;
+  height: 23px !important;
+}
+.framer-UPOM4.framer-v-10udmyt .framer-u17h4z::after,
+.framer-UPOM4.framer-v-k86lsp .framer-ran5q6::after {
+  font-size: 16.5px;
+}
+/* Nudge navbar logo a little to the right */
+.framer-tR7CP .framer-cs8ztx-container,
+.framer-tR7CP .framer-szuw7g-container {
+  margin-left: 12px !important;
+}
+</style>

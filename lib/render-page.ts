@@ -1,0 +1,54 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { SITE_URL, pages, type Route } from "./site";
+
+const CONTENT_DIR = path.join(process.cwd(), "content");
+const PARTIALS_DIR = path.join(CONTENT_DIR, "partials");
+
+// `<!--#include site/footer-dark-->` is replaced with content/partials/site/footer-dark.html.
+const INCLUDE = /<!--#include ([\w./-]+)-->/g;
+// Domain left over from the Framer template this site was built from.
+const TEMPLATE_ORIGIN = "https://www.fragment.im";
+
+async function expandIncludes(html: string): Promise<string> {
+  const names = [...new Set(Array.from(html.matchAll(INCLUDE), (m) => m[1]))];
+  const partials = new Map(
+    await Promise.all(
+      names.map(async (name) => {
+        const file = path.resolve(PARTIALS_DIR, `${name}.html`);
+        if (!file.startsWith(PARTIALS_DIR + path.sep)) throw new Error(`Invalid include: ${name}`);
+        return [name, await readFile(file, "utf8")] as const;
+      }),
+    ),
+  );
+  // Partials are inserted exactly as written: Framer hydrates the markup inside #main,
+  // so any whitespace or attribute change there would make React re-render the page.
+  return html.replace(INCLUDE, (_, name: string) => partials.get(name)!);
+}
+
+/** Point canonical and social-preview URLs at the real site, as absolute URLs. */
+function fixSeoUrls(html: string, route: Route): string {
+  const url = route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`;
+  return html
+    .replaceAll(TEMPLATE_ORIGIN, SITE_URL)
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
+    .replace(
+      /(<meta (?:property="og:image"|name="twitter:image") content=")(\/[^"]*)(")/g,
+      `$1${SITE_URL}$2$3`,
+    );
+}
+
+const cache = new Map<Route, Promise<string>>();
+
+/** The complete HTML document for a route. */
+export function renderPage(route: Route): Promise<string> {
+  let html = cache.get(route);
+  if (!html || process.env.NODE_ENV === "development") {
+    html = readFile(path.join(CONTENT_DIR, pages[route]), "utf8")
+      .then(expandIncludes)
+      .then((doc) => fixSeoUrls(doc, route));
+    cache.set(route, html);
+  }
+  return html;
+}

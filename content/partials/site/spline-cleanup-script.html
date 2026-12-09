@@ -1,0 +1,56 @@
+<script>
+(function () {
+    if (window.__fragmentSplineCleanupInstalled) return;
+    window.__fragmentSplineCleanupInstalled = true;
+
+    var watched = new WeakSet();
+    var warned = new WeakSet();
+
+    function unloadIfRemoved(viewer) {
+        // Framer can move an element within the document. Keep such viewers.
+        if (viewer.isConnected || typeof viewer.unload !== "function") return;
+        try {
+            viewer.unload();
+        } catch (error) {
+            if (!warned.has(viewer)) {
+                warned.add(viewer);
+                console.warn("[Fragment] Could not unload a removed Spline viewer.", error);
+            }
+        }
+    }
+
+    function watch(viewer) {
+        if (watched.has(viewer)) return;
+        watched.add(viewer);
+        // A removed viewer might still be downloading its scene.
+        viewer.addEventListener("load-complete", function () {
+            // Let Spline finish its own load-complete handler before disposal.
+            Promise.resolve().then(function () { unloadIfRemoved(viewer); });
+        });
+    }
+
+    function visit(node, callback) {
+        if (!node || node.nodeType !== 1) return;
+        if (node.matches("spline-viewer")) callback(node);
+        var viewers = node.querySelectorAll("spline-viewer");
+        for (var i = 0; i < viewers.length; i++) callback(viewers[i]);
+    }
+
+    var observer = new MutationObserver(function (records) {
+        for (var i = 0; i < records.length; i++) {
+            var added = records[i].addedNodes;
+            for (var j = 0; j < added.length; j++) visit(added[j], watch);
+            var removed = records[i].removedNodes;
+            for (var k = 0; k < removed.length; k++) {
+                visit(removed[k], function (viewer) {
+                    watch(viewer);
+                    unloadIfRemoved(viewer);
+                });
+            }
+        }
+    });
+
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    visit(document.documentElement, watch);
+})();
+</script>

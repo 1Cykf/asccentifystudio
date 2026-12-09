@@ -1,53 +1,56 @@
-# Asccentify Studio — Next.js runtime-preserving migration
+# Asccentify Studio
 
-This application runs on Next.js 16 with strict TypeScript and App Router route handlers. The original Framer export is the source of truth. All original HTML, CSS, scripts, fonts, images and videos remain unchanged in their original locations.
+The Asccentify Studio website: a Framer-designed site served by Next.js 16 on the Bun runtime.
+Every page is prerendered to static HTML at build time; Framer's runtime hydrates and animates it in the browser.
 
 ## Run
 
-```sh
-npm ci
-npm run dev
-```
-
-For production:
+Requires [Bun](https://bun.sh) 1.3+.
 
 ```sh
-npm run build
-npm run start
+bun install
+bun run dev        # http://localhost:3000
+bun run build      # production build
+bun run start      # serve the production build
+bun run typecheck
 ```
 
-Use the address printed by Next.js. To bind explicitly to IPv4 for local verification:
+Set `SITE_URL` to change the domain used in canonical URLs, social previews and the sitemap
+(default `https://asccentify-studio.com`).
 
-```sh
-npm run start -- --hostname 127.0.0.1 --port 3000
+## Where things live
+
+```
+app/
+  [[...path]]/route.ts   Serves every page (prerendered at build time)
+  sitemap.ts, robots.ts  /sitemap.xml and /robots.txt
+lib/
+  site.ts                List of pages and the site URL. Add new pages here
+  render-page.ts         Builds a page: expands includes, fixes SEO URLs
+content/
+  index.html, about.html, work/bsr.html, ...   One HTML file per page
+  partials/site/         Our own shared code: footer, loader, notice, style overrides
+  partials/framer/       Framer runtime snippets shared by several pages
+public/assets/           Framer bundles, our custom modules (*.mjs), images, fonts, video
+scripts/sync-footer.mjs  Re-renders the footer partials from public/assets/studio-footer.mjs
 ```
 
-## Architecture
+### Shared partials
 
-- `app/[[...path]]/route.ts` serves the 11 exported pages through the Next.js App Router.
-- `lib/exported-pages.ts` contains the typed route allowlist. It serves each original HTML document byte-for-byte, preserving script execution order, inline styles, metadata and markup.
-- Framer remains the sole browser renderer and retains its original router, transitions and integrations. No Next.js hydration, wrapper DOM, iframe, CSS reset, image optimization or replacement navigation is injected into the exported pages.
-- `scripts/prepare-assets.mjs` copies assets and the two service modules to `public/` before development or build. Original files are never moved or modified. Next.js serves these files with native static-file and video range support.
-- TypeScript covers the Next.js integration. Compiled Framer components remain JavaScript; this is intentionally not a native TSX component reconstruction.
-- Original slashless, trailing-slash and `index.html` URLs are accepted without redirects. Query strings remain visible to the original runtime. Unknown URLs return 404.
-- No backend, database or environment configuration was supplied. Existing external Framer form and Spline endpoints are unchanged.
-- Production must include the original HTML files and generated `public/` folder. The Next.js configuration explicitly includes all 11 HTML files in output tracing and excludes the backup from that traced dependency set. This project requires a Next.js Node server; it is not configured for `output: "export"`.
+A block used on several pages lives once in `content/partials/` and is pulled into a page with
+a marker such as `<!--#include site/footer-dark-->`. Edit the partial, and every page that includes it changes.
 
-Next.js supports returning complete HTML responses from [App Router route handlers](https://nextjs.org/docs/app/getting-started/route-handlers).
+Partials are inserted byte-for-byte. Markup inside `<div id="main">` (for example the footer) is hydrated
+by Framer's React, so it must match what the component renders. Change the footer in
+`public/assets/studio-footer.mjs`, then run `bun run sync:footer` to regenerate both footer partials.
 
-## Backup and verification
+### Custom behaviour
 
-Before any project changes, all 614 original files were archived to `backups/original-20261129-230925.zip`. The archive was checked for corruption and every archived file was compared with its original SHA-256 hash. `backups/original-manifest.json` records these hashes. Keep this backup separately when deploying.
+Our additions to the Framer site are plain ES modules in `public/assets/` with readable names, for example
+`contact-faqs.mjs`, `testimonials-carousel.mjs`, `trusted-teams.mjs`, `services-dropdown.mjs` and `service-detail-*.mjs`.
+Files with hashed names (`framer.Cma68-54.mjs`, `GbMC1mGnU.Bkfj6I7A.mjs`, …) are Framer's compiled output: don't edit them.
 
-```sh
-npm run typecheck
-# With the production server running at http://127.0.0.1:3000:
-npm run verify
-```
+### URLs
 
-`VERIFY_URL` can select a different test server. Verification checks original-file integrity, exact served bytes for every file, all 11 routes and URL forms, query strings, HEAD responses, module MIME types, video range requests and protection of non-public project files. Results are written to `verification/http-results.json`.
-
-For manual browser comparison, `node scripts/baseline-server.mjs` serves the unchanged original files on `http://127.0.0.1:3001`. It only serves files in the original manifest. Compare with the Next.js production server at matching desktop/tablet/mobile viewport sizes, including menus, scrolling, transitions, project interactions and form validation.
-
-See `MIGRATION-VERIFICATION.md` for actual results and remaining verification limits.
-"# asccentifystudio" 
+`/about`, `/about/` and `/about/index.html` all serve the same page without redirecting, because Framer's
+router reads the address as typed. Unknown paths return 404.

@@ -1,7 +1,6 @@
 node_modules/
 .next/
-public/assets/
-public/service/
 backups/
-verification/
 *.tsbuildinfo
+.env*.local
+.DS_Store

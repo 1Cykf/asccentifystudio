@@ -1,0 +1,119 @@
+<script>
+(function () {
+    'use strict';
+    if (window.__fragmentBrowserNoticeInstalled) return;
+    window.__fragmentBrowserNoticeInstalled = true;
+
+    /* Framer published-site minimums, verified 2026-10-19:
+       https://www.framer.com/help/articles/requirements/
+       Safari/iOS 15.6; Chrome/Edge/Chromium 109; Firefox 115;
+       Opera/Opera Mobile 95; Samsung Internet 21.
+       These are an explicit snapshot, not an automatically updated feed. */
+    function unsupported(ua) {
+        var m;
+        if (/bot\b|crawler|spider|GoogleOther|facebookexternalhit/i.test(ua)) return false;
+        /* iOS browsers use the OS WebKit on the old versions relevant here. */
+        if (/iPhone|iPad|iPod/.test(ua)) {
+            m = /(?:CPU(?: iPhone)? OS|iPhone OS) (\d+)[_.](\d+)/.exec(ua);
+            if (m) return +m[1] < 15 || (+m[1] === 15 && +m[2] < 6);
+        }
+        if (/MSIE |Trident\/|Edge\//.test(ua)) return true;
+        m = /SamsungBrowser\/(\d+)/.exec(ua);
+        if (m) return +m[1] < 21;
+        m = /(?:OPR|Opera)\/(\d+)/.exec(ua);
+        if (m) return +m[1] < 95;
+        m = /(?:Edg|EdgA)\/(\d+)/.exec(ua);
+        if (m) return +m[1] < 109;
+        m = /(?:Chrome|Chromium)\/(\d+)/.exec(ua);
+        if (m) return +m[1] < 109;
+        m = /Firefox\/(\d+)/.exec(ua);
+        if (m) return +m[1] < 115;
+        if (/Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Android/.test(ua)) {
+            m = /Version\/(\d+)(?:\.(\d+))?/.exec(ua);
+            if (m) return +m[1] < 15 || (+m[1] === 15 && +(m[2] || 0) < 6);
+        }
+        return false; /* Unknown browsers are not blocked. */
+    }
+
+    var root = document.documentElement;
+    var oldBrowser = unsupported(navigator.userAgent || '');
+    var preview = /(?:\?|&)fragment-browser-preview=1(?:&|$)/.test(window.location.search);
+    var sessionKey = 'fragment-browser-notice-dismissed-v1';
+    function addClass(name) { if ((' ' + root.className + ' ').indexOf(' ' + name + ' ') < 0) root.className += ' ' + name; }
+    function removeClass(name) { root.className = (' ' + root.className + ' ').replace(' ' + name + ' ', ' ').replace(/^\s+|\s+$/g, ''); }
+    if (oldBrowser) {
+        addClass('fragment-browser-legacy');
+        addClass('fragment-loader-complete');
+        removeClass('fragment-loader-active');
+    }
+    if (!oldBrowser && !preview) return;
+    if (!preview) {
+        try { if (window.sessionStorage.getItem(sessionKey) === '1') return; } catch (e) {}
+    }
+
+    function mount() {
+        if (document.getElementById('fragment-browser-notice')) return;
+        var pl = /^\/pl(?:\/|$)/.test(window.location.pathname);
+        var copy = pl ? {
+            title: 'Twoja przeglądarka wymaga aktualizacji.',
+            description: 'Ta wersja przeglądarki nie jest obsługiwana. Zaktualizuj ją lub otwórz stronę na innym urządzeniu, aby wyświetlić ją poprawnie.',
+            contact: 'Napisz do mnie:',
+            proceed: 'Kontynuuj mimo to  →'
+        } : {
+            title: 'Your browser needs an update.',
+            description: 'This browser version isn’t supported. Update your browser or open this website on another device to view it properly.',
+            contact: 'Get in touch:',
+            proceed: 'Continue anyway  →'
+        };
+        var previousFocus = document.activeElement;
+        var notice = document.createElement('div');
+        notice.id = 'fragment-browser-notice';
+        notice.setAttribute('role', 'dialog');
+        notice.setAttribute('aria-modal', 'true');
+        notice.setAttribute('aria-labelledby', 'fragment-browser-title');
+        notice.setAttribute('aria-describedby', 'fragment-browser-description');
+        notice.setAttribute('lang', pl ? 'pl' : 'en');
+        notice.setAttribute('tabindex', '-1');
+        notice.innerHTML = '<div class="fbn-center"><div class="fbn-content">' +
+            '<img class="fbn-logo" src="/assets/asccentify-favicon.png" width="237" height="49" alt="Asccentify Studio">' +
+            '<div class="fbn-message"><h1 id="fragment-browser-title">' + copy.title + '</h1>' +
+            '<p id="fragment-browser-description">' + copy.description + '</p></div>' +
+            '<div class="fbn-contact"><p>' + copy.contact + '</p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=enquiry@asccentify-studio.com" target="_blank" rel="noopener noreferrer">enquiry@asccentify-studio.com</a></div>' +
+            '<button type="button" class="fbn-continue">' + copy.proceed + '</button></div></div>';
+        document.body.appendChild(notice);
+        var main = document.getElementById('main');
+        var oldAria = main ? main.getAttribute('aria-hidden') : null;
+        if (main) main.setAttribute('aria-hidden', 'true');
+        addClass('fragment-browser-notice-open');
+        var email = notice.getElementsByTagName('a')[0];
+        var button = notice.getElementsByTagName('button')[0];
+        function dismiss() {
+            if (!preview) { try { window.sessionStorage.setItem(sessionKey, '1'); } catch (e) {} }
+            removeClass('fragment-browser-notice-open');
+            document.removeEventListener('keydown', keydown, true);
+            document.removeEventListener('focusin', containFocus, true);
+            if (main) {
+                if (oldAria === null) main.removeAttribute('aria-hidden');
+                else main.setAttribute('aria-hidden', oldAria);
+            }
+            notice.parentNode.removeChild(notice);
+            if (previousFocus && document.documentElement.contains(previousFocus) && previousFocus.focus) previousFocus.focus();
+        }
+        function keydown(event) {
+            if (event.keyCode === 27) { event.preventDefault(); dismiss(); }
+            if (event.keyCode !== 9) return;
+            var active = document.activeElement;
+            if (event.shiftKey && (active === email || active === notice)) { event.preventDefault(); button.focus(); }
+            else if (!event.shiftKey && (active === button || active === notice)) { event.preventDefault(); email.focus(); }
+        }
+        function containFocus(event) { if (!notice.contains(event.target)) notice.focus(); }
+        button.addEventListener('click', dismiss);
+        document.addEventListener('keydown', keydown, true);
+        document.addEventListener('focusin', containFocus, true);
+        notice.focus();
+    }
+    if (document.body) mount();
+    else document.addEventListener('DOMContentLoaded', mount);
+})();
+
+</script>
