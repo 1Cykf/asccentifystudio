@@ -1,0 +1,10 @@
+# Response headers for Cloudflare static assets. Copied into out/ by `bun run build`.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Images, fonts, video and scripts: use the cached copy for an hour, then refresh in the
+# background, so edits to our own modules reach visitors on their next visit.
+/assets/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800

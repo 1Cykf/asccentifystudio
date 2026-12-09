@@ -1,7 +1,7 @@
 # Asccentify Studio
 
-The Asccentify Studio website: a Framer-designed site served by Next.js 16 on the Bun runtime.
-Every page is prerendered to static HTML at build time; Framer's runtime hydrates and animates it in the browser.
+The Asccentify Studio website: a Framer-designed site, developed with Next.js 16 on the Bun runtime and
+deployed to Cloudflare as static HTML. Framer's runtime hydrates and animates each page in the browser.
 
 ## Run
 
@@ -9,20 +9,32 @@ Requires [Bun](https://bun.sh) 1.3+.
 
 ```sh
 bun install
-bun run dev        # http://localhost:3000
-bun run build      # production build
-bun run start      # serve the production build
+bun run dev        # develop at http://localhost:3000
+bun run build      # build the deployable site into out/
+bun run preview    # build, then serve out/ exactly as Cloudflare will (http://localhost:8787)
 bun run typecheck
 ```
 
 Set `SITE_URL` to change the domain used in canonical URLs, social previews and the sitemap
 (default `https://asccentify-studio.com`).
 
+## Deploy (Cloudflare, free plan)
+
+Cloudflare builds and deploys automatically from GitHub. In the Worker's **Settings → Build**:
+
+- **Build command:** `bun install && bun run build`. Add a `BUN_VERSION` variable (for example `1.3.14`) if the build can't find Bun.
+- **Deploy command:** `npx wrangler deploy`
+
+`wrangler.jsonc` serves `out/` as static files: `/about` serves `about.html`, and `/about/` or
+`/about/index.html` redirect to `/about`. Unknown URLs get `404.html`. The only server code is
+`worker/index.ts`, which runs just for `.mp4` files so videos support the range requests Safari needs.
+You can also deploy by hand with `bun run deploy`.
+
 ## Where things live
 
 ```
 app/
-  [[...path]]/route.ts   Serves every page (prerendered at build time)
+  [[...path]]/route.ts   Serves every page in `bun run dev`
   sitemap.ts, robots.ts  /sitemap.xml and /robots.txt
 lib/
   site.ts                List of pages and the site URL. Add new pages here
@@ -32,7 +44,11 @@ content/
   partials/site/         Our own shared code: footer, loader, notice, style overrides
   partials/framer/       Framer runtime snippets shared by several pages
 public/assets/           Framer bundles, our custom modules (*.mjs), images, fonts, video
+scripts/build-static.ts  Builds out/ for Cloudflare
 scripts/sync-footer.mjs  Re-renders the footer partials from public/assets/studio-footer.mjs
+cloudflare/              _headers (caching) and the 404 page, copied into out/
+worker/index.ts          Video range requests on Cloudflare
+wrangler.jsonc           Cloudflare deployment settings
 ```
 
 ### Shared partials
@@ -52,5 +68,5 @@ Files with hashed names (`framer.Cma68-54.mjs`, `GbMC1mGnU.Bkfj6I7A.mjs`, …) a
 
 ### URLs
 
-`/about`, `/about/` and `/about/index.html` all serve the same page without redirecting, because Framer's
-router reads the address as typed. Unknown paths return 404.
+On Cloudflare, `/about` is the one URL for each page; `/about/` and `/about/index.html` redirect to it.
+`/work/index` redirects to `/work`. Unknown paths return the 404 page.
