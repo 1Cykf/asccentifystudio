@@ -1,16 +1,22 @@
-import { serveExport } from "../../lib/exported-pages";
+import { renderPage } from "../../lib/render-page";
+import { pages, routeFromSegments } from "../../lib/site";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+// Every page is rendered once at build time and served as static HTML.
+// Framer's runtime (in public/assets) hydrates and animates the page in the browser;
+// Next.js does not wrap or hydrate these documents.
+export const dynamicParams = false;
 
-type RouteContext = { params: Promise<{ path?: string[] }> };
-
-// Return the original document bytes, including head, styles and script ordering.
-// Framer remains the sole client renderer; Next/React never hydrate this document.
-export async function GET(_request: Request, context: RouteContext): Promise<Response> {
-  return serveExport((await context.params).path ?? []);
+export function generateStaticParams(): { path: string[] }[] {
+  return Object.keys(pages).map((route) => ({ path: route === "/" ? [] : route.slice(1).split("/") }));
 }
 
-export async function HEAD(_request: Request, context: RouteContext): Promise<Response> {
-  return serveExport((await context.params).path ?? [], true);
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ path?: string[] }> },
+): Promise<Response> {
+  const route = routeFromSegments((await params).path);
+  if (!route) return new Response("Not Found", { status: 404 });
+  return new Response(await renderPage(route), {
+    headers: { "Content-Type": "text/html; charset=utf-8" },
+  });
 }

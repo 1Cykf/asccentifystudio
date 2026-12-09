@@ -1,0 +1,42 @@
+<style>
+    html { scrollbar-gutter: stable; }
+
+    /* Static loader variant name verified in published HTML on Home, About and EWM. */
+    [data-framer-name="Loading"],
+    #fragment-page-loader,
+    [data-fragment-loader="true"],
+    html.fragment-loader-active::after {
+        animation: fragment-loader-emergency-hide 1ms step-end 5s forwards !important;
+    }
+
+    @keyframes fragment-loader-emergency-hide {
+        to { visibility: hidden; pointer-events: none; }
+    }
+
+    html.fragment-loader-complete [data-framer-name="Loading"],
+    html.fragment-loader-complete #fragment-page-loader,
+    html.fragment-loader-complete [data-fragment-loader="true"] {
+        display: none !important;
+    }
+
+    /* Temporary lock only. No permanent overflow:hidden declaration. */
+    html.fragment-loader-active,
+    html.fragment-loader-active body {
+        animation: fragment-loader-temporary-lock 5s step-end !important;
+    }
+
+    @keyframes fragment-loader-temporary-lock {
+        from { overflow: hidden; }
+        to { overflow: hidden; }
+    }
+
+    html.fragment-loader-active::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        pointer-events: auto;
+        cursor: default;
+        background: transparent;
+    }
+</style>

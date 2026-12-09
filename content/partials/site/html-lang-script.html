@@ -1,0 +1,19 @@
+<script>
+(function () {
+    function applyLanguage() {
+        var language = /^\/pl(?:\/|$)/.test(location.pathname) ? "pl" : "en";
+        if (document.documentElement.lang !== language) {
+            document.documentElement.lang = language;
+        }
+    }
+    applyLanguage();
+    // Framer may update <html> during hydration. Keep the route's language.
+    if (!window.__fragmentLanguageObserver && window.MutationObserver) {
+        window.__fragmentLanguageObserver = new MutationObserver(applyLanguage);
+        window.__fragmentLanguageObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["lang"]
+        });
+    }
+})();
+</script>

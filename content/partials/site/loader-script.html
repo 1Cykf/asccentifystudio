@@ -1,0 +1,50 @@
+<script>
+(function () {
+    var root = document.documentElement;
+    var sessionKey = "fragment-loader-complete";
+
+    /* Independent of React, Spline and window.load. */
+    window.setTimeout(function () {
+        root.classList.add("fragment-loader-complete");
+        root.classList.remove("fragment-loader-active");
+        try { window.sessionStorage.setItem(sessionKey, "1"); } catch (error) {}
+    }, 5000);
+
+    try {
+        if (window.sessionStorage.getItem(sessionKey) === "1") {
+            root.classList.add("fragment-loader-complete");
+        }
+    } catch (error) {}
+
+    function watchSpline(viewer) {
+        if (!viewer || viewer.getAttribute("data-fragment-spline-watch") === "1") return;
+        viewer.setAttribute("data-fragment-spline-watch", "1");
+        viewer.addEventListener("load-complete", function () {
+            viewer.setAttribute("data-fragment-spline-ready", "1");
+        });
+    }
+
+    function scanForSplines(node) {
+        if (!node) return;
+        if (node.nodeType === 1 && node.tagName.toLowerCase() === "spline-viewer") {
+            watchSpline(node);
+        }
+        if (!node.querySelectorAll) return;
+        var viewers = node.querySelectorAll("spline-viewer");
+        for (var i = 0; i < viewers.length; i++) watchSpline(viewers[i]);
+    }
+
+    scanForSplines(document);
+    if (window.MutationObserver) {
+        var observer = new MutationObserver(function (mutations) {
+            for (var i = 0; i < mutations.length; i++) {
+                var nodes = mutations[i].addedNodes;
+                for (var j = 0; j < nodes.length; j++) {
+                    if (nodes[j].nodeType === 1) scanForSplines(nodes[j]);
+                }
+            }
+        });
+        observer.observe(root, { childList: true, subtree: true });
+    }
+})();
+</script>
