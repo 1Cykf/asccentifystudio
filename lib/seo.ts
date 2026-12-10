@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { SITE_URL } from "./site";
 
 /**
- * Home page search metadata. Keywords are carried over from the previous site
- * (client/lib/seo.ts) where they still match a service the home page sells,
- * plus new ones for Creative Posting and Product Design.
+ * Home page search metadata. The studio is based in Gurugram and works with clients
+ * worldwide, so it targets both local (Gurugram / Delhi NCR) and global searches.
+ * Local keywords are carried over from the previous site (client/lib/seo.ts) where
+ * they still match a service the home page sells.
  *
  * Organization / LocalBusiness structured data is deliberately left out until
  * the Google Business Profile has its final, verified location, so name,
@@ -13,28 +14,36 @@ import { SITE_URL } from "./site";
 
 const SITE_NAME = "Asccentify Studio";
 
-const HOME_TITLE = "Web Design & App Development Agency in Gurugram | Asccentify Studio";
+const HOME_TITLE = "Global Web & App Development Agency in Gurugram | Asccentify Studio";
 const HOME_DESCRIPTION =
-  "Gurugram creative agency for website development, mobile apps, UI/UX product design and social media creatives, for startups and brands across Delhi NCR.";
+  "Creative agency in Gurugram, India, building websites, mobile apps, UI/UX product design and social media creatives for startups and brands worldwide.";
 
 export const HOME_KEYWORDS = [
-  // Website Development (from the previous site)
+  // Global
+  "global web design agency",
+  "international website development company",
+  "offshore web development company India",
+  "mobile app development company India",
+  "remote app development team India",
+  "UI UX design agency India",
+  "social media creative agency India",
+  // Website Development, local (from the previous site)
   "web design agency in Gurugram",
   "web design company Gurgaon",
   "website development company in Gurugram",
   "web app development agency Gurugram",
   "SaaS website design Gurugram",
   "startup website design Delhi NCR",
-  // App Development (from the previous site)
+  // App Development, local (from the previous site)
   "mobile app development company in Gurugram",
   "android app development Gurgaon",
   "iOS app development Gurugram",
-  // Product Design
+  // Product Design, local
   "UI UX design agency Gurugram",
   "product design agency Gurugram",
   "UI UX design company Delhi NCR",
   "design system agency India",
-  // Creative Posting
+  // Creative Posting, local
   "social media creative agency Gurugram",
   "social media post design services",
   "Instagram content design agency Delhi NCR",
