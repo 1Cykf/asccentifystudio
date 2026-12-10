@@ -177,3 +177,70 @@ button:hover .roll > span,
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ── No visible page scrollbar: the page still scrolls, and the section dots show where you are ── */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+
+/* ── Section dots: fixed on the right, the active one shows where you are ── */
+.section-dots {
+  position: fixed;
+  top: 50%;
+  right: 18px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateY(-50%);
+  /* White marks inverted against whatever is underneath, so they read on the dark page and the white CTA. */
+  mix-blend-mode: difference;
+}
+.section-dots__btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0 5px 8px;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.section-dots__label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+  pointer-events: none;
+}
+.section-dots__btn:hover .section-dots__label,
+.section-dots__btn:focus-visible .section-dots__label {
+  opacity: 0.9;
+  transform: none;
+}
+.section-dots__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #fff;
+  opacity: 0.35;
+  transition: height 0.3s var(--ease-out), opacity 0.3s ease;
+}
+.section-dots__btn:hover .section-dots__dot { opacity: 0.7; }
+.section-dots__btn[aria-current="true"] .section-dots__dot { height: 18px; opacity: 1; }
+.section-dots__btn:focus-visible { outline: none; }
+.section-dots__btn:focus-visible .section-dots__dot { box-shadow: 0 0 0 2px #fff; }
+@media (max-width: 809.98px) {
+  .section-dots { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-dots__label,
+  .section-dots__dot { transition: none; }
+}

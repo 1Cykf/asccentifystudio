@@ -44,7 +44,7 @@ export default function ContactPage() {
       <SiteNav />
 
       <main className="contact">
-        <section className="contact-hero" aria-labelledby="contact-title">
+        <section className="contact-hero" aria-labelledby="contact-title" data-section="Intro">
           <p className="eyebrow contact-eyebrow" data-reveal>
             Discovery call
           </p>
@@ -56,11 +56,11 @@ export default function ContactPage() {
           </p>
         </section>
 
-        <section className="contact-booking" aria-label="Book a discovery call">
+        <section className="contact-booking" aria-label="Book a discovery call" data-section="Book a call">
           <CalEmbed />
         </section>
 
-        <section className="expect" aria-labelledby="expect-heading">
+        <section className="expect" aria-labelledby="expect-heading" data-section="The call">
           <div className="expect__head" data-reveal>
             <p className="eyebrow contact-eyebrow">What to expect</p>
             <h2 id="expect-heading" className="contact-heading expect__heading">
@@ -70,7 +70,7 @@ export default function ContactPage() {
           <ExpectCards />
         </section>
 
-        <section className="contact-trusted" aria-labelledby="contact-trusted-heading">
+        <section className="contact-trusted" aria-labelledby="contact-trusted-heading" data-section="Clients">
           <h2 id="contact-trusted-heading" className="contact-trusted__heading" data-reveal>
             TRUSTED BY TEAMS WE&apos;VE WORKED WITH
           </h2>
@@ -85,7 +85,7 @@ export default function ContactPage() {
 
         <Testimonials />
 
-        <section className="faq" aria-labelledby="faq-heading">
+        <section className="faq" aria-labelledby="faq-heading" data-section="FAQs">
           <div className="faq__head" data-reveal>
             <p className="eyebrow contact-eyebrow">FAQs</p>
             <h2 id="faq-heading" className="contact-heading">

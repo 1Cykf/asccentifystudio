@@ -11,7 +11,7 @@ export function Services() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="services page-width" aria-labelledby="services-heading">
+    <section className="services page-width" aria-labelledby="services-heading" data-section="Services">
       <h2 id="services-heading" className="eyebrow" data-reveal>
         What we do
       </h2>

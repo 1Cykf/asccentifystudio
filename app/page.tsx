@@ -1,15 +1,19 @@
+import { Cta } from "../components/Cta";
 import { Footer } from "../components/Footer";
+import { Hero } from "../components/Hero";
 import { RollText } from "../components/RollText";
 import { ScrollEffects } from "../components/ScrollEffects";
 import { SiteNav } from "../components/SiteNav";
+import { TrustedLogos } from "../components/TrustedLogos";
 import { CardStackEffect } from "../components/home/CardStackEffect";
 import { CountUp } from "../components/home/CountUp";
 import { Services } from "../components/home/Services";
 import { SplineBackground } from "../components/home/SplineBackground";
-import { recentWork, stats, trustedTeams } from "../lib/content";
+import { recentWork, stats } from "../lib/content";
 import { homeMetadata, websiteSchema } from "../lib/seo";
 import "../styles/chrome.css";
 import "../styles/footer.css";
+import "../styles/hero.css";
 import "../styles/home.css";
 import "../styles/services-menu.css";
 
@@ -23,45 +27,15 @@ export default function HomePage() {
       <SplineBackground fadeTargetId="about" />
 
       <main className="home">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero__content">
-            <h1 id="hero-title" className="hero__title" data-reveal>
-              One vision.
-              <br />
-              Clear direction.
-              <br />
-              Complete execution
-            </h1>
-            <div className="hero__row" data-reveal style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
-              <p className="hero__lede">
-                A consistent creative vision across digital experiences, web applications, and brand creatives.
-              </p>
-              <a className="btn" href="/contact">
-                <RollText>Talk to an expert</RollText>
-              </a>
-            </div>
-          </div>
-          <a className="scroll-cue" href="#trusted" aria-label="Scroll down">
-            <span className="scroll-cue__mouse">
-              <span className="scroll-cue__dot" />
-            </span>
-          </a>
-        </section>
+        <Hero
+          lines={["One vision.", "Clear direction.", "Complete execution"]}
+          lede="A consistent creative vision across digital experiences, web applications, and brand creatives."
+          scrollTarget="trusted"
+        />
 
-        <section id="trusted" className="trusted" aria-labelledby="trusted-heading">
-          <h2 id="trusted-heading" className="trusted__heading" data-reveal>
-            TRUSTED BY TEAMS WE&apos;VE WORKED WITH
-          </h2>
-          <ul className="trusted__logos" data-reveal>
-            {trustedTeams.map((t) => (
-              <li key={t.name} className="trusted__brand">
-                <img className={t.className} src={t.src} alt={t.name} width={t.width} height={t.height} />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <TrustedLogos />
 
-        <section id="about" className="about page-width" aria-labelledby="about-heading">
+        <section id="about" className="about page-width" aria-labelledby="about-heading" data-section="About">
           <h2 id="about-heading" className="eyebrow about__label" data-reveal>
             About us
           </h2>
@@ -93,7 +67,7 @@ export default function HomePage() {
 
         <Services />
 
-        <section className="work page-width" aria-labelledby="work-heading">
+        <section className="work page-width" aria-labelledby="work-heading" data-section="Work">
           <h2 id="work-heading" className="eyebrow" data-reveal>
             Recent work
           </h2>
@@ -132,24 +106,7 @@ export default function HomePage() {
           <CardStackEffect selector="[data-stack-card]" />
         </section>
 
-        <section className="cta" data-nav-theme="light" aria-labelledby="cta-heading">
-          <div className="cta__inner page-width">
-            <h2 id="cta-heading" className="cta__title" data-reveal>
-              Your business is better than it looks.
-            </h2>
-            <p className="cta__lede" data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
-              You bring the challenge, we take care of defining and delivering the right solution.
-            </p>
-            <hr className="cta__rule" />
-            <p className="cta__note" data-reveal>
-              Ready for a change? We’re open to focused projects, ongoing collaborations and dedicated partnerships.
-            </p>
-            <a className="btn btn--dark cta__btn" href="/contact" data-reveal>
-              <RollText>Talk to an expert</RollText>
-            </a>
-            <hr className="cta__rule cta__rule--end" />
-          </div>
-        </section>
+        <Cta />
       </main>
 
       <Footer />

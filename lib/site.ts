@@ -9,7 +9,6 @@ export const pages = {
   "/about": "about.html",
   "/pp": "pp.html",
   "/terms": "terms.html",
-  "/creative-posting": "creative-posting.html",
   "/website-development": "website-development.html",
   "/app-development": "app-development.html",
   "/product-design": "product-design.html",
@@ -24,7 +23,7 @@ export const pages = {
 export type Route = keyof typeof pages;
 
 /** Pages rebuilt as Next.js routes under app/. */
-export const nextPages = ["/", "/contact"] as const;
+export const nextPages = ["/", "/contact", "/creative-posting"] as const;
 
 /** Every public page, for the sitemap. */
 export const allRoutes: string[] = [...nextPages, ...Object.keys(pages)];

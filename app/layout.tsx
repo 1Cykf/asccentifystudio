@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { SectionDots } from "../components/SectionDots";
 import { SITE_URL } from "../lib/site";
 import "../styles/globals.css";
 
@@ -78,7 +79,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: revealFlag }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SectionDots />
+      </body>
     </html>
   );
 }
