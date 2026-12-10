@@ -1,7 +1,11 @@
 # Asccentify Studio
 
-The Asccentify Studio website: a Framer-designed site, developed with Next.js 16 on the Bun runtime and
-deployed to Cloudflare as static HTML. Framer's runtime hydrates and animates each page in the browser.
+The Asccentify Studio website, built with Next.js 16 on the Bun runtime and deployed to Cloudflare as
+static HTML. The site is moving off its original Framer export one page at a time:
+
+- **Rebuilt in Next.js:** the home page (`app/page.tsx`). Plain React components and CSS, no Framer.
+- **Still on the Framer export:** every other page, served from `content/*.html` and hydrated by
+  Framer's runtime in `public/assets/`.
 
 ## Run
 
@@ -34,13 +38,20 @@ You can also deploy by hand with `bun run deploy`.
 
 ```
 app/
-  [[...path]]/route.ts   Serves every page in `bun run dev`
+  page.tsx               Home page (Next.js)
+  layout.tsx             Fonts, metadata and <html> for the Next.js pages
+  fonts/                 Stack Sans, Fragment Mono and the wordmark font
+  [...path]/route.ts     Serves the Framer pages in `bun run dev`
   sitemap.ts, robots.ts  /sitemap.xml and /robots.txt
+components/              Nav, footer, scroll effects; components/home/ for home sections
+styles/                  globals.css (tokens, buttons), chrome.css (nav, menu), home.css, footer.css
 lib/
-  site.ts                List of pages and the site URL. Add new pages here
-  render-page.ts         Builds a page: expands includes, fixes SEO URLs
+  content.ts             Site copy: services, recent work cards, stats, logos. Edit text here
+  site.ts                Which pages are Next.js and which are Framer, and the site URL
+  render-page.ts         Builds a Framer page: expands includes, fixes SEO URLs
+public/images/           Optimised images for the Next.js pages (WebP work previews, logos, avatars)
 content/
-  index.html, about.html, work/bsr.html, ...   One HTML file per page
+  about.html, work/bsr.html, ...   One HTML file per Framer page
   partials/site/         Our own shared code: footer, loader, notice, style overrides
   partials/framer/       Framer runtime snippets shared by several pages
 public/assets/           Framer bundles, our custom modules (*.mjs), images, fonts, video
