@@ -121,7 +121,7 @@ export function Testimonials() {
   }, [render, step]);
 
   return (
-    <section className="testi" aria-labelledby="testi-heading">
+    <section className="testi" aria-labelledby="testi-heading" data-section="Testimonials">
       <div className="testi__head">
         <div className="testi__titles">
           <p className="eyebrow contact-eyebrow">Testimonial</p>

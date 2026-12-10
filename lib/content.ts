@@ -93,3 +93,30 @@ export const trustedTeams = [
   { name: "Scale Engineer", src: "/images/logos/scale-engineer.png", width: 330, height: 41, className: "logo-scale" },
   { name: "LoopCV", src: "/images/logos/loopcv.png", width: 911, height: 246, className: "logo-loopcv" },
 ] as const;
+
+/** "How it works" steps on the Creative Posting page. */
+export const creativePostingSteps = {
+  eyebrow: "How it works",
+  heading: "From brief to your feed",
+  lede: "Your feed is often the first place people meet your brand. We plan, design and publish it so every post looks unmistakably yours.",
+  steps: [
+    {
+      title: "Understand your needs",
+      description: "A short call to learn your audience, goals and platforms, so every post has a purpose.",
+      tags: ["Discovery", "Audience", "Goals"],
+      illustration: "brief",
+    },
+    {
+      title: "Pull your brand colours",
+      description: "We turn your colours, type and tone into a simple kit that keeps every post consistent.",
+      tags: ["Colours", "Typography", "Visual Kit"],
+      illustration: "palette",
+    },
+    {
+      title: "Build and post content",
+      description: "We design the creatives, plan the calendar and publish to your channels on time.",
+      tags: ["Calendar", "Design", "Publishing"],
+      illustration: "publish",
+    },
+  ],
+} as const;

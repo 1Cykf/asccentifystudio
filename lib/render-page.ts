@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { SITE_URL, pages, type Route } from "./site";
+import { SITE_URL, pageTitles, pages, type Route } from "./site";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const PARTIALS_DIR = path.join(CONTENT_DIR, "partials");
@@ -39,6 +39,17 @@ function fixSeoUrls(html: string, route: Route): string {
     );
 }
 
+const escapeHtml = (text: string) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+/** Swap in the page's own title for the tab, search results and social previews. */
+function setTitle(html: string, route: Route): string {
+  const title = escapeHtml(pageTitles[route]);
+  return html
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, `$1${title}$2`);
+}
+
 const cache = new Map<Route, Promise<string>>();
 
 /** The complete HTML document for a route. */
@@ -47,7 +58,7 @@ export function renderPage(route: Route): Promise<string> {
   if (!html || process.env.NODE_ENV === "development") {
     html = readFile(path.join(CONTENT_DIR, pages[route]), "utf8")
       .then(expandIncludes)
-      .then((doc) => fixSeoUrls(doc, route));
+      .then((doc) => setTitle(fixSeoUrls(doc, route), route));
     cache.set(route, html);
   }
   return html;
