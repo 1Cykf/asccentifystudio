@@ -1,12 +1,12 @@
 // Builds the deployable site into out/ for Cloudflare (see wrangler.jsonc):
 //   bun run build
-// Pages are rendered by the same code `next dev` uses, so local and deployed HTML match.
+// 1. `next build` exports the Next.js pages (app/page.tsx, ...), sitemap.xml, robots.txt and public/ into out/.
+// 2. The pages still on the Framer export are rendered by the same code `next dev` uses.
+import { spawnSync } from "node:child_process";
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import robots from "../app/robots";
-import sitemap from "../app/sitemap";
 import { renderPage } from "../lib/render-page";
-import { pages, type Route } from "../lib/site";
+import { allRoutes, pages, type Route } from "../lib/site";
 
 const OUT = path.join(process.cwd(), "out");
 
@@ -16,7 +16,6 @@ const OUT = path.join(process.cwd(), "out");
  * /work/index gets its own folder so it does not become the page for /work.
  */
 function outputFile(route: Route): string {
-  if (route === "/") return "index.html";
   if (route === "/work/index") return "work/index/index.html";
   return `${route.slice(1)}.html`;
 }
@@ -27,10 +26,14 @@ async function write(file: string, content: string): Promise<void> {
   await writeFile(target, content, "utf8");
 }
 
-const escapeXml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
 await rm(OUT, { recursive: true, force: true });
-await cp(path.join(process.cwd(), "public"), OUT, { recursive: true });
+const next = spawnSync("bunx", ["--bun", "next", "build"], {
+  stdio: "inherit",
+  env: { ...process.env, STATIC_EXPORT: "1", NEXT_TELEMETRY_DISABLED: "1" },
+});
+if (next.status !== 0) process.exit(next.status ?? 1);
+// Placeholder export of the Framer route (see app/[...path]/route.ts); the real page is written below.
+await rm(path.join(OUT, "pp"), { force: true });
 // Cloudflare-only files: _headers and the 404 page.
 await cp(path.join(process.cwd(), "cloudflare"), OUT, { recursive: true });
 
@@ -38,16 +41,4 @@ for (const route of Object.keys(pages) as Route[]) {
   await write(outputFile(route), await renderPage(route));
 }
 
-const urls = sitemap()
-  .map((e) => `<url><loc>${escapeXml(e.url)}</loc>${e.priority != null ? `<priority>${e.priority}</priority>` : ""}</url>`)
-  .join("\n");
-await write(
-  "sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
-);
-
-const { rules, sitemap: sitemapUrl } = robots();
-const rule = Array.isArray(rules) ? rules[0] : rules;
-await write("robots.txt", `User-Agent: ${rule.userAgent}\nAllow: ${rule.allow}\n\nSitemap: ${sitemapUrl}\n`);
-
-console.log(`Built ${Object.keys(pages).length} pages into out/`);
+console.log(`Built ${allRoutes.length} pages into out/`);

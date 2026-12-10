@@ -28,7 +28,7 @@ async function expandIncludes(html: string): Promise<string> {
 
 /** Point canonical and social-preview URLs at the real site, as absolute URLs. */
 function fixSeoUrls(html: string, route: Route): string {
-  const url = route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`;
+  const url = `${SITE_URL}${route}`;
   return html
     .replaceAll(TEMPLATE_ORIGIN, SITE_URL)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)

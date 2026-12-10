@@ -2,11 +2,10 @@
 export const SITE_URL = (process.env.SITE_URL ?? "https://asccentify-studio.com").replace(/\/+$/, "");
 
 /**
- * Every page of the site and the file in `content/` it is rendered from.
- * Add a route here and create its HTML file to publish a new page.
+ * Pages still served from the Framer export, and the file in `content/` each is rendered from.
+ * Pages rebuilt in Next.js (app/page.tsx etc.) are removed from this list.
  */
 export const pages = {
-  "/": "index.html",
   "/about": "about.html",
   "/contact": "contact.html",
   "/pp": "pp.html",
@@ -24,6 +23,12 @@ export const pages = {
 } as const;
 
 export type Route = keyof typeof pages;
+
+/** Pages rebuilt as Next.js routes under app/. */
+export const nextPages = ["/"] as const;
+
+/** Every public page, for the sitemap. */
+export const allRoutes: string[] = [...nextPages, ...Object.keys(pages)];
 
 export function routeFromSegments(segments: readonly string[] = []): Route | undefined {
   const pathname = `/${segments.join("/")}`;
