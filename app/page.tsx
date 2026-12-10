@@ -7,12 +7,13 @@ import { CountUp } from "../components/home/CountUp";
 import { Services } from "../components/home/Services";
 import { SplineBackground } from "../components/home/SplineBackground";
 import { recentWork, stats, trustedTeams } from "../lib/content";
+import { homeMetadata, websiteSchema } from "../lib/seo";
 import "../styles/chrome.css";
 import "../styles/footer.css";
 import "../styles/home.css";
 import "../styles/services-menu.css";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = homeMetadata;
 
 export default function HomePage() {
   return (
@@ -152,6 +153,7 @@ export default function HomePage() {
       </main>
 
       <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
     </>
   );
 }
