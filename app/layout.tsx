@@ -47,12 +47,15 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Asccentify Studio · Creative Agency",
+  title: {
+    default: "Asccentify Studio | Creative & Development Agency",
+    template: "%s | Asccentify Studio",
+  },
   description,
   icons: { icon: "/images/brand/favicon.png", apple: "/images/brand/favicon.png" },
   openGraph: {
     type: "website",
-    title: "Asccentify Studio · Creative Agency",
+    title: "Asccentify Studio | Creative & Development Agency",
     description,
     images: "/images/brand/og.png",
   },

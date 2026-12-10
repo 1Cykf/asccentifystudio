@@ -885,7 +885,7 @@ export const ServiceDetailPage = forwardRef(function ServiceDetailPage(props, re
 
   useLayoutEffect(() => {
     ensureDetailStyles();
-    document.title = `${data.title} · Asccentify Studio`;
+    // The page title comes from the server-rendered <title> (lib/site.ts pageTitles); don't override it.
   }, [data.title]);
 
   return jsx("div", {

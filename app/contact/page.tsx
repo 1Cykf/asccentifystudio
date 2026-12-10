@@ -14,7 +14,7 @@ import "../../styles/footer.css";
 import "../../styles/services-menu.css";
 
 export const metadata: Metadata = {
-  title: contactMeta.title,
+  title: { absolute: contactMeta.title },
   description: contactMeta.description,
   alternates: { canonical: "/contact" },
   openGraph: {

@@ -1,7 +1,7 @@
 /** Copy for the /contact ("Talk to an expert") page. */
 
 export const contactMeta = {
-  title: "Contact · Asccentify Studio",
+  title: "Book a Free Discovery Call | Asccentify Studio",
   description:
     "Contact us to discuss visual identity, website or product design, a focused project, ongoing collaboration or partnering with your team.",
 };

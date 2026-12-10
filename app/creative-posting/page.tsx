@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Cta } from "../../components/Cta";
 import { Footer } from "../../components/Footer";
 import { Hero } from "../../components/Hero";
@@ -7,6 +6,7 @@ import { SiteNav } from "../../components/SiteNav";
 import { TrustedLogos } from "../../components/TrustedLogos";
 import { ServiceSteps } from "../../components/service/ServiceSteps";
 import { creativePostingSteps } from "../../lib/content";
+import { creativePostingMetadata, creativePostingSchema } from "../../lib/seo";
 import { SplineBackground } from "../../components/home/SplineBackground";
 import "../../styles/chrome.css";
 import "../../styles/footer.css";
@@ -15,23 +15,7 @@ import "../../styles/home.css";
 import "../../styles/service.css";
 import "../../styles/services-menu.css";
 
-const title = "Creative Posting · Asccentify Studio";
-const description =
-  "Planned social media creatives for startups and brands worldwide, designed in Gurugram so your brand looks the same in every post, story and carousel.";
-
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/creative-posting" },
-  openGraph: {
-    type: "website",
-    url: "/creative-posting",
-    title,
-    description,
-    images: [{ url: "/images/brand/og.png", alt: "Asccentify Studio" }],
-  },
-  twitter: { card: "summary_large_image", title, description, images: ["/images/brand/og.png"] },
-};
+export const metadata = creativePostingMetadata;
 
 export default function CreativePostingPage() {
   return (
@@ -53,6 +37,7 @@ export default function CreativePostingPage() {
       </main>
 
       <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(creativePostingSchema) }} />
     </>
   );
 }

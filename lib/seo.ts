@@ -83,3 +83,85 @@ export const websiteSchema = {
   name: SITE_NAME,
   inLanguage: "en-IN",
 };
+
+/* ── Creative Posting (/creative-posting) ── */
+
+const CP_PATH = "/creative-posting";
+const CP_TITLE = "Social Media Creative & Posting Services | Asccentify Studio";
+const CP_DESCRIPTION =
+  "Social media creatives planned, designed and posted for you. From Gurugram, we create on-brand posts, stories and reels for startups and brands worldwide.";
+
+export const CREATIVE_POSTING_KEYWORDS = [
+  // Global
+  "social media creative agency",
+  "social media post design services",
+  "social media content creation services",
+  "Instagram post design services",
+  "LinkedIn post design services",
+  "social media management agency India",
+  "branded social media templates",
+  "content calendar planning services",
+  // Local (Gurugram / Delhi NCR)
+  "social media creative agency Gurugram",
+  "social media marketing agency Gurgaon",
+  "Instagram content design agency Delhi NCR",
+  "social media post design Gurugram",
+  "creative agency in Gurugram",
+] as const;
+
+export const creativePostingMetadata: Metadata = {
+  title: { absolute: CP_TITLE },
+  description: CP_DESCRIPTION,
+  keywords: [...CREATIVE_POSTING_KEYWORDS],
+  alternates: { canonical: CP_PATH },
+  openGraph: {
+    type: "website",
+    url: CP_PATH,
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    title: CP_TITLE,
+    description: CP_DESCRIPTION,
+    images: [{ url: "/images/brand/og.png", alt: SITE_NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: CP_TITLE,
+    description: CP_DESCRIPTION,
+    images: ["/images/brand/og.png"],
+  },
+};
+
+/** The service itself, plus where the page sits in the site. No address or contact claims (see the note at the top). */
+export const creativePostingSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}${CP_PATH}#service`,
+    name: "Creative Posting",
+    serviceType: "Social media content design and posting",
+    description:
+      "We learn your audience and goals, turn your brand colours, type and tone into a visual kit, then design social media creatives, plan the content calendar and publish them to your channels.",
+    url: `${SITE_URL}${CP_PATH}`,
+    areaServed: [
+      { "@type": "Place", name: "Worldwide" },
+      { "@type": "City", name: "Gurugram" },
+      { "@type": "Place", name: "Delhi NCR" },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Creative Posting",
+      itemListElement: ["Discovery and goals", "Brand visual kit", "Content design, calendar and publishing"].map(
+        (name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } }),
+      ),
+    },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Creative Posting", item: `${SITE_URL}${CP_PATH}` },
+    ],
+  },
+];
