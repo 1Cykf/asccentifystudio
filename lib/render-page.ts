@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { SITE_URL, pageTitles, pages, type Route } from "./site";
+import { SITE_URL, nextPages, pageTitles, pages, type Route } from "./site";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const PARTIALS_DIR = path.join(CONTENT_DIR, "partials");
@@ -50,6 +50,17 @@ function setTitle(html: string, route: Route): string {
     .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, `$1${title}$2`);
 }
 
+/**
+ * Framer's client-side router knows its own copies of the pages that now live in Next.js
+ * (home, contact, ...) and would swap those stale copies in when a visitor clicks a link to them.
+ * This listener runs before Framer's and turns such clicks into normal full page loads.
+ */
+const NATIVE_LINKS_SCRIPT = `<script>(()=>{const native=new Set(${JSON.stringify(nextPages)});addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target instanceof Element&&e.target.closest("a[href]");if(!a||a.target&&a.target!=="_self")return;const u=new URL(a.getAttribute("href"),location.href);if(u.origin!==location.origin)return;const p=u.pathname.replace(/\\/+$/,"")||"/";if(!native.has(p))return;e.preventDefault();e.stopImmediatePropagation();location.assign(u.href)},true)})()</script>`;
+
+function routeNativeLinksNormally(html: string): string {
+  return html.replace("</head>", `${NATIVE_LINKS_SCRIPT}</head>`);
+}
+
 const cache = new Map<Route, Promise<string>>();
 
 /** The complete HTML document for a route. */
@@ -58,7 +69,7 @@ export function renderPage(route: Route): Promise<string> {
   if (!html || process.env.NODE_ENV === "development") {
     html = readFile(path.join(CONTENT_DIR, pages[route]), "utf8")
       .then(expandIncludes)
-      .then((doc) => setTitle(fixSeoUrls(doc, route), route));
+      .then((doc) => routeNativeLinksNormally(setTitle(fixSeoUrls(doc, route), route)));
     cache.set(route, html);
   }
   return html;
