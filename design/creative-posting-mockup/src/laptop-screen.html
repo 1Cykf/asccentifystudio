@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Laptop screen for the Creative Posting mockup: Instagram desktop profile, counts hidden.
+     Render at 1480x948, device scale 2. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1480px; height: 948px; overflow: hidden; background: #fff; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #000; -webkit-font-smoothing: antialiased; }
+
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 72px; border-right: 1px solid #dbdbdb; display: flex; flex-direction: column; align-items: center; padding: 28px 0 20px; gap: 26px; }
+  .sidebar svg { width: 24px; height: 24px; fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sidebar .brand { margin-bottom: 18px; }
+  .sidebar .me { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; outline: 2px solid #000; outline-offset: 1px; }
+  .sidebar .me img { width: 100%; height: 100%; }
+  .sidebar .spacer { flex: 1; }
+
+  main { margin-left: 72px; display: flex; justify-content: center; }
+  .page { width: 935px; padding-top: 48px; }
+
+  header { display: flex; align-items: flex-start; gap: 0; margin-bottom: 44px; }
+  .avatar { width: 291px; display: flex; justify-content: center; }
+  .avatar img { width: 150px; height: 150px; border-radius: 50%; border: 1px solid #efefef; }
+  .info { flex: 1; padding-top: 12px; }
+  .row1 { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; }
+  .username { font-size: 20px; font-weight: 400; margin-right: 12px; }
+  .btn { height: 32px; padding: 0 16px; border-radius: 8px; background: #efefef; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; }
+  .btn.primary { background: #0095f6; color: #fff; }
+  .name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .bio { font-size: 14px; line-height: 18px; }
+  .link { font-size: 14px; font-weight: 600; color: #00376b; margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+  .link svg { width: 14px; height: 14px; fill: none; stroke: #00376b; stroke-width: 2.2; stroke-linecap: round; }
+
+  .tabs { border-top: 1px solid #dbdbdb; display: flex; justify-content: center; gap: 60px; }
+  .tab { height: 52px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #737373; border-top: 1px solid transparent; margin-top: -1px; }
+  .tab.active { color: #000; border-top-color: #000; }
+  .tab svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+  <nav class="sidebar" aria-hidden="true">
+    <svg class="brand" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="0.6" fill="#000"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M2.5 8h19M9 2.5 12 8M15 2.5 18 8"/><path d="m10 11.5 5 3-5 3z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.5M21.5 3 15 21l-5-6.5L3 9z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5-8.5-11A4.75 4.75 0 0 1 12 6.6a4.75 4.75 0 0 1 8.5 2.9c0 6-8.5 11-8.5 11z"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M12 7.5v9M7.5 12h9"/></svg>
+    <div class="me"><img src="img/profile.jpg" alt=""></div>
+    <div class="spacer"></div>
+    <svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+  </nav>
+
+  <main>
+    <div class="page">
+      <header>
+        <div class="avatar"><img src="img/profile.jpg" alt=""></div>
+        <div class="info">
+          <div class="row1">
+            <span class="username">backendengineer.in</span>
+            <span class="btn primary">Follow</span>
+            <span class="btn">Message</span>
+          </div>
+          <p class="name">Backend engineer</p>
+          <p class="bio">Backend engineering, explained easily.<br>42 free lessons &amp; more, real system design, zero jargon.<br>Always free. Open… <span style="color:#737373">more</span></p>
+          <p class="link"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>www.backendengineer.in</p>
+        </div>
+      </header>
+
+      <div class="tabs">
+        <span class="tab active"><svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10"/><path d="M4.3 1v10M7.7 1v10M1 4.3h10M1 7.7h10"/></svg>POSTS</span>
+        <span class="tab"><svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="2"/><circle cx="6" cy="5" r="1.7"/><path d="M3 10c.6-1.7 1.6-2.5 3-2.5S8.4 8.3 9 10"/></svg>TAGGED</span>
+      </div>
+
+      <div class="grid">
+        <img src="img/post01.jpg" alt=""><img src="img/post02.jpg" alt=""><img src="img/post03.jpg" alt="">
+        <img src="img/post04.jpg" alt=""><img src="img/post05.jpg" alt=""><img src="img/post06.jpg" alt="">
+        <img src="img/post07.jpg" alt=""><img src="img/post08.jpg" alt=""><img src="img/post09.jpg" alt="">
+      </div>
+    </div>
+  </main>
+</body>
+</html>

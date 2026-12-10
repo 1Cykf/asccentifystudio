@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Phone screen for the Creative Posting mockup: one post in the Instagram app, counts hidden.
+     Render at 393x852, device scale 3. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 393px; height: 852px; overflow: hidden; background: #fff; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #000; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+  svg { fill: none; stroke: #000; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  .status { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 44px; font-size: 16px; font-weight: 600; }
+  .status .icons { display: flex; gap: 6px; align-items: center; }
+  .status svg { stroke-width: 0; fill: #000; }
+
+  .topbar { height: 44px; display: flex; align-items: center; padding: 0 14px; }
+  .topbar .title { flex: 1; text-align: center; font-size: 16px; font-weight: 600; margin-right: 24px; }
+  .topbar .title small { display: block; font-size: 12px; font-weight: 600; color: #737373; text-transform: uppercase; letter-spacing: .3px; }
+
+  .author { height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  .author img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #efefef; }
+  .author .who { flex: 1; font-size: 14px; font-weight: 600; }
+  .author .who span { display: block; font-size: 12px; font-weight: 400; color: #000; }
+
+  .media { position: relative; }
+  .media img { width: 393px; aspect-ratio: 4 / 5; display: block; object-fit: cover; }
+
+  .actions { height: 46px; display: flex; align-items: center; padding: 0 12px; gap: 16px; position: relative; }
+  .actions svg { width: 24px; height: 24px; }
+  .actions .save { margin-left: auto; }
+  .dots { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: #c7c7c7; }
+  .dots i.on { background: #0095f6; }
+
+  .caption { padding: 0 12px; font-size: 14px; line-height: 18px; }
+  .caption b { font-weight: 600; }
+  .caption .more { color: #737373; }
+
+  .tabbar { margin-top: auto; height: 82px; border-top: 1px solid #dbdbdb; display: flex; justify-content: space-around; padding-top: 12px; }
+  .tabbar svg { width: 26px; height: 26px; }
+  .tabbar .me { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; outline: 1.5px solid #000; outline-offset: 1px; }
+  .tabbar .me img { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+  <div class="status">
+    <span>9:41</span>
+    <span class="icons">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.5 1.5.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4a7.2 7.2 0 0 0-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zm0 3.6c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.6A2.3 2.3 0 0 0 8 9.4z"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1"/><rect x="2" y="2" width="18" height="9" rx="2"/><rect x="24.5" y="4.5" width="1.6" height="4" rx=".8" fill-opacity=".4"/></svg>
+    </span>
+  </div>
+
+  <div class="topbar">
+    <svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg>
+    <div class="title"><small>backendengineer.in</small>Posts</div>
+  </div>
+
+  <div class="author">
+    <img src="img/profile.jpg" alt="">
+    <div class="who">backendengineer.in</div>
+    <svg width="22" height="22" viewBox="0 0 24 24" style="stroke-width:0;fill:#000"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+  </div>
+
+  <div class="media"><img src="img/post08.jpg" alt=""></div>
+
+  <div class="actions">
+    <svg viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5-8.5-11A4.75 4.75 0 0 1 12 6.6a4.75 4.75 0 0 1 8.5 2.9c0 6-8.5 11-8.5 11z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M20.7 16.5A9.3 9.3 0 1 0 17 20l4 1.3z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.5M21.5 3 15 21l-5-6.5L3 9z"/></svg>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <svg class="save" viewBox="0 0 24 24"><path d="M19 21 12 15.5 5 21V3h14z"/></svg>
+  </div>
+
+  <p class="caption"><b>backendengineer.in</b> 100 posts. 101 queries. Your ORM quietly asked the database a hundred extra questions… <span class="more">more</span></p>
+
+  <nav class="tabbar">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M12 7.5v9M7.5 12h9"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M2.5 8h19M9 2.5 12 8M15 2.5 18 8"/><path d="m10 11.5 5 3-5 3z"/></svg>
+    <div class="me"><img src="img/profile.jpg" alt=""></div>
+  </nav>
+</body>
+</html>
