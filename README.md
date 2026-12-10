@@ -3,9 +3,12 @@
 The Asccentify Studio website, built with Next.js 16 on the Bun runtime and deployed to Cloudflare as
 static HTML. The site is moving off its original Framer export one page at a time:
 
-- **Rebuilt in Next.js:** the home page (`app/page.tsx`). Plain React components and CSS, no Framer.
-- **Still on the Framer export:** every other page, served from `content/*.html` and hydrated by
-  Framer's runtime in `public/assets/`.
+- **Rebuilt in Next.js:** the home page, `/contact` and `/creative-posting` (`app/`). Plain React
+  components and CSS, no Framer.
+- **Still on the Framer export:** About, Work and the case studies, the other three service pages,
+  Privacy and Terms, served from `content/*.html` and hydrated by Framer's runtime in `public/assets/`.
+  Links from these pages to a Next.js page always do a full page load (see `lib/render-page.ts`), so
+  Framer's router never shows its old copy of a page that has been rebuilt.
 
 ## Run
 
@@ -39,16 +42,20 @@ You can also deploy by hand with `bun run deploy`.
 ```
 app/
   page.tsx               Home page (Next.js)
+  contact/, creative-posting/   The other Next.js pages
   layout.tsx             Fonts, metadata and <html> for the Next.js pages
   fonts/                 Stack Sans, Fragment Mono and the wordmark font
   [...path]/route.ts     Serves the Framer pages in `bun run dev`
   sitemap.ts, robots.ts  /sitemap.xml and /robots.txt
-components/              Nav, footer, scroll effects; components/home/ for home sections
-styles/                  globals.css (tokens, buttons), chrome.css (nav, menu), home.css, footer.css
+components/              Nav, footer, hero, logo strip, CTA, section dots; home/, contact/, service/ for page sections
+styles/                  globals.css (tokens, buttons), chrome.css (nav, menu), hero.css, home.css,
+                         contact.css, service.css, footer.css
 lib/
-  content.ts             Site copy: services, recent work cards, stats, logos. Edit text here
-  site.ts                Which pages are Next.js and which are Framer, and the site URL
-  render-page.ts         Builds a Framer page: expands includes, fixes SEO URLs
+  content.ts             Site copy: services, recent work cards, stats, logos, service steps. Edit text here
+  contact.ts             Contact page copy, testimonials and FAQs
+  seo.ts                 Titles, descriptions, keywords and structured data for the Next.js pages
+  site.ts                Which pages are Next.js and which are Framer, Framer page titles, the site URL
+  render-page.ts         Builds a Framer page: expands includes, fixes SEO URLs and titles
 public/images/           Optimised images for the Next.js pages (WebP work previews, logos, avatars)
 content/
   about.html, work/bsr.html, ...   One HTML file per Framer page
