@@ -255,6 +255,60 @@
   list-style: none;
 }
 .svc__tag-row--loop { display: none; }
+/* "Explore <service>": mono label + arrow in a pill-outlined circle, like the tags above it. */
+.svc__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 44px;
+  color: var(--text);
+  text-decoration: none;
+}
+.svc__link-text {
+  position: relative;
+  padding: 4px 0;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.svc__link-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+.svc__link-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border: 1.5px solid rgba(200, 207, 209, 0.32);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.svc__link-arrow svg { transition: transform 0.45s var(--ease-out); }
+.svc__link:hover .svc__link-text::after,
+.svc__link:focus-visible .svc__link-text::after { transform: scaleX(1); }
+.svc__link:hover .svc__link-arrow,
+.svc__link:focus-visible .svc__link-arrow {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--ink);
+}
+.svc__link:hover .svc__link-arrow svg { transform: rotate(45deg); }
+.svc__link:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .svc__link-text::after, .svc__link-arrow, .svc__link-arrow svg { transition: none; }
+}
 .svc__tag {
   display: inline-flex;
   align-items: center;
@@ -514,6 +568,9 @@
   .svc:nth-child(n + 3) .svc__title button { font-size: 30.42px; line-height: 1.15; }
   .svc:nth-child(n + 3) .svc__body { margin-top: 32px; }
   .svc:nth-child(n + 3) .svc__tags { margin-bottom: 15px; }
+  .svc__link { align-self: flex-start; margin-top: 24px; }
+  .svc__link-text { font-size: 12px; }
+  .svc__link-arrow { width: 34px; height: 34px; }
 
   .work { margin-top: 128px; padding-top: 20px; }
   .card__panel { padding: 20px 20px 24px; }

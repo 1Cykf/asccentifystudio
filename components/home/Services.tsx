@@ -61,6 +61,14 @@ export function Services() {
                   ))}
                 </ul>
               </div>
+              <a className="svc__link" href={s.href}>
+                <span className="svc__link-text">Explore {s.title}</span>
+                <span className="svc__link-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="14" height="14">
+                    <path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
+                </span>
+              </a>
             </div>
           </div>
         ))}
