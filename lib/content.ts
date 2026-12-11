@@ -150,6 +150,13 @@ export const websiteDevelopmentSteps = {
   ],
 } as const;
 
+/** Impact section on the Website Development page. */
+export const websiteDevelopmentImpact = {
+  eyebrow: "Our impact",
+  heading: "Sites that bring in work",
+  lede: "Looking good is the start. We also check that your site loads fast, shows up in search and turns visitors into enquiries.",
+};
+
 /** "What we measure" section on the Creative Posting page. */
 export const creativePostingImpact = {
   eyebrow: "What we measure",
@@ -200,6 +207,57 @@ export const creativePostingFaqs = {
       a: "It depends on how many posts you need, the formats and the platforms, so we don't use fixed packages. After a call, we send a proposal with the scope and cost laid out.",
     },
   ],
+} as const;
+
+/** Shown on the Website Development page and, word for word, in its search data (see lib/seo.ts). */
+export const websiteDevelopmentFaqs = {
+  eyebrow: "FAQs",
+  heading: "Who does what",
+  lede: "What we need from you, what you get from us, and how the design gets to final.",
+  items: [
+    {
+      q: "What do you need from us to start?",
+      a: "Your copy and your assets: the text for each page, your logo, brand colours and fonts, photos or product images, and links to any sites you like. If you have a domain or hosting already, we will need access to those too.",
+    },
+    {
+      q: "Who writes the copy?",
+      a: "You provide it, because you know your business best. A rough draft is fine. We fit it to the layout and tell you where a page needs more, less or clearer text. If you would rather have us write it, tell us on the first call so we can include it in the proposal.",
+    },
+    {
+      q: "Will we see the design before you build it?",
+      a: "Yes. We make design mocks first, so you can see how your site will look with your own copy and images in place. We only start building once you have chosen a direction and approved it.",
+    },
+    {
+      q: "How do we choose a design?",
+      a: "We share the mocks and walk you through them. You pick the one that feels right, or point out the parts you like in each, and we work from there.",
+    },
+    {
+      q: "Can we ask for changes?",
+      a: "Yes, that is how the design gets to final. You send feedback on the mock you picked, we update it and share it again. The proposal sets out how many rounds are included, so there are no surprises later.",
+    },
+    {
+      q: "Can we check the site while it's being built?",
+      a: "Yes. You get a link to open the site as it takes shape, on your phone and your laptop, and you can leave feedback on each version before it goes live.",
+    },
+    {
+      q: "What if our copy or images aren't ready?",
+      a: "We can start on the structure and the mocks with placeholder text and images. The final build needs the real ones, though, so late copy or assets usually move the launch date.",
+    },
+    {
+      q: "Which technology will you use?",
+      a: "Usually Next.js, React or Webflow. It depends on what the site has to do and who will update it later. We compare the options with you before the design starts.",
+    },
+    {
+      q: "How long does it take, and what does it cost?",
+      a: "Both depend on the number of pages, the features you need and how quickly copy and feedback come back. After a call, we send a proposal with the scope, timeline and cost laid out.",
+    },
+  ],
+} as const;
+
+/** Closing call to action on the Website Development page. */
+export const websiteDevelopmentCta = {
+  heading: ["Bring your copy.", "We build the site."],
+  lede: "Tell us what your site needs to do. We'll show you design mocks, refine the one you pick and build it.",
 } as const;
 
 /** Closing call to action on the Creative Posting page. The platform names take turns at the end of the heading. */

@@ -1,14 +1,8 @@
 "use client";
 
-import { Bookmark, MessageCircle, Send, UserPlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const EVENTS = [
-  { icon: Bookmark, title: "Saved your post", note: "Carousel", tag: "Save" },
-  { icon: UserPlus, title: "New follower", note: "Found you through a reel", tag: "Follow" },
-  { icon: Send, title: "Shared with a friend", note: "Story", tag: "Share" },
-  { icon: MessageCircle, title: "“Can you do this for us?”", note: "Direct message", tag: "Enquiry" },
-];
+export type Activity = { icon: React.ReactNode; title: string; note: string; tag: string };
 
 // Place in the pile: front card, two edges showing above it, and the card that was just dismissed.
 // That one slides off while still on top, then reappears at the back: its move there is not
@@ -22,7 +16,7 @@ const PLACES = [
 ];
 
 /** Pile of sample notifications that moves on one card at a time while it is on screen. Decorative. */
-export function ActivityStack() {
+export function ActivityStack({ events }: { events: readonly Activity[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
 
@@ -43,8 +37,8 @@ export function ActivityStack() {
 
   return (
     <div ref={ref} className="relative h-20 max-tablet:h-18" aria-hidden="true">
-      {EVENTS.map(({ icon: Icon, title, note, tag }, i) => {
-        const place = (((i - step) % EVENTS.length) + EVENTS.length) % EVENTS.length;
+      {events.map(({ icon, title, note, tag }, i) => {
+        const place = (((i - step) % events.length) + events.length) % events.length;
         return (
           <div
             key={title}
@@ -54,7 +48,7 @@ export function ActivityStack() {
               className={`flex h-full items-center gap-4 px-5 transition-opacity duration-300 max-tablet:gap-3 max-tablet:px-4 ${place === 0 ? "delay-200" : place === 3 ? "" : "opacity-0"}`}
             >
               <span className="flex size-10 flex-none items-center justify-center rounded-full bg-ink text-mist max-tablet:size-9">
-                <Icon size={17} strokeWidth={1.5} />
+                {icon}
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="truncate text-[16px] leading-[1.2] font-normal max-tablet:text-[14.5px]">{title}</span>

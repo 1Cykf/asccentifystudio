@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { creativePostingFaqs } from "./content";
+import { creativePostingFaqs, websiteDevelopmentFaqs } from "./content";
 import { SITE_URL } from "./site";
 
 /**
@@ -14,6 +14,24 @@ import { SITE_URL } from "./site";
  */
 
 export const SITE_NAME = "Asccentify Studio";
+
+/** Search and link-preview tags for one page, all built from the same title and description. */
+const pageMetadata = (path: string, title: string, description: string, keywords: readonly string[]): Metadata => ({
+  title: { absolute: title },
+  description,
+  keywords: [...keywords],
+  alternates: { canonical: path },
+  openGraph: {
+    type: "website",
+    url: path,
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    title,
+    description,
+    images: [{ url: "/images/brand/og.png", alt: SITE_NAME }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/brand/og.png"] },
+});
 
 const HOME_TITLE = "Global Web & App Development Agency in Gurugram | Asccentify Studio";
 const HOME_DESCRIPTION =
@@ -53,27 +71,7 @@ const HOME_KEYWORDS = [
   "creative agency in Gurugram",
 ] as const;
 
-export const homeMetadata: Metadata = {
-  title: { absolute: HOME_TITLE },
-  description: HOME_DESCRIPTION,
-  keywords: [...HOME_KEYWORDS],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: SITE_NAME,
-    locale: "en_IN",
-    title: HOME_TITLE,
-    description: HOME_DESCRIPTION,
-    images: [{ url: "/images/brand/og.png", alt: SITE_NAME }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: HOME_TITLE,
-    description: HOME_DESCRIPTION,
-    images: ["/images/brand/og.png"],
-  },
-};
+export const homeMetadata = pageMetadata("/", HOME_TITLE, HOME_DESCRIPTION, HOME_KEYWORDS);
 
 /** Tells Google the site's name for search results. Carries no address or contact claims. */
 export const websiteSchema = {
@@ -125,27 +123,7 @@ const CREATIVE_POSTING_KEYWORDS = [
   "creative agency in Gurugram",
 ] as const;
 
-export const creativePostingMetadata: Metadata = {
-  title: { absolute: CP_TITLE },
-  description: CP_DESCRIPTION,
-  keywords: [...CREATIVE_POSTING_KEYWORDS],
-  alternates: { canonical: CP_PATH },
-  openGraph: {
-    type: "website",
-    url: CP_PATH,
-    siteName: SITE_NAME,
-    locale: "en_IN",
-    title: CP_TITLE,
-    description: CP_DESCRIPTION,
-    images: [{ url: "/images/brand/og.png", alt: SITE_NAME }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: CP_TITLE,
-    description: CP_DESCRIPTION,
-    images: ["/images/brand/og.png"],
-  },
-};
+export const creativePostingMetadata = pageMetadata(CP_PATH, CP_TITLE, CP_DESCRIPTION, CREATIVE_POSTING_KEYWORDS);
 
 /** Where a page sits in the site: Home > page. */
 export const breadcrumbSchema = (name: string, path: string) => ({
@@ -157,31 +135,39 @@ export const breadcrumbSchema = (name: string, path: string) => ({
   ],
 });
 
-/** The service itself, where the page sits in the site, and its FAQ. No address or contact claims (see the note at the top). */
+type ServiceInfo = { path: string; name: string; serviceType: string; description: string; parts: readonly string[] };
+
+/** The service itself. No address or contact claims (see the note at the top). */
+const serviceSchema = ({ path, name, serviceType, description, parts }: ServiceInfo) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${SITE_URL}${path}#service`,
+  name,
+  serviceType,
+  description,
+  url: `${SITE_URL}${path}`,
+  areaServed: [
+    { "@type": "Place", name: "Worldwide" },
+    { "@type": "City", name: "Gurugram" },
+    { "@type": "Place", name: "Delhi NCR" },
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name,
+    itemListElement: parts.map((part) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: part } })),
+  },
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+});
+
 export const creativePostingSchema = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": `${SITE_URL}${CP_PATH}#service`,
+  serviceSchema({
+    path: CP_PATH,
     name: "Creative Posting",
     serviceType: "Social media content design and posting",
     description:
       "We learn your audience and goals, turn your brand colours, type and tone into a visual kit, then design social media creatives, plan the content calendar and publish them to Instagram, LinkedIn, Facebook, YouTube and Reddit.",
-    url: `${SITE_URL}${CP_PATH}`,
-    areaServed: [
-      { "@type": "Place", name: "Worldwide" },
-      { "@type": "City", name: "Gurugram" },
-      { "@type": "Place", name: "Delhi NCR" },
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Creative Posting",
-      itemListElement: ["Discovery and goals", "Brand visual kit", "Content design, calendar and publishing"].map(
-        (name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } }),
-      ),
-    },
-    isPartOf: { "@id": `${SITE_URL}/#website` },
-  },
+    parts: ["Discovery and goals", "Brand visual kit", "Content design, calendar and publishing"],
+  }),
   breadcrumbSchema("Creative Posting", CP_PATH),
   faqSchema(creativePostingFaqs.items),
 ];
@@ -191,27 +177,39 @@ export const creativePostingSchema = [
 const WD_PATH = "/website-development";
 const WD_TITLE = "Website Design & Development Services | Asccentify Studio";
 const WD_DESCRIPTION =
-  "Fast, responsive websites designed and built to explain what you do and make contact easy. Gurugram studio, working with startups and brands worldwide.";
+  "Custom websites in Next.js, React or Webflow. See design mocks, pick one and review the build as it happens. Gurugram studio, working with brands worldwide.";
 
-export const websiteDevelopmentMetadata: Metadata = {
-  title: { absolute: WD_TITLE },
-  description: WD_DESCRIPTION,
-  alternates: { canonical: WD_PATH },
-  openGraph: {
-    type: "website",
-    url: WD_PATH,
-    siteName: SITE_NAME,
-    locale: "en_IN",
-    title: WD_TITLE,
-    description: WD_DESCRIPTION,
-    images: [{ url: "/images/brand/og.png", alt: SITE_NAME }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: WD_TITLE,
-    description: WD_DESCRIPTION,
-    images: ["/images/brand/og.png"],
-  },
-};
+const WEBSITE_DEVELOPMENT_KEYWORDS = [
+  // Global
+  "website design and development services",
+  "custom website development company",
+  "Next.js development agency",
+  "React website development services",
+  "Webflow development agency",
+  "business website design services",
+  "SaaS landing page design",
+  "startup website design agency",
+  "international website development company",
+  "offshore web development company India",
+  // Local (Gurugram / Delhi NCR)
+  "website development company in Gurugram",
+  "web design agency in Gurugram",
+  "web design company Gurgaon",
+  "SaaS website design Gurugram",
+  "startup website design Delhi NCR",
+] as const;
 
-export const websiteDevelopmentSchema = breadcrumbSchema("Website Development", WD_PATH);
+export const websiteDevelopmentMetadata = pageMetadata(WD_PATH, WD_TITLE, WD_DESCRIPTION, WEBSITE_DEVELOPMENT_KEYWORDS);
+
+export const websiteDevelopmentSchema = [
+  serviceSchema({
+    path: WD_PATH,
+    name: "Website Development",
+    serviceType: "Website design and development",
+    description:
+      "We help you choose a technology, turn your copy and assets into design mocks, refine the one you pick, then build the website in Next.js, React or Webflow while you review each version.",
+    parts: ["Technology choice", "Website design mocks", "Website build, review and launch"],
+  }),
+  breadcrumbSchema("Website Development", WD_PATH),
+  faqSchema(websiteDevelopmentFaqs.items),
+];

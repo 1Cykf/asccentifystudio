@@ -5,7 +5,7 @@ import { ScrollEffects } from "../../components/ScrollEffects";
 import { SiteNav } from "../../components/SiteNav";
 import { Testimonials } from "../../components/Testimonials";
 import { TrustedLogos } from "../../components/TrustedLogos";
-import { Impact } from "../../components/service/Impact";
+import { PostingImpact } from "../../components/service/PostingImpact";
 import { PlatformNames } from "../../components/service/PlatformNames";
 import { ServiceFaqs } from "../../components/service/ServiceFaqs";
 import { ServiceSteps } from "../../components/service/ServiceSteps";
@@ -31,7 +31,7 @@ export default function CreativePostingPage() {
         />
         <TrustedLogos />
         <ServiceSteps id="service-content" {...creativePostingSteps} />
-        <Impact {...creativePostingImpact} />
+        <PostingImpact {...creativePostingImpact} />
         <Testimonials layout="service" />
         <ServiceFaqs {...creativePostingFaqs} />
         <Cta

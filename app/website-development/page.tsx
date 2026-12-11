@@ -1,11 +1,15 @@
+import { Cta } from "../../components/Cta";
 import { Footer } from "../../components/Footer";
 import { Hero } from "../../components/Hero";
 import { ScrollEffects } from "../../components/ScrollEffects";
 import { SiteNav } from "../../components/SiteNav";
+import { Testimonials } from "../../components/Testimonials";
 import { TrustedLogos } from "../../components/TrustedLogos";
 import { SplineBackground } from "../../components/home/SplineBackground";
+import { ServiceFaqs } from "../../components/service/ServiceFaqs";
 import { ServiceSteps } from "../../components/service/ServiceSteps";
-import { websiteDevelopmentSteps } from "../../lib/content";
+import { WebsiteImpact } from "../../components/service/WebsiteImpact";
+import { websiteDevelopmentCta, websiteDevelopmentFaqs, websiteDevelopmentImpact, websiteDevelopmentSteps } from "../../lib/content";
 import { websiteDevelopmentMetadata, websiteDevelopmentSchema } from "../../lib/seo";
 
 export const metadata = websiteDevelopmentMetadata;
@@ -26,6 +30,18 @@ export default function WebsiteDevelopmentPage() {
         />
         <TrustedLogos />
         <ServiceSteps id="service-content" {...websiteDevelopmentSteps} />
+        <WebsiteImpact {...websiteDevelopmentImpact} />
+        <Testimonials layout="service" />
+        <ServiceFaqs {...websiteDevelopmentFaqs} />
+        <Cta
+          heading={
+            <>
+              {websiteDevelopmentCta.heading[0]} <br />
+              {websiteDevelopmentCta.heading[1]}
+            </>
+          }
+          lede={websiteDevelopmentCta.lede}
+        />
       </main>
 
       <Footer />
