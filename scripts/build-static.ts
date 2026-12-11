@@ -34,7 +34,7 @@ const next = spawnSync("bunx", ["--bun", "next", "build"], {
 if (next.status !== 0) process.exit(next.status ?? 1);
 // Placeholder export of the Framer route (see app/[...path]/route.ts); the real page is written below.
 await rm(path.join(OUT, "about"), { force: true });
-// Cloudflare-only files: _headers and the 404 page.
+// Cloudflare-only files: _headers, _redirects and the 404 page.
 await cp(path.join(process.cwd(), "cloudflare"), OUT, { recursive: true });
 
 for (const route of Object.keys(pages) as Route[]) {

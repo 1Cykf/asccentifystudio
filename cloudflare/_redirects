@@ -1,0 +1,3 @@
+# Old addresses of pages that moved. Copied into out/ by `bun run build`.
+/pp /privacy-policy 301
+/terms /terms-conditions 301

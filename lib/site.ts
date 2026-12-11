@@ -35,7 +35,7 @@ export const pageTitles: Record<Route, string> = {
 };
 
 /** Pages rebuilt as Next.js routes under app/. */
-export const nextPages = ["/", "/contact", "/creative-posting", "/pp", "/terms"] as const;
+export const nextPages = ["/", "/contact", "/creative-posting", "/privacy-policy", "/terms-conditions"] as const;
 
 /** Every public page, for the sitemap. */
 export const allRoutes: string[] = [...nextPages, ...Object.keys(pages)];

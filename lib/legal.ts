@@ -1,4 +1,4 @@
-// Wording of the Privacy Policy (/pp) and the Terms & Conditions (/terms). The layout is components/LegalPage.tsx.
+// Wording of the Privacy Policy (/privacy-policy) and the Terms & Conditions (/terms-conditions). The layout is components/LegalPage.tsx.
 
 export type LegalDocument = {
   path: string;
@@ -14,7 +14,7 @@ export type LegalDocument = {
 
 /** Privacy Policy. */
 export const privacyPolicy: LegalDocument = {
-  path: "/pp",
+  path: "/privacy-policy",
   metaTitle: "Privacy Policy | Asccentify Studio",
   metaDescription: "What information Asccentify Studio collects through this website, why we collect it, how long we keep it and the choices you have.",
   title: "Privacy Policy",
@@ -80,7 +80,7 @@ export const privacyPolicy: LegalDocument = {
 
 /** Terms & Conditions. */
 export const termsAndConditions: LegalDocument = {
-  path: "/terms",
+  path: "/terms-conditions",
   metaTitle: "Terms & Conditions | Asccentify Studio",
   metaDescription: "The terms that cover using the Asccentify Studio website and working with us on design and development projects.",
   title: "Terms & Conditions",

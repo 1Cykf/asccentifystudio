@@ -3,8 +3,8 @@
 The Asccentify Studio website, built with Next.js 16 on the Bun runtime and deployed to Cloudflare as
 static HTML. The site is moving off its original Framer export one page at a time:
 
-- **Rebuilt in Next.js:** the home page, `/contact`, `/creative-posting`, Privacy (`/pp`) and Terms
-  (`/terms`), in `app/`. Plain React components and Tailwind CSS, no Framer.
+- **Rebuilt in Next.js:** the home page, `/contact`, `/creative-posting`, `/privacy-policy` and
+  `/terms-conditions`, in `app/`. Plain React components and Tailwind CSS, no Framer.
 - **Still on the Framer export:** About, Work and the case studies, and the other three service pages,
   served from `content/*.html` and hydrated by Framer's runtime in `public/assets/`.
   Links from these pages to a Next.js page always do a full page load (see `lib/render-page.ts`), so
@@ -42,7 +42,7 @@ You can also deploy by hand with `bun run deploy`.
 ```
 app/
   page.tsx               Home page (Next.js)
-  contact/, creative-posting/, pp/, terms/   The other Next.js pages
+  contact/, creative-posting/, privacy-policy/, terms-conditions/   The other Next.js pages
   layout.tsx             Fonts, metadata and <html> for the Next.js pages
   fonts/                 Stack Sans, Fragment Mono and the wordmark font
   [...path]/route.ts     Serves the Framer pages in `bun run dev`

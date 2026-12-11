@@ -215,8 +215,8 @@ export function Footer() {
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-x-6 gap-y-3 text-[13.68px] leading-[1.4] font-light max-tablet:flex max-tablet:flex-col max-tablet:items-start">
             <span>© 2026 Asccentify Studio. All rights reserved.</span>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 max-tablet:justify-start max-tablet:gap-x-5 max-tablet:gap-y-2">
-              <RollLink small href="/pp" label="Privacy Policy" />
-              <RollLink small href="/terms" label="Terms & Conditions" />
+              <RollLink small href="/privacy-policy" label="Privacy Policy" />
+              <RollLink small href="/terms-conditions" label="Terms & Conditions" />
             </div>
             <span className="justify-self-end whitespace-nowrap uppercase max-tablet:justify-self-start">SR VENTURES</span>
           </div>

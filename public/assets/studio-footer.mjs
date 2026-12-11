@@ -962,12 +962,12 @@ export function StudioFooter({ isLight = false, style = {} }) {
             { className: "asc-footer-meta-links" },
             h(RollLink, {
               className: `${linkClass} asc-footer-legal-link`,
-              href: "/pp",
+              href: "/privacy-policy",
               label: "Privacy Policy",
             }),
             h(RollLink, {
               className: `${linkClass} asc-footer-legal-link`,
-              href: "/terms",
+              href: "/terms-conditions",
               label: "Terms & Conditions",
             })
           ),
