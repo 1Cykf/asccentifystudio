@@ -1,0 +1,11 @@
+# Addresses from the previous site that have a new home. Copied into out/ by `bun run build`.
+/service /#services-heading 301
+/pricing /contact 301
+/legal /terms-conditions 301
+/cookie-policy /privacy-policy 301
+/case-studies /work 301
+/case-studies/* /work 301
+
+# The blog has no replacement yet, so these are temporary.
+/blog / 302
+/blog/* / 302

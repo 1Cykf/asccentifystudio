@@ -47,6 +47,7 @@
   --animate-arrow-jump-loop: arrow-jump 0.85s var(--ease-out) infinite;
 
   --animate-message-pop: message-pop 4.2s linear infinite;
+  --animate-wave: wave 10s linear infinite;
 
   @keyframes menu-in {
     from { opacity: 0; }
@@ -56,6 +57,10 @@
     20% { opacity: 1; }
     75% { transform: translateY(15px); opacity: 1; }
     100% { transform: translateY(18px); opacity: 0; }
+  }
+  /* The drawing is two identical halves wide. */
+  @keyframes wave {
+    to { transform: translateX(-50%); }
   }
   @keyframes tags-marquee {
     to { transform: translateX(-100%); }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { creativePostingFaqs, websiteDevelopmentFaqs } from "./content";
+import { appDevelopmentFaqs, creativePostingFaqs, websiteDevelopmentFaqs } from "./content";
 import { SITE_URL } from "./site";
 
 /**
@@ -212,4 +212,46 @@ export const websiteDevelopmentSchema = [
   }),
   breadcrumbSchema("Website Development", WD_PATH),
   faqSchema(websiteDevelopmentFaqs.items),
+];
+
+/* ── App Development (/app-development) ── */
+
+const AD_PATH = "/app-development";
+const AD_TITLE = "Mobile App Development Services | Asccentify Studio";
+const AD_DESCRIPTION =
+  "iOS, Android and React Native apps. See design mocks, try test versions on your own phone and launch to the stores. Gurugram studio, working worldwide.";
+
+const APP_DEVELOPMENT_KEYWORDS = [
+  // Global
+  "mobile app development services",
+  "mobile app development company India",
+  "React Native app development services",
+  "React Native development agency",
+  "cross-platform app development company",
+  "iOS app development services",
+  "android app development services",
+  "mobile app UI UX design",
+  "startup app development agency",
+  "remote app development team India",
+  // Local (Gurugram / Delhi NCR)
+  "React Native developers Gurugram",
+  "app development company Delhi NCR",
+  "mobile app development company in Gurugram",
+  "iOS app development Gurugram",
+  "android app development Gurgaon",
+] as const;
+
+export const appDevelopmentMetadata = pageMetadata(AD_PATH, AD_TITLE, AD_DESCRIPTION, APP_DEVELOPMENT_KEYWORDS);
+
+export const appDevelopmentSchema = [
+  serviceSchema({
+    path: AD_PATH,
+    name: "App Development",
+    serviceType: "Mobile app design and development",
+    description:
+      "We help you choose between React Native, iOS and Android, turn your requirements and assets into design mocks, refine the one you pick, then build the app while you test each version, and submit it to the app stores.",
+    parts: ["Platform choice", "App design mocks", "App build, testing and release"],
+  }),
+  breadcrumbSchema("App Development", AD_PATH),
+  faqSchema(appDevelopmentFaqs.items),
 ];

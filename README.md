@@ -4,8 +4,8 @@ The Asccentify Studio website, built with Next.js 16 on the Bun runtime and depl
 static HTML. The site is moving off its original Framer export one page at a time:
 
 - **Rebuilt in Next.js:** the home page, `/contact`, `/creative-posting`, `/website-development`,
-  `/privacy-policy` and `/terms-conditions`, in `app/`. Plain React components and Tailwind CSS, no Framer.
-- **Still on the Framer export:** About, Work and the case studies, and the other two service pages,
+  `/app-development`, `/privacy-policy` and `/terms-conditions`, in `app/`. Plain React components and Tailwind CSS, no Framer.
+- **Still on the Framer export:** About, Work and the case studies, and the Product Design page,
   served from `content/*.html` and hydrated by Framer's runtime in `public/assets/`.
   Links from these pages to a Next.js page always do a full page load (see `lib/render-page.ts`), so
   Framer's router never shows its old copy of a page that has been rebuilt.
@@ -42,7 +42,7 @@ You can also deploy by hand with `bun run deploy`.
 ```
 app/
   page.tsx               Home page (Next.js)
-  contact/, creative-posting/, website-development/, privacy-policy/, terms-conditions/   The other Next.js pages
+  contact/, creative-posting/, website-development/, app-development/, privacy-policy/, terms-conditions/   The other Next.js pages
   layout.tsx             Fonts, metadata and <html> for the Next.js pages
   fonts/                 Stack Sans, Fragment Mono and the wordmark font
   [...path]/route.ts     Serves the Framer pages in `bun run dev`
@@ -65,7 +65,7 @@ content/
 public/assets/           Framer bundles, our custom modules (*.mjs), images, fonts, video
 scripts/build-static.ts  Builds out/ for Cloudflare
 scripts/sync-footer.mjs  Re-renders the footer partials from public/assets/studio-footer.mjs
-cloudflare/              _headers (caching) and the 404 page, copied into out/
+cloudflare/              _headers (caching), _redirects (old addresses) and the 404 page, copied into out/
 worker/index.ts          Video range requests on Cloudflare
 wrangler.jsonc           Cloudflare deployment settings
 ```

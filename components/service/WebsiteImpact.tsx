@@ -1,6 +1,6 @@
-import { ArrowRight, CalendarCheck, Check, Search, Send, Undo2, Zap } from "lucide-react";
-import { Fragment } from "react";
+import { CalendarCheck, Search, Send, Undo2, Zap } from "lucide-react";
 import { ImpactBento, type ImpactProps } from "./ImpactBento";
+import { Journey } from "./Journey";
 
 const iconProps = { size: 17, strokeWidth: 1.5 };
 const ACTIVITY = [
@@ -64,37 +64,6 @@ function SearchResults() {
   );
 }
 
-// The first pages drop out when the tile is too narrow for the whole row.
-const JOURNEY = [
-  { page: "Home", hide: "@max-[445px]:hidden" },
-  { page: "Services", hide: "@max-[315px]:hidden" },
-  { page: "Contact", hide: "" },
-];
-const journeyStep = "flex h-10 items-center rounded-full border px-4 max-tablet:h-9 max-tablet:px-3.5";
-
-/** Sample visit to a client's site: the pages their customer opened, then the message they sent. Decorative. */
-function VisitorJourney() {
-  return (
-    <div className="@container flex flex-col gap-4" aria-hidden="true">
-      <div className="flex items-center gap-2 text-[14px] leading-none font-normal whitespace-nowrap max-tablet:gap-1.5 max-tablet:text-[13px]">
-        {JOURNEY.map(({ page, hide }) => (
-          <Fragment key={page}>
-            <span className={`${journeyStep} border-ink/24 ${hide}`}>{page}</span>
-            <ArrowRight size={15} strokeWidth={1.5} className={`flex-none text-ink/50 ${hide}`} />
-          </Fragment>
-        ))}
-        <span className={`${journeyStep} gap-2 border-ink bg-ink text-mist`}>
-          <Check size={15} strokeWidth={1.75} className="flex-none" />
-          Sent
-        </span>
-      </div>
-      <p className="w-fit origin-bottom-left animate-message-pop motion-reduce:animate-none rounded-2xl rounded-tl-sm bg-ink px-4 py-3 text-[15px] leading-[1.35] text-mist max-tablet:text-[14px]">
-        Hi, I found you on Google. Can I book a call this week?
-      </p>
-    </div>
-  );
-}
-
 /** What we track for Website Development: the sites themselves, then speed, search and enquiries. */
 export function WebsiteImpact(props: ImpactProps) {
   return (
@@ -124,7 +93,7 @@ export function WebsiteImpact(props: ImpactProps) {
         { drawing: <SearchResults />, title: "Found on search", text: "Which searches bring people to you, and the page they land on." },
       ]}
       wide={{
-        drawing: <VisitorJourney />,
+        drawing: <Journey steps={["Home", "Services", "Contact"]} done="Sent" message="Hi, I found you on Google. Can I book a call this week?" />,
         title: "Enquiries from your site",
         text: "Forms sent and calls booked, with the pages people read first, so you can see what brings in work.",
       }}

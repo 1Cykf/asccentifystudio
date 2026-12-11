@@ -14,15 +14,16 @@ const layouts = {
     section: "pt-10 pb-4 max-tablet:pb-2",
     eyebrow: eyebrowSmall,
     heading: `${contactHeading} tracking-[-0.02em]`,
-    card: "flex-[0_0_calc((100%-18px)/2)] max-tablet:flex-[0_0_88%]",
   },
   service: {
     section: `${pageWidth} mt-35 max-desktop:mt-30 max-tablet:mt-24`,
     eyebrow,
     heading: sectionHeading,
-    card: "flex-[0_0_calc((100%-18px)/2)] wide:flex-[0_0_calc((100%-36px)/3)] max-tablet:flex-[0_0_88%]",
   },
 };
+
+/** Three cards across, two on tablets, and one with a peek of the next on phones. The gap is 18px. */
+const cardWidth = "flex-[0_0_calc((100%-36px)/3)] max-laptop:flex-[0_0_calc((100%-18px)/2)] max-tablet:flex-[0_0_88%]";
 
 const badge =
   "relative z-2 -ml-3.25 inline-flex size-11 flex-none items-center justify-center overflow-hidden rounded-full border-[2.5px] border-card select-none max-tablet:-ml-2.75 max-tablet:size-9.5 max-tablet:border-2";
@@ -81,7 +82,7 @@ const Arrow = ({ dir }: { dir: -1 | 1 }) => (
   </svg>
 );
 
-/** Two-up (one-up on mobile, three-up on very wide service pages) testimonial carousel with arrows, dots, swipe and a gentle autoplay. */
+/** Three-up (two on tablets, one on phones) testimonial carousel with arrows, dots, swipe and a gentle autoplay. */
 export function Testimonials({ layout = "contact" }: { layout?: keyof typeof layouts }) {
   const styles = layouts[layout];
   const trackRef = useRef<HTMLDivElement>(null);
@@ -191,9 +192,9 @@ export function Testimonials({ layout = "contact" }: { layout?: keyof typeof lay
           {TRACK.map((t, i) => {
             const copy = Math.floor(i / N);
             return (
-              <article key={i} className={`flex min-w-0 flex-col justify-between gap-6 overflow-hidden rounded-[14px] border border-mist/14 bg-card p-7 transition-[border-color] duration-240 ease-[ease] hover:border-mist/28 max-tablet:p-5 ${styles.card}`} aria-hidden={copy !== 1 || undefined}>
+              <article key={i} className={`flex min-w-0 flex-col justify-between gap-6 overflow-hidden rounded-[14px] border border-mist/14 bg-card p-7 transition-[border-color] duration-240 ease-[ease] hover:border-mist/28 max-desktop:p-6 max-tablet:p-5 ${cardWidth}`} aria-hidden={copy !== 1 || undefined}>
                 {t.quote ? <p className="text-[16.5px] leading-[1.62] font-light">“{t.quote}”</p> : <div className="min-h-19.5" />}
-                <div className="flex items-center gap-3.5 border-t border-mist/10 pt-4.5 max-tablet:gap-2.5">
+                <div className="flex items-center gap-3.5 border-t border-mist/10 pt-4.5 max-desktop:gap-2.5">
                   <span className="inline-flex flex-none items-center" aria-hidden="true">
                     <span className="relative z-1 size-11 flex-none overflow-hidden rounded-full border border-mist/22 bg-[#101214] max-tablet:size-9.5">
                       <img className="size-full object-cover object-[center_20%]" src={t.avatar} alt="" width={44} height={44} loading="lazy" decoding="async" />

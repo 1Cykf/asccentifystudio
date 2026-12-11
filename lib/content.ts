@@ -150,6 +150,40 @@ export const websiteDevelopmentSteps = {
   ],
 } as const;
 
+/** "How it works" steps on the App Development page. */
+export const appDevelopmentSteps = {
+  eyebrow: "How it works",
+  heading: "See it as we build it",
+  lede: "You follow the app from the first screen to release. Check each version, tell us what to change, and your feedback goes into the next one.",
+  steps: [
+    {
+      title: "Choose a technology",
+      description: "We compare the options with you and pick the one that suits your app and your users.",
+      tags: ["React Native", "iOS", "Android"],
+      illustration: "platforms",
+    },
+    {
+      title: "Requirements and assets",
+      description: "Tell us what the app has to do, then send your logo, images and text for each screen.",
+      tags: ["Requirements", "Assets", "Copy"],
+      illustration: "requirements",
+    },
+    {
+      title: "Review as we build",
+      description: "Open the app while it's being built, leave your feedback and check every new version.",
+      tags: ["Preview", "Feedback", "Iterate"],
+      illustration: "app-review",
+    },
+  ],
+} as const;
+
+/** Impact section on the App Development page. */
+export const appDevelopmentImpact = {
+  eyebrow: "Our impact",
+  heading: "Apps people keep using",
+  lede: "Looking good is the start. We also check that your app runs smoothly, people come back to it and new users turn into customers.",
+};
+
 /** Impact section on the Website Development page. */
 export const websiteDevelopmentImpact = {
   eyebrow: "Our impact",
@@ -207,6 +241,57 @@ export const creativePostingFaqs = {
       a: "It depends on how many posts you need, the formats and the platforms, so we don't use fixed packages. After a call, we send a proposal with the scope and cost laid out.",
     },
   ],
+} as const;
+
+/** Shown on the App Development page and, word for word, in its search data (see lib/seo.ts). */
+export const appDevelopmentFaqs = {
+  eyebrow: "FAQs",
+  heading: "Before we build",
+  lede: "What we need from you, what you get from us, and how your app gets to the stores.",
+  items: [
+    {
+      q: "What do you need from us to start?",
+      a: "Your requirements and your assets. Requirements are what the app has to do, who it is for and the features you need. Assets are the text for each screen, your logo, brand colours and fonts, and any images. If the app has to connect to a website or system you already use, we will need access to that too.",
+    },
+    {
+      q: "Should we build for iOS, Android or both?",
+      a: "It depends on the phones your customers use and your budget. React Native lets us build for both from one codebase, which suits most apps. If yours needs something specific to one platform, we will tell you before work starts.",
+    },
+    {
+      q: "Will we see the design before you build it?",
+      a: "Yes. We make design mocks of the main screens first, with your own copy and images in place, so you can see how the app will look and how people will move through it. We only start building once you have approved a direction.",
+    },
+    {
+      q: "Can we ask for changes?",
+      a: "Yes, that is how the design gets to final. You pick the mock that feels right and send feedback, we update it and share it again. The proposal sets out how many rounds are included, so there are no surprises later.",
+    },
+    {
+      q: "Can we try the app while it's being built?",
+      a: "Yes. We share test versions you can open on your own phone, and you can leave feedback on each one before the app is released.",
+    },
+    {
+      q: "Who publishes the app to the stores?",
+      a: "We prepare the app and submit it with you. It goes out under your own Apple and Google developer accounts, so the app stays yours. Both companies charge their own fees for those accounts.",
+    },
+    {
+      q: "Do you guarantee the stores will approve it?",
+      a: "No. Apple and Google review every app and make the final decision. We build to their guidelines, and if they ask for changes to our work, we fix them and submit it again.",
+    },
+    {
+      q: "What happens after launch?",
+      a: "Phones and operating systems keep changing, so apps need updates to keep working well. We offer ongoing support and can add features as you learn what your users want.",
+    },
+    {
+      q: "How long does it take, and what does it cost?",
+      a: "Both depend on the number of screens, the features you need and how quickly copy and feedback come back. After a call, we send a proposal with the scope, timeline and cost laid out.",
+    },
+  ],
+} as const;
+
+/** Closing call to action on the App Development page. */
+export const appDevelopmentCta = {
+  heading: ["Bring your idea.", "We build the app."],
+  lede: "Tell us what your app needs to do. We'll show you design mocks, refine the one you pick and build it.",
 } as const;
 
 /** Shown on the Website Development page and, word for word, in its search data (see lib/seo.ts). */

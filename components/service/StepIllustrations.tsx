@@ -1,9 +1,9 @@
 // 3D "skeleton UI" illustrations for the service step cards: tilted solid plates with
 // placeholder bars, in the site's grey tones. Purely decorative (the card marks them aria-hidden).
 
-import { SiNextdotjs, SiReact, SiWebflow } from "react-icons/si";
+import { SiAndroid, SiApple, SiNextdotjs, SiReact, SiWebflow } from "react-icons/si";
 
-export type IllustrationName = "brief" | "palette" | "publish" | "stack" | "assets" | "review";
+export type IllustrationName = "brief" | "palette" | "publish" | "stack" | "assets" | "review" | "platforms" | "requirements" | "app-review";
 
 // Sizes are in cqw, so a scene scales with its card. --sk and --plate are set by the card.
 const scene = "absolute inset-0 block transform-3d";
@@ -98,31 +98,34 @@ function Publish() {
   );
 }
 
-const technologies = [
-  { Logo: SiReact, position: "top-[22%] left-0", picked: false },
-  { Logo: SiWebflow, position: "top-[22%] right-0", picked: false },
-  { Logo: SiNextdotjs, position: "top-[8%] left-[33%] translate-z-[30px]", picked: true },
-];
+// Left card, right card, then the picked one in front.
+const stackPlaces = ["top-[22%] left-0", "top-[22%] right-0", "top-[8%] left-[33%] translate-z-[30px]"];
+const webStack = [SiReact, SiWebflow, SiNextdotjs];
+/** The React logo stands for React Native. */
+const appStack = [SiAndroid, SiApple, SiReact];
 
-/** Website step 1: technologies side by side, with one picked. */
-function Stack({ textTone }: { textTone: string }) {
+/** Website and app step 1: technologies side by side, with one picked. */
+function Stack({ logos, textTone }: { logos: typeof webStack; textTone: string }) {
   return (
     <span className={`${scene} [transform:rotateX(20deg)_rotateY(-16deg)_rotateZ(2deg)]`}>
-      {technologies.map(({ Logo, position, picked }) => (
-        <span key={position} className={`${plate} h-[40cqw] w-[34%] justify-between rounded-[3.6cqw] p-[4cqw] ${position}`}>
-          <span className="flex items-start justify-between">
-            <Logo className={`size-[12cqw] ${textTone} ${picked ? "" : "opacity-45"}`} />
-            {picked && <span className={check(true)} />}
+      {logos.map((Logo, i) => {
+        const picked = i === 2;
+        return (
+          <span key={stackPlaces[i]} className={`${plate} h-[40cqw] w-[34%] justify-between rounded-[3.6cqw] p-[4cqw] ${stackPlaces[i]}`}>
+            <span className="flex items-start justify-between">
+              <Logo className={`size-[12cqw] ${textTone} ${picked ? "" : "opacity-45"}`} />
+              {picked && <span className={check(true)} />}
+            </span>
+            <Lines widths={[84, 56]} />
           </span>
-          <Lines widths={[84, 56]} />
-        </span>
-      ))}
+        );
+      })}
     </span>
   );
 }
 
-/** Website step 2: an image, a page of copy and a logo going into a folder. */
-function Assets({ textTone }: { textTone: string }) {
+/** Website and app step 2: an image, a page of copy (or a requirements checklist) and a logo going into a folder. */
+function Assets({ textTone, checklist = false }: { textTone: string; checklist?: boolean }) {
   return (
     <span className={`${scene} [transform:rotateX(16deg)_rotateY(14deg)]`}>
       <span className={`${plate} top-[22%] left-[14%] h-[44cqw] w-[72%] rounded-[3.6cqw]`} />
@@ -133,8 +136,19 @@ function Assets({ textTone }: { textTone: string }) {
         </span>
       </span>
       <span className={`${plate} top-[2%] left-[40%] h-[38cqw] w-[27%] gap-[2.4cqw] rounded-[2.6cqw] p-[3cqw] [transform:translateZ(26px)_rotateZ(2deg)]`}>
-        <span className={`font-headline text-[6.4cqw] leading-none font-extralight ${textTone}`}>Aa</span>
-        <Lines widths={[100, 88, 94, 60]} />
+        {checklist ? (
+          [true, true, true, false].map((done, i) => (
+            <span key={i} className="flex items-center gap-[2cqw]">
+              <span className={check(done)} />
+              <span className={line} style={{ width: `${[62, 50, 58, 44][i]}%` }} />
+            </span>
+          ))
+        ) : (
+          <>
+            <span className={`font-headline text-[6.4cqw] leading-none font-extralight ${textTone}`}>Aa</span>
+            <Lines widths={[100, 88, 94, 60]} />
+          </>
+        )}
       </span>
       <span className={`${plate} top-[16%] right-[16%] size-[20cqw] items-center justify-center rounded-[2.6cqw] [transform:translateZ(36px)_rotateZ(9deg)]`}>
         <span className="size-[9cqw] rounded-[50%_50%_50%_12%] bg-(--sk)/70" />
@@ -143,6 +157,24 @@ function Assets({ textTone }: { textTone: string }) {
         <Lines widths={[34, 20]} />
       </span>
     </span>
+  );
+}
+
+/** A comment on the work and an approval under it. */
+function Feedback() {
+  return (
+    <>
+        <span className={`${plate} top-[18%] right-[3%] w-[36%] translate-z-[60px] rounded-[3.6cqw_3.6cqw_3.6cqw_0.8cqw] p-[3cqw]`}>
+          <span className="flex items-center gap-[2.4cqw]">
+            <span className="size-[6cqw] flex-none rounded-full bg-(--sk)/50" />
+            <Lines widths={[100, 62]} />
+          </span>
+        </span>
+        <span className={`${plateBase} right-[8%] bottom-[6%] w-[28%] translate-z-[90px] flex-row items-center gap-[2cqw] rounded-full px-[3cqw] py-[2.4cqw]`}>
+          <span className={check(true)} />
+          <span className={line} style={{ width: "60%" }} />
+        </span>
+    </>
   );
 }
 
@@ -168,16 +200,30 @@ function Review() {
           </span>
         </span>
       </span>
-      <span className={`${plate} top-[18%] right-[3%] w-[36%] translate-z-[60px] rounded-[3.6cqw_3.6cqw_3.6cqw_0.8cqw] p-[3cqw]`}>
-        <span className="flex items-center gap-[2.4cqw]">
-          <span className="size-[6cqw] flex-none rounded-full bg-(--sk)/50" />
-          <Lines widths={[100, 62]} />
+      <Feedback />
+    </span>
+  );
+}
+
+/** App step 3: a finished screen, and the next one half built on the phone in front. */
+function AppReview() {
+  return (
+    <span className={`${scene} [transform:rotateX(20deg)_rotateY(-18deg)_rotateZ(2deg)]`}>
+      <span className={`${plate} top-[10%] left-[10%] h-[48cqw] w-[28%] gap-[2.4cqw] rounded-[5cqw] p-[2.8cqw]`}>
+        <span className="flex-1 rounded-[2.6cqw] bg-(--sk)/22" />
+        <Lines widths={[86, 58]} />
+        <span className="h-[5cqw] rounded-[1.6cqw] bg-(--sk)/50" />
+      </span>
+      <span className={`${plate} top-[2%] left-[34%] h-[54cqw] w-[32%] translate-z-[36px] gap-[2.4cqw] rounded-[5cqw] p-[2.8cqw]`}>
+        <span className="mx-auto h-[1.8cqw] w-[34%] flex-none rounded-full bg-(--sk)/30" />
+        <span className="h-[17cqw] flex-none rounded-[2.6cqw] bg-(--sk)/22" />
+        <Lines widths={[80, 54]} />
+        <span className="grid flex-1 grid-cols-2 gap-[2cqw]">
+          <span className="rounded-[1.6cqw] bg-(--sk)/22" />
+          <span className="rounded-[1.6cqw] border border-dashed border-(--sk)/40" />
         </span>
       </span>
-      <span className={`${plateBase} right-[8%] bottom-[6%] w-[28%] translate-z-[90px] flex-row items-center gap-[2cqw] rounded-full px-[3cqw] py-[2.4cqw]`}>
-        <span className={check(true)} />
-        <span className={line} style={{ width: "60%" }} />
-      </span>
+      <Feedback />
     </span>
   );
 }
@@ -191,10 +237,16 @@ export function StepIllustration({ name, textTone }: { name: IllustrationName; t
     case "publish":
       return <Publish />;
     case "stack":
-      return <Stack textTone={textTone} />;
+      return <Stack logos={webStack} textTone={textTone} />;
+    case "platforms":
+      return <Stack logos={appStack} textTone={textTone} />;
     case "assets":
       return <Assets textTone={textTone} />;
+    case "requirements":
+      return <Assets textTone={textTone} checklist />;
     case "review":
       return <Review />;
+    case "app-review":
+      return <AppReview />;
   }
 }
