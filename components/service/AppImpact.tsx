@@ -1,6 +1,7 @@
 import { CalendarCheck, ShoppingBag, Undo2, UserPlus } from "lucide-react";
 import { ImpactBento, type ImpactProps } from "./ImpactBento";
 import { Journey } from "./Journey";
+import { ReturningPeople } from "./ReturningPeople";
 
 const iconProps = { size: 17, strokeWidth: 1.5 };
 const ACTIVITY = [
@@ -77,39 +78,29 @@ function ScreenContent({ screen }: { screen: Screen }) {
   }
 }
 
-// Back to front. Each path is two identical waves wide, so sliding it by half its width loops without a seam.
+// Each line repeats after half its width, so sliding it by that half loops without a seam.
 const WAVES = [
-  { path: "M0 62Q80 10 160 62T320 62T480 62T640 62V160H0Z", className: "fill-[#3c4143] [animation-duration:15s]" },
-  { path: "M0 92Q80 134 160 92T320 92T480 92T640 92V160H0Z", className: "fill-[#7d8486] [animation-duration:11s]" },
-  { path: "M0 122Q80 90 160 122T320 122T480 122T640 122V160H0Z", className: "fill-mist [animation-duration:8s]" },
+  { path: "M0 80Q40 34 80 80T160 80T240 80T320 80T400 80T480 80T560 80T640 80", className: "stroke-mist/30 [animation-duration:16s]" },
+  { path: "M0 80Q80 170 160 80T320 80T480 80T640 80", className: "stroke-mist/55 [animation-duration:12s]" },
+  { path: "M0 80Q80 -50 160 80T320 80T480 80T640 80", className: "stroke-mist [animation-duration:8s]" },
 ];
 
-/** Three slow waves in the site's greys. */
+/** Three graph lines moving at their own pace over a faint grid. They carry no figures. */
 function SmoothWaves() {
   return (
-    <div className="relative h-[160px] overflow-hidden rounded-xl" aria-hidden="true">
+    <div className="relative h-[160px] overflow-hidden" aria-hidden="true">
+      {["top-0", "top-1/4", "top-1/2", "top-3/4", "bottom-0"].map((place) => (
+        <span key={place} className={`absolute inset-x-0 h-px bg-mist/10 ${place}`} />
+      ))}
       {WAVES.map(({ path, className }) => (
         <svg
           key={path}
-          className={`absolute inset-y-0 left-0 h-full w-[200%] animate-wave motion-reduce:animate-none ${className}`}
+          className={`absolute inset-y-0 left-0 h-full w-[200%] animate-wave fill-none motion-reduce:animate-none ${className}`}
           viewBox="0 0 640 160"
           preserveAspectRatio="none"
         >
-          <path d={path} />
+          <path d={path} strokeWidth={2} vectorEffect="non-scaling-stroke" />
         </svg>
-      ))}
-    </div>
-  );
-}
-
-/** Four weeks of someone using the app, filling up as it becomes a habit. */
-const DAYS_USED = new Set([0, 4, 7, 9, 12, 14, 15, 17, 19, 21, 22, 23, 25, 26, 27]);
-
-function ReturnCalendar() {
-  return (
-    <div className="grid h-[160px] grid-cols-7 grid-rows-4 gap-2" aria-hidden="true">
-      {Array.from({ length: 28 }, (_, day) => (
-        <span key={day} className={`rounded-lg max-desktop:rounded-[5px] ${DAYS_USED.has(day) ? "bg-mist" : "bg-mist/12"}`} />
       ))}
     </div>
   );
@@ -137,7 +128,7 @@ export function AppImpact(props: ImpactProps) {
       activity={ACTIVITY}
       small={[
         { drawing: <SmoothWaves />, title: "Runs smoothly", text: "How fast screens open, and whether anything ever crashes." },
-        { drawing: <ReturnCalendar />, title: "Repeat visits", text: "How many people come back after a day, a week and a month." },
+        { drawing: <ReturningPeople />, title: "Repeat visits", text: "How many people come back after a day, a week and a month." },
       ]}
       wide={{
         drawing: <Journey steps={["Install", "Sign up", "Book"]} done="Done" message="You're booked for Friday at 6 pm. See you then!" />,
