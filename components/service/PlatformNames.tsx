@@ -10,7 +10,7 @@ const LOGOS = {
   YouTube: FaYoutube,
   Reddit: FaReddit,
 };
-export type Platform = keyof typeof LOGOS;
+type Platform = keyof typeof LOGOS;
 
 /**
  * One line of a heading where each platform (logo and name) rolls up into the next while it is on

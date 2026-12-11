@@ -18,8 +18,9 @@ const blurLayers = [
  * - data-over-light:    the nav sits over a light section (nav switches to dark ink)
  * - data-near-bottom:   the footer is in view (hides the bottom edge blur)
  * Elements with [data-reveal] fade in once they scroll into view.
+ * Pass `light` on white pages: the bottom edge then only blurs, without the dark tint.
  */
-export function ScrollEffects() {
+export function ScrollEffects({ light = false }: { light?: boolean }) {
   useEffect(() => {
     const root = document.documentElement;
     let frame = 0;
@@ -78,7 +79,7 @@ export function ScrollEffects() {
         {blurLayers.map((layer) => (
           <div key={layer} className={`absolute inset-0 ${layer}`} />
         ))}
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0)_40%,rgba(0,0,0,0.38)_100%)]" />
+        {!light && <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0)_40%,rgba(0,0,0,0.38)_100%)]" />}
       </div>
     </>
   );

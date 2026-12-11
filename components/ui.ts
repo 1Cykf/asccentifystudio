@@ -9,6 +9,8 @@ export const eyebrow = `${eyebrowBase} text-[15px] max-tablet:text-[13px]`;
 /** The smaller label used on /contact. */
 export const eyebrowSmall = `${eyebrowBase} text-[13px]`;
 
+/** Section heading on the service and legal pages. */
+export const sectionHeading = "font-headline text-[clamp(36px,4.2vw,63px)] leading-[1.08] font-extralight tracking-[-0.02em]";
 /** Section heading on /contact. */
 export const contactHeading = "font-headline text-[clamp(32px,3.8vw,54px)] leading-[1.08] font-extralight";
 

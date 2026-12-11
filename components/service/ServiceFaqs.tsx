@@ -1,5 +1,5 @@
 import { Faqs, type Faq } from "../Faqs";
-import { eyebrow as eyebrowClass, pageWidth } from "../ui";
+import { eyebrow as eyebrowClass, pageWidth, sectionHeading } from "../ui";
 
 type ServiceFaqsProps = {
   eyebrow: string;
@@ -18,7 +18,7 @@ export function ServiceFaqs({ eyebrow, heading, lede, items }: ServiceFaqsProps)
     >
       <div className="sticky top-28 flex min-w-0 flex-col items-start gap-6 max-laptop:static max-tablet:gap-4.5" data-reveal>
         <p className={eyebrowClass}>{eyebrow}</p>
-        <h2 id="faq-heading" className="font-headline text-[clamp(36px,4.2vw,63px)] leading-[1.08] font-extralight tracking-[-0.02em]">
+        <h2 id="faq-heading" className={sectionHeading}>
           {heading}
         </h2>
         <p className="max-w-[34ch] text-[16px] leading-[1.6] font-light text-mist/78 max-tablet:text-[15px]">{lede}</p>

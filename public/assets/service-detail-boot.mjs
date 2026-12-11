@@ -150,11 +150,6 @@ const ROUTES = {
     page: lazy(() => import("/assets/-vWNqOeIEZmVUMfpyVTglVh9WQoApkMgfbQ-2W2UiGg.eZFur9VJ.mjs")),
     path: "/contact",
   },
-  rZZSVyugo: {
-    elements: {},
-    page: lazy(() => import("/assets/vxpFIS95sPaK0MxNkbbih73J2gAS_aeG_MObcqwfp3c.BfVblACe.mjs")),
-    path: "/pp",
-  },
   AwnBnmkFW: {
     elements: {},
     page: lazy(() => import("/assets/aQ3957ctqL6fC-vF4mS0md4dL_ClAC5keayC_XDtBpY.CAI7k34z.mjs")),
@@ -186,7 +181,7 @@ function DetailLayoutTemplate({ webPageId, children, style }) {
   if (["creativePosting", "websiteDevelopment", "appDevelopment", "productDesign"].includes(webPageId)) {
     return createElement(ServiceDetailWrapper, { style, webPageId }, children(true));
   }
-  if (["Rgdzf7FfP", "M6ThHtvW3", "aJx3ezR1_", "rZZSVyugo"].includes(webPageId)) {
+  if (["Rgdzf7FfP", "M6ThHtvW3", "aJx3ezR1_"].includes(webPageId)) {
     return createElement(
       DarkPageTemplate,
       {

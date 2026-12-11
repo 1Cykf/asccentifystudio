@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { testimonials, type TestimonialLogo } from "../lib/contact";
-import { contactHeading, eyebrow, eyebrowSmall, pageWidth } from "./ui";
+import { contactHeading, eyebrow, eyebrowSmall, pageWidth, sectionHeading } from "./ui";
 
 const N = testimonials.length;
 /** Three copies of the cards so the track can step either way and loop seamlessly. */
@@ -19,7 +19,7 @@ const layouts = {
   service: {
     section: `${pageWidth} mt-35 max-desktop:mt-30 max-tablet:mt-24`,
     eyebrow,
-    heading: "font-headline text-[clamp(36px,4.2vw,63px)] leading-[1.08] font-extralight tracking-[-0.02em]",
+    heading: sectionHeading,
     card: "flex-[0_0_calc((100%-18px)/2)] wide:flex-[0_0_calc((100%-36px)/3)] max-tablet:flex-[0_0_88%]",
   },
 };

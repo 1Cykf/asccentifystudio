@@ -162,7 +162,7 @@ export const creativePostingFaqs = {
     },
     {
       q: "Which platforms do you post on?",
-      a: "We choose them with you on the first call, based on where your audience spends time. It's better to do one or two platforms well than to post everywhere.",
+      a: "Instagram, LinkedIn, Facebook, YouTube and Reddit. We choose the right ones with you on the first call, based on where your audience spends time. It's better to do one or two platforms well than to post everywhere.",
     },
     {
       q: "What do you need from us?",

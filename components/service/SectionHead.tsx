@@ -1,4 +1,4 @@
-import { eyebrow as eyebrowClass } from "../ui";
+import { eyebrow as eyebrowClass, sectionHeading } from "../ui";
 
 type SectionHeadProps = {
   /** Id for the heading, so the section can point to it with aria-labelledby. */
@@ -18,7 +18,7 @@ export function SectionHead({ id, eyebrow, heading, lede }: SectionHeadProps) {
         </p>
         <h2
           id={id}
-          className="font-headline text-[clamp(36px,4.2vw,63px)] leading-[1.08] font-extralight tracking-[-0.02em]"
+          className={sectionHeading}
           data-reveal
         >
           {heading}

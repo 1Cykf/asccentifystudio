@@ -13,13 +13,13 @@ import { SITE_URL } from "./site";
  * address and contact details match everywhere.
  */
 
-const SITE_NAME = "Asccentify Studio";
+export const SITE_NAME = "Asccentify Studio";
 
 const HOME_TITLE = "Global Web & App Development Agency in Gurugram | Asccentify Studio";
 const HOME_DESCRIPTION =
   "Creative agency in Gurugram, India, building websites, mobile apps, UI/UX product design and social media creatives for startups and brands worldwide.";
 
-export const HOME_KEYWORDS = [
+const HOME_KEYWORDS = [
   // Global
   "global web design agency",
   "international website development company",
@@ -101,15 +101,19 @@ export const faqSchema = (items: readonly { q: string; a: string }[]) => ({
 const CP_PATH = "/creative-posting";
 const CP_TITLE = "Social Media Creative & Posting Services | Asccentify Studio";
 const CP_DESCRIPTION =
-  "Social media creatives planned, designed and posted for you. From Gurugram, we create on-brand posts, stories and reels for startups and brands worldwide.";
+  "We plan, design and post your social media creatives on Instagram, LinkedIn, Facebook, YouTube and Reddit. Gurugram studio, working with brands worldwide.";
 
-export const CREATIVE_POSTING_KEYWORDS = [
+const CREATIVE_POSTING_KEYWORDS = [
   // Global
   "social media creative agency",
   "social media post design services",
   "social media content creation services",
   "Instagram post design services",
+  "Instagram reels and carousel design",
   "LinkedIn post design services",
+  "Facebook post design services",
+  "YouTube content design services",
+  "Reddit content services",
   "social media management agency India",
   "branded social media templates",
   "content calendar planning services",
@@ -143,6 +147,16 @@ export const creativePostingMetadata: Metadata = {
   },
 };
 
+/** Where a page sits in the site: Home > page. */
+export const breadcrumbSchema = (name: string, path: string) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${path}` },
+  ],
+});
+
 /** The service itself, where the page sits in the site, and its FAQ. No address or contact claims (see the note at the top). */
 export const creativePostingSchema = [
   {
@@ -152,7 +166,7 @@ export const creativePostingSchema = [
     name: "Creative Posting",
     serviceType: "Social media content design and posting",
     description:
-      "We learn your audience and goals, turn your brand colours, type and tone into a visual kit, then design social media creatives, plan the content calendar and publish them to your channels.",
+      "We learn your audience and goals, turn your brand colours, type and tone into a visual kit, then design social media creatives, plan the content calendar and publish them to Instagram, LinkedIn, Facebook, YouTube and Reddit.",
     url: `${SITE_URL}${CP_PATH}`,
     areaServed: [
       { "@type": "Place", name: "Worldwide" },
@@ -168,13 +182,6 @@ export const creativePostingSchema = [
     },
     isPartOf: { "@id": `${SITE_URL}/#website` },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "Creative Posting", item: `${SITE_URL}${CP_PATH}` },
-    ],
-  },
+  breadcrumbSchema("Creative Posting", CP_PATH),
   faqSchema(creativePostingFaqs.items),
 ];
