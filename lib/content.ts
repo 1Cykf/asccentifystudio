@@ -1,6 +1,8 @@
 // Site copy and links. Edit text here; the components only lay it out.
 
 export const CONTACT_EMAIL = "enquiry@asccentify-studio.com";
+/** Opens a new Gmail message to the studio. */
+export const GMAIL_COMPOSE = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}`;
 
 export const services = [
   {

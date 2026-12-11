@@ -9,7 +9,7 @@ export const dynamicParams = false;
 export function generateStaticParams(): { path: string[] }[] {
   // The static build writes these pages itself (scripts/build-static.ts). The export needs at least
   // one entry, so it gets a single placeholder that the build script deletes.
-  if (process.env.STATIC_EXPORT === "1") return [{ path: ["pp"] }];
+  if (process.env.STATIC_EXPORT === "1") return [{ path: ["about"] }];
   return Object.keys(pages).map((route) => ({ path: route.slice(1).split("/") }));
 }
 

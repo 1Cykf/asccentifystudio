@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CONTACT_EMAIL, services } from "../lib/content";
+import { CONTACT_EMAIL, GMAIL_COMPOSE, services } from "../lib/content";
 
-const GMAIL_COMPOSE = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}`;
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Gurugram%2C+Haryana%2C+India";
 
 // The footer carries data-state="hidden" until it first scrolls into view, then "visible".
