@@ -1,7 +1,9 @@
 // 3D "skeleton UI" illustrations for the service step cards: tilted solid plates with
 // placeholder bars, in the site's grey tones. Purely decorative (the card marks them aria-hidden).
 
-export type IllustrationName = "brief" | "palette" | "publish";
+import { SiNextdotjs, SiReact, SiWebflow } from "react-icons/si";
+
+export type IllustrationName = "brief" | "palette" | "publish" | "stack" | "assets" | "review";
 
 // Sizes are in cqw, so a scene scales with its card. --sk and --plate are set by the card.
 const scene = "absolute inset-0 block transform-3d";
@@ -96,8 +98,103 @@ function Publish() {
   );
 }
 
+const technologies = [
+  { Logo: SiReact, position: "top-[22%] left-0", picked: false },
+  { Logo: SiWebflow, position: "top-[22%] right-0", picked: false },
+  { Logo: SiNextdotjs, position: "top-[8%] left-[33%] translate-z-[30px]", picked: true },
+];
+
+/** Website step 1: technologies side by side, with one picked. */
+function Stack({ textTone }: { textTone: string }) {
+  return (
+    <span className={`${scene} [transform:rotateX(20deg)_rotateY(-16deg)_rotateZ(2deg)]`}>
+      {technologies.map(({ Logo, position, picked }) => (
+        <span key={position} className={`${plate} h-[40cqw] w-[34%] justify-between rounded-[3.6cqw] p-[4cqw] ${position}`}>
+          <span className="flex items-start justify-between">
+            <Logo className={`size-[12cqw] ${textTone} ${picked ? "" : "opacity-45"}`} />
+            {picked && <span className={check(true)} />}
+          </span>
+          <Lines widths={[84, 56]} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Website step 2: an image, a page of copy and a logo going into a folder. */
+function Assets({ textTone }: { textTone: string }) {
+  return (
+    <span className={`${scene} [transform:rotateX(16deg)_rotateY(14deg)]`}>
+      <span className={`${plate} top-[22%] left-[14%] h-[44cqw] w-[72%] rounded-[3.6cqw]`} />
+      <span className={`${plate} top-[8%] left-[19%] h-[38cqw] w-[28%] rounded-[2.6cqw] p-[2.4cqw] [transform:translateZ(14px)_rotateZ(-7deg)]`}>
+        <span className="relative h-[20cqw] overflow-hidden rounded-[1.6cqw] bg-(--sk)/22">
+          <span className="absolute top-[3cqw] right-[3cqw] size-[4cqw] rounded-full bg-(--sk)/50" />
+          <span className="absolute inset-x-0 bottom-0 h-[11cqw] bg-(--sk)/40 [clip-path:polygon(0_100%,0_70%,32%_12%,56%_62%,72%_38%,100%_82%,100%_100%)]" />
+        </span>
+      </span>
+      <span className={`${plate} top-[2%] left-[40%] h-[38cqw] w-[27%] gap-[2.4cqw] rounded-[2.6cqw] p-[3cqw] [transform:translateZ(26px)_rotateZ(2deg)]`}>
+        <span className={`font-headline text-[6.4cqw] leading-none font-extralight ${textTone}`}>Aa</span>
+        <Lines widths={[100, 88, 94, 60]} />
+      </span>
+      <span className={`${plate} top-[16%] right-[16%] size-[20cqw] items-center justify-center rounded-[2.6cqw] [transform:translateZ(36px)_rotateZ(9deg)]`}>
+        <span className="size-[9cqw] rounded-[50%_50%_50%_12%] bg-(--sk)/70" />
+      </span>
+      <span className={`${plate} bottom-[2%] left-[11%] h-[26cqw] w-[78%] translate-z-[56px] justify-end rounded-[3.6cqw] p-[4cqw]`}>
+        <Lines widths={[34, 20]} />
+      </span>
+    </span>
+  );
+}
+
+/** Website step 3: the site half built in a browser, with a comment on it and an approval. */
+function Review() {
+  return (
+    <span className={`${scene} [transform:rotateX(20deg)_rotateY(-18deg)_rotateZ(2deg)]`}>
+      <span className={`${plate} top-[6%] left-[6%] h-[50cqw] w-[74%] overflow-hidden rounded-[3.6cqw]`}>
+        <span className="flex items-center gap-[1.6cqw] border-b border-(--sk)/20 px-[3.4cqw] py-[2.6cqw]">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="size-[2cqw] rounded-full bg-(--sk)/30" />
+          ))}
+          <span className="ml-[2cqw] h-[2.6cqw] w-[44%] rounded-full bg-(--sk)/12" />
+        </span>
+        <span className="flex flex-1 flex-col gap-[3cqw] p-[3.4cqw]">
+          <span className="flex flex-1 items-center rounded-[2cqw] bg-(--sk)/22 px-[4cqw]">
+            <Lines widths={[46, 30]} />
+          </span>
+          <span className="grid h-[13cqw] grid-cols-3 gap-[2.4cqw]">
+            <span className="rounded-[1.6cqw] bg-(--sk)/22" />
+            <span className="rounded-[1.6cqw] border border-dashed border-(--sk)/40" />
+            <span className="rounded-[1.6cqw] border border-dashed border-(--sk)/40" />
+          </span>
+        </span>
+      </span>
+      <span className={`${plate} top-[18%] right-[3%] w-[36%] translate-z-[60px] rounded-[3.6cqw_3.6cqw_3.6cqw_0.8cqw] p-[3cqw]`}>
+        <span className="flex items-center gap-[2.4cqw]">
+          <span className="size-[6cqw] flex-none rounded-full bg-(--sk)/50" />
+          <Lines widths={[100, 62]} />
+        </span>
+      </span>
+      <span className={`${plateBase} right-[8%] bottom-[6%] w-[28%] translate-z-[90px] flex-row items-center gap-[2cqw] rounded-full px-[3cqw] py-[2.4cqw]`}>
+        <span className={check(true)} />
+        <span className={line} style={{ width: "60%" }} />
+      </span>
+    </span>
+  );
+}
+
 export function StepIllustration({ name, textTone }: { name: IllustrationName; textTone: string }) {
-  if (name === "brief") return <Brief />;
-  if (name === "palette") return <Palette textTone={textTone} />;
-  return <Publish />;
+  switch (name) {
+    case "brief":
+      return <Brief />;
+    case "palette":
+      return <Palette textTone={textTone} />;
+    case "publish":
+      return <Publish />;
+    case "stack":
+      return <Stack textTone={textTone} />;
+    case "assets":
+      return <Assets textTone={textTone} />;
+    case "review":
+      return <Review />;
+  }
 }

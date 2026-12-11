@@ -185,3 +185,33 @@ export const creativePostingSchema = [
   breadcrumbSchema("Creative Posting", CP_PATH),
   faqSchema(creativePostingFaqs.items),
 ];
+
+/* ── Website Development (/website-development) ── */
+
+const WD_PATH = "/website-development";
+const WD_TITLE = "Website Design & Development Services | Asccentify Studio";
+const WD_DESCRIPTION =
+  "Fast, responsive websites designed and built to explain what you do and make contact easy. Gurugram studio, working with startups and brands worldwide.";
+
+export const websiteDevelopmentMetadata: Metadata = {
+  title: { absolute: WD_TITLE },
+  description: WD_DESCRIPTION,
+  alternates: { canonical: WD_PATH },
+  openGraph: {
+    type: "website",
+    url: WD_PATH,
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    title: WD_TITLE,
+    description: WD_DESCRIPTION,
+    images: [{ url: "/images/brand/og.png", alt: SITE_NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: WD_TITLE,
+    description: WD_DESCRIPTION,
+    images: ["/images/brand/og.png"],
+  },
+};
+
+export const websiteDevelopmentSchema = breadcrumbSchema("Website Development", WD_PATH);

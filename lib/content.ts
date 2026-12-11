@@ -123,6 +123,33 @@ export const creativePostingSteps = {
   ],
 } as const;
 
+/** "How it works" steps on the Website Development page. */
+export const websiteDevelopmentSteps = {
+  eyebrow: "How it works",
+  heading: "See it as we build it",
+  lede: "You follow the site from the first page to launch. Check each version, tell us what to change, and your feedback goes into the next one.",
+  steps: [
+    {
+      title: "Choose a technology",
+      description: "We compare the options with you and pick the one that suits your site and your team.",
+      tags: ["Next.js", "React", "Webflow"],
+      illustration: "stack",
+    },
+    {
+      title: "Share assets and copy",
+      description: "Send us your logo, images and text. We sort them page by page and flag what's missing.",
+      tags: ["Logo", "Images", "Copy"],
+      illustration: "assets",
+    },
+    {
+      title: "Review as we build",
+      description: "Open the site while it's being built, leave your feedback and check every new version.",
+      tags: ["Preview", "Feedback", "Iterate"],
+      illustration: "review",
+    },
+  ],
+} as const;
+
 /** "What we measure" section on the Creative Posting page. */
 export const creativePostingImpact = {
   eyebrow: "What we measure",

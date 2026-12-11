@@ -7,7 +7,6 @@ export const SITE_URL = (process.env.SITE_URL ?? "https://asccentify-studio.com"
  */
 export const pages = {
   "/about": "about.html",
-  "/website-development": "website-development.html",
   "/app-development": "app-development.html",
   "/product-design": "product-design.html",
   "/work": "work.html",
@@ -23,7 +22,6 @@ export type Route = keyof typeof pages;
 /** Browser-tab, search-result and share titles for the Framer pages (replacing the export's "Page · Brand" ones). */
 export const pageTitles: Record<Route, string> = {
   "/about": "About Us | Asccentify Studio",
-  "/website-development": "Website Design & Development Services | Asccentify Studio",
   "/app-development": "Mobile App Development Services | Asccentify Studio",
   "/product-design": "UI/UX & Product Design Services | Asccentify Studio",
   "/work": "Our Work & Case Studies | Asccentify Studio",
@@ -35,7 +33,7 @@ export const pageTitles: Record<Route, string> = {
 };
 
 /** Pages rebuilt as Next.js routes under app/. */
-export const nextPages = ["/", "/contact", "/creative-posting", "/privacy-policy", "/terms-conditions"] as const;
+export const nextPages = ["/", "/contact", "/creative-posting", "/website-development", "/privacy-policy", "/terms-conditions"] as const;
 
 /** Every public page, for the sitemap. */
 export const allRoutes: string[] = [...nextPages, ...Object.keys(pages)];
