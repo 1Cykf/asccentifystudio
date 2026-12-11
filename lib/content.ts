@@ -120,3 +120,62 @@ export const creativePostingSteps = {
     },
   ],
 } as const;
+
+/** "What we measure" section on the Creative Posting page. */
+export const creativePostingImpact = {
+  eyebrow: "What we measure",
+  heading: "How we know it works",
+  lede: "Likes are easy to chase. We track the signals that show people remember your brand, come back to it and get in touch.",
+};
+
+/** Questions on the Creative Posting page (also sent to search engines as FAQ data, see lib/seo.ts). */
+export const creativePostingFaqs = {
+  eyebrow: "FAQs",
+  heading: "Good to know first",
+  lede: "Straight answers on what we handle, and what no studio can promise.",
+  items: [
+    {
+      q: "What does Creative Posting include?",
+      a: "We learn your audience and goals, turn your colours, type and tone into a simple visual kit, then design your posts, stories and reels. We also plan the calendar and publish everything to your channels.",
+    },
+    {
+      q: "Do you guarantee reach, followers or sales?",
+      a: "No. Reach depends on the platform's algorithm, your audience, your market and how much you spend on ads, and nobody controls all of that. What we take responsibility for is the work itself: well-designed, on-brand content, posted on time.",
+    },
+    {
+      q: "Do we need to run ads?",
+      a: "Not to get started. Good content can grow without ads, but organic reach is usually slower and harder to predict. If you need to reach a lot of new people quickly, you will most likely need an ad budget behind your best posts.",
+    },
+    {
+      q: "Why does one post do well and another doesn't?",
+      a: "Platforms test each post with a small group of people first, then decide how far to show it. Timing, topic, format and competition all play a part, so some ups and downs are normal. We look at the pattern across many posts, not at a single one.",
+    },
+    {
+      q: "How soon will we see results?",
+      a: "A consistent, recognisable feed shows from the first set of posts. Growth in reach and enquiries takes longer and is different for every brand, so we won't promise a date.",
+    },
+    {
+      q: "How will we know if it's working?",
+      a: "We look at reach, saves, shares and the enquiries that start from your posts. They tell you more than likes do, and they help us decide what to make next.",
+    },
+    {
+      q: "Which platforms do you post on?",
+      a: "We choose them with you on the first call, based on where your audience spends time. It's better to do one or two platforms well than to post everywhere.",
+    },
+    {
+      q: "What do you need from us?",
+      a: "Your logo and any brand colours or fonts you already use, details about your products or services, and access to publish on your accounts. If you don't have brand guidelines, we work from your website and past posts.",
+    },
+    {
+      q: "How much does it cost?",
+      a: "It depends on how many posts you need, the formats and the platforms, so we don't use fixed packages. After a call, we send a proposal with the scope and cost laid out.",
+    },
+  ],
+} as const;
+
+/** Closing call to action on the Creative Posting page. The platform names take turns at the end of the heading. */
+export const creativePostingCta = {
+  heading: ["Get yourself", "posted on"],
+  platforms: ["Instagram", "LinkedIn", "Facebook", "YouTube", "Reddit"],
+  lede: "You run the business. We plan, design and publish the posts that keep people coming back to it.",
+} as const;

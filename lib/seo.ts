@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { creativePostingFaqs } from "./content";
 import { SITE_URL } from "./site";
 
 /**
@@ -84,6 +85,17 @@ export const websiteSchema = {
   inLanguage: "en-IN",
 };
 
+/** Questions and answers on a page. Pass exactly what the page shows. */
+export const faqSchema = (items: readonly { q: string; a: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+});
+
 /* ── Creative Posting (/creative-posting) ── */
 
 const CP_PATH = "/creative-posting";
@@ -131,7 +143,7 @@ export const creativePostingMetadata: Metadata = {
   },
 };
 
-/** The service itself, plus where the page sits in the site. No address or contact claims (see the note at the top). */
+/** The service itself, where the page sits in the site, and its FAQ. No address or contact claims (see the note at the top). */
 export const creativePostingSchema = [
   {
     "@context": "https://schema.org",
@@ -164,4 +176,5 @@ export const creativePostingSchema = [
       { "@type": "ListItem", position: 2, name: "Creative Posting", item: `${SITE_URL}${CP_PATH}` },
     ],
   },
+  faqSchema(creativePostingFaqs.items),
 ];

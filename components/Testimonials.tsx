@@ -1,12 +1,28 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { testimonials, type TestimonialLogo } from "../../lib/contact";
-import { contactHeading, eyebrowSmall } from "../ui";
+import { testimonials, type TestimonialLogo } from "../lib/contact";
+import { contactHeading, eyebrow, eyebrowSmall, pageWidth } from "./ui";
 
 const N = testimonials.length;
 /** Three copies of the cards so the track can step either way and loop seamlessly. */
 const TRACK = [...testimonials, ...testimonials, ...testimonials];
+
+// "contact" sits in that page's narrow column; "service" is full width with the larger service page headings.
+const layouts = {
+  contact: {
+    section: "pt-10 pb-4 max-tablet:pb-2",
+    eyebrow: eyebrowSmall,
+    heading: `${contactHeading} tracking-[-0.02em]`,
+    card: "flex-[0_0_calc((100%-18px)/2)] max-tablet:flex-[0_0_88%]",
+  },
+  service: {
+    section: `${pageWidth} mt-35 max-desktop:mt-30 max-tablet:mt-24`,
+    eyebrow,
+    heading: "font-headline text-[clamp(36px,4.2vw,63px)] leading-[1.08] font-extralight tracking-[-0.02em]",
+    card: "flex-[0_0_calc((100%-18px)/2)] wide:flex-[0_0_calc((100%-36px)/3)] max-tablet:flex-[0_0_88%]",
+  },
+};
 
 const badge =
   "relative z-2 -ml-3.25 inline-flex size-11 flex-none items-center justify-center overflow-hidden rounded-full border-[2.5px] border-card select-none max-tablet:-ml-2.75 max-tablet:size-9.5 max-tablet:border-2";
@@ -65,8 +81,9 @@ const Arrow = ({ dir }: { dir: -1 | 1 }) => (
   </svg>
 );
 
-/** Two-up (one-up on mobile) testimonial carousel with arrows, dots, swipe and a gentle autoplay. */
-export function Testimonials() {
+/** Two-up (one-up on mobile, three-up on very wide service pages) testimonial carousel with arrows, dots, swipe and a gentle autoplay. */
+export function Testimonials({ layout = "contact" }: { layout?: keyof typeof layouts }) {
+  const styles = layouts[layout];
   const trackRef = useRef<HTMLDivElement>(null);
   const index = useRef(N); // position in TRACK; starts in the middle copy
   const [activeDot, setActiveDot] = useState(0);
@@ -129,11 +146,11 @@ export function Testimonials() {
   }, [render, step]);
 
   return (
-    <section className="flex flex-col gap-9 pt-10 pb-4 max-tablet:gap-6 max-tablet:pb-2" aria-labelledby="testi-heading" data-section="Testimonials">
+    <section className={`flex flex-col gap-9 max-tablet:gap-6 ${styles.section}`} aria-labelledby="testi-heading" data-section="Testimonials">
       <div className="flex items-end justify-between gap-6 max-tablet:items-center">
         <div className="flex min-w-0 flex-col gap-3.5">
-          <p className={eyebrowSmall}>Testimonial</p>
-          <h2 id="testi-heading" className={`${contactHeading} tracking-[-0.02em]`}>
+          <p className={styles.eyebrow}>Testimonial</p>
+          <h2 id="testi-heading" className={styles.heading}>
             What companies <span>think about us</span>
           </h2>
         </div>
@@ -174,7 +191,7 @@ export function Testimonials() {
           {TRACK.map((t, i) => {
             const copy = Math.floor(i / N);
             return (
-              <article key={i} className="flex min-w-0 flex-[0_0_calc((100%-18px)/2)] flex-col justify-between gap-6 overflow-hidden rounded-[14px] border border-mist/14 bg-card p-7 transition-[border-color] duration-240 ease-[ease] hover:border-mist/28 max-tablet:flex-[0_0_88%] max-tablet:p-5" aria-hidden={copy !== 1 || undefined}>
+              <article key={i} className={`flex min-w-0 flex-col justify-between gap-6 overflow-hidden rounded-[14px] border border-mist/14 bg-card p-7 transition-[border-color] duration-240 ease-[ease] hover:border-mist/28 max-tablet:p-5 ${styles.card}`} aria-hidden={copy !== 1 || undefined}>
                 {t.quote ? <p className="text-[16.5px] leading-[1.62] font-light">“{t.quote}”</p> : <div className="min-h-19.5" />}
                 <div className="flex items-center gap-3.5 border-t border-mist/10 pt-4.5 max-tablet:gap-2.5">
                   <span className="inline-flex flex-none items-center" aria-hidden="true">

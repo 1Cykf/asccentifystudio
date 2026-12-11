@@ -46,12 +46,12 @@ export function SectionDots() {
   return (
     <nav aria-label="Page sections">
       {/* White marks inverted against whatever is underneath, so they read on the dark page and the white CTA. */}
-      <ol className="fixed top-1/2 right-4.5 z-40 flex -translate-y-1/2 flex-col items-end gap-1 mix-blend-difference max-tablet:hidden">
+      <ol className="fixed top-1/2 right-2 z-40 flex -translate-y-1/2 flex-col items-end gap-1 mix-blend-difference max-tablet:hidden">
         {sections.map((s, i) => (
           <li key={s.label + i}>
             <button
               type="button"
-              className="group/dot flex cursor-pointer items-center gap-3 py-1.25 pl-2 text-paper focus-visible:outline-none"
+              className="group/dot relative flex cursor-pointer items-center px-2.5 py-1.25 text-paper focus-visible:outline-none"
               aria-current={i === active || undefined}
               aria-label={`Go to ${s.label}`}
               onClick={() => {
@@ -59,7 +59,8 @@ export function SectionDots() {
                 s.el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
               }}
             >
-              <span className="pointer-events-none translate-x-1.5 font-mono text-[10px] tracking-[0.16em] whitespace-nowrap uppercase opacity-0 [transition:opacity_0.2s_ease,translate_0.2s_var(--ease-out)] group-hocus/dot:translate-x-0 group-hocus/dot:opacity-90 motion-reduce:transition-none">{s.label}</span>
+              {/* Out of the layout, so the hidden names don't sit over the page's own buttons. */}
+              <span className="pointer-events-none absolute top-1/2 right-full -translate-y-1/2 translate-x-1.5 font-mono text-[10px] tracking-[0.16em] whitespace-nowrap uppercase opacity-0 [transition:opacity_0.2s_ease,translate_0.2s_var(--ease-out)] group-hocus/dot:translate-x-0 group-hocus/dot:opacity-90 motion-reduce:transition-none">{s.label}</span>
               <span className="size-1.5 rounded-full bg-paper opacity-35 [transition:height_0.3s_var(--ease-out),opacity_0.3s_ease] group-hover/dot:opacity-70 group-focus-visible/dot:shadow-[0_0_0_2px_#fff] group-aria-[current=true]/dot:h-4.5 group-aria-[current=true]/dot:opacity-100 motion-reduce:transition-none" />
             </button>
           </li>

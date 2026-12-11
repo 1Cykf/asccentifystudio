@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { faqs } from "../../lib/contact";
+
+export type Faq = { q: string; a: string };
 
 /** Hairline accordion: one answer open at a time. */
-export function Faqs() {
+export function Faqs({ items }: { items: readonly Faq[] }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
     <div className="flex min-w-0 flex-col border-t border-mist/16">
-      {faqs.map((f, i) => {
+      {items.map((f, i) => {
         const isOpen = open === i;
         return (
           <div key={f.q} className="group/faq border-b border-mist/16 transition-[border-color] duration-240 ease-[ease] hover:border-b-mist/34 data-open:border-b-mist/34" data-open={isOpen || undefined}>

@@ -4,11 +4,12 @@ import { ScrollEffects } from "../../components/ScrollEffects";
 import { SiteNav } from "../../components/SiteNav";
 import { CalEmbed } from "../../components/contact/CalEmbed";
 import { ExpectCards } from "../../components/contact/ExpectCards";
-import { Faqs } from "../../components/contact/Faqs";
-import { Testimonials } from "../../components/contact/Testimonials";
+import { Faqs } from "../../components/Faqs";
+import { Testimonials } from "../../components/Testimonials";
 import { contactHeading, eyebrowSmall } from "../../components/ui";
 import { contactMeta, faqs } from "../../lib/contact";
 import { trustedTeams } from "../../lib/content";
+import { faqSchema } from "../../lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: contactMeta.title },
@@ -29,16 +30,6 @@ const logoWidth = {
   thumbpin: "w-[min(100%,195px)] max-desktop:w-[min(100%,148px)] max-tablet:w-[min(100%,126px)]",
   scale: "w-[min(100%,210px)] max-desktop:w-[min(100%,160px)] max-tablet:w-[min(100%,138px)]",
   loopcv: "w-[min(100%,134px)] max-desktop:w-[min(100%,106px)] max-tablet:w-[min(100%,94px)]",
-};
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
 };
 
 export default function ContactPage() {
@@ -97,12 +88,12 @@ export default function ContactPage() {
             </h2>
             <p className="mt-1 max-w-[30ch] text-[15px] leading-[1.6] font-light text-muted">Everything you might want to check before hopping on a call with us.</p>
           </div>
-          <Faqs />
+          <Faqs items={faqs} />
         </section>
       </main>
 
       <Footer />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
     </>
   );
 }
