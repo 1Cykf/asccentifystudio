@@ -104,5 +104,5 @@ export function CalEmbed() {
     api("ui", ui);
   }, []);
 
-  return <div ref={ref} id="cal-booking" className="cal-booking" />;
+  return <div ref={ref} id="cal-booking" className="relative z-0 min-h-[559px] w-full min-w-0" />;
 }

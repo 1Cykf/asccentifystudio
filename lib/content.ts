@@ -88,10 +88,10 @@ export const stats = [
 ] as const;
 
 export const trustedTeams = [
-  { name: "OutSmartt", src: "/images/logos/outsmartt.png", width: 420, height: 62, className: "logo-outsmartt" },
-  { name: "Thumbpin", src: "/images/logos/thumbpin.png", width: 178, height: 18, className: "logo-thumbpin" },
-  { name: "Scale Engineer", src: "/images/logos/scale-engineer.png", width: 330, height: 41, className: "logo-scale" },
-  { name: "LoopCV", src: "/images/logos/loopcv.png", width: 911, height: 246, className: "logo-loopcv" },
+  { name: "OutSmartt", src: "/images/logos/outsmartt.png", width: 420, height: 62, logo: "outsmartt" },
+  { name: "Thumbpin", src: "/images/logos/thumbpin.png", width: 178, height: 18, logo: "thumbpin" },
+  { name: "Scale Engineer", src: "/images/logos/scale-engineer.png", width: 330, height: 41, logo: "scale" },
+  { name: "LoopCV", src: "/images/logos/loopcv.png", width: 911, height: 246, logo: "loopcv" },
 ] as const;
 
 /** "How it works" steps on the Creative Posting page. */

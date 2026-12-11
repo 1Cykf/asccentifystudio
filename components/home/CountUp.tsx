@@ -35,11 +35,12 @@ export function CountUp({ value }: { value: string }) {
   }, [target]);
 
   return (
-    <span ref={ref} className="stat__value">
-      <span className="stat__sizer" aria-hidden="true">
+    <span ref={ref} className="inline-grid font-headline text-[83.7px] leading-none font-extralight tabular-nums max-desktop:text-[64px] max-tablet:text-[95.94px]">
+      {/* Holds the final width, so the number doesn't shift the layout as it counts. */}
+      <span className="invisible col-start-1 row-start-1" aria-hidden="true">
         {value}
       </span>
-      <span className="stat__count" aria-label={value}>
+      <span className="col-start-1 row-start-1" aria-label={value}>
         {shown === null ? value : `${shown}${suffix}`}
       </span>
     </span>

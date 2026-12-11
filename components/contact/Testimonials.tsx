@@ -2,21 +2,29 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { testimonials, type TestimonialLogo } from "../../lib/contact";
+import { contactHeading, eyebrowSmall } from "../ui";
 
 const N = testimonials.length;
 /** Three copies of the cards so the track can step either way and loop seamlessly. */
 const TRACK = [...testimonials, ...testimonials, ...testimonials];
 
+const badge =
+  "relative z-2 -ml-3.25 inline-flex size-11 flex-none items-center justify-center overflow-hidden rounded-full border-[2.5px] border-card select-none max-tablet:-ml-2.75 max-tablet:size-9.5 max-tablet:border-2";
+const arrowButton =
+  "inline-flex size-10.5 cursor-pointer items-center justify-center rounded-[10px] border border-mist/22 bg-mist/5 text-mist " +
+  "[transition:background-color_0.22s_ease,border-color_0.22s_ease,color_0.22s_ease,scale_0.2s_var(--ease-out)] " +
+  "hocus:border-mist hocus:bg-mist hocus:text-ink-soft focus-visible:outline-none active:scale-94 max-tablet:size-9.5";
+
 function LogoBadge({ kind }: { kind: TestimonialLogo }) {
   if (kind === "thumbpin")
     return (
-      <span className="testi-logo testi-logo--thumbpin">
-        <span className="testi-logo__thumbpin-dot" />
+      <span className={`${badge} bg-paper shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]`}>
+        <span className="block size-3.5 rounded-[2px] bg-[#e51924]" />
       </span>
     );
   if (kind === "scale")
     return (
-      <span className="testi-logo testi-logo--scale">
+      <span className={`${badge} bg-ink text-paper shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)]`}>
         <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <rect x="5" y="2" width="9" height="3" />
           <rect x="11" y="5" width="3" height="6" />
@@ -28,7 +36,7 @@ function LogoBadge({ kind }: { kind: TestimonialLogo }) {
     );
   if (kind === "outsmartt")
     return (
-      <span className="testi-logo testi-logo--outsmartt">
+      <span className={`${badge} bg-[#11221b] text-paper shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]`}>
         <svg width="21" height="21" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <circle cx="3.8" cy="10" r="1.9" fill="currentColor" />
           <circle cx="11.8" cy="10" r="4.9" stroke="currentColor" strokeWidth="2.2" />
@@ -36,10 +44,10 @@ function LogoBadge({ kind }: { kind: TestimonialLogo }) {
       </span>
     );
   return (
-    <span className="testi-logo testi-logo--backend">
-      <span className="testi-logo__backend">
-        <span className="testi-logo__backend-box">B</span>
-        <span className="testi-logo__backend-e">e.</span>
+    <span className={`${badge} bg-paper shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]`}>
+      <span className="inline-flex items-center gap-[1.5px] leading-none">
+        <span className="inline-flex h-4.5 w-3.75 items-center justify-center rounded-[3px] bg-[#353739] text-[11.5px] font-extrabold text-paper">B</span>
+        <span className="text-[12px] font-extrabold tracking-[-0.03em] text-[#353739]">e.</span>
       </span>
     </span>
   );
@@ -121,26 +129,26 @@ export function Testimonials() {
   }, [render, step]);
 
   return (
-    <section className="testi" aria-labelledby="testi-heading" data-section="Testimonials">
-      <div className="testi__head">
-        <div className="testi__titles">
-          <p className="eyebrow contact-eyebrow">Testimonial</p>
-          <h2 id="testi-heading" className="contact-heading">
+    <section className="flex flex-col gap-9 pt-10 pb-4 max-tablet:gap-6 max-tablet:pb-2" aria-labelledby="testi-heading" data-section="Testimonials">
+      <div className="flex items-end justify-between gap-6 max-tablet:items-center">
+        <div className="flex min-w-0 flex-col gap-3.5">
+          <p className={eyebrowSmall}>Testimonial</p>
+          <h2 id="testi-heading" className={`${contactHeading} tracking-[-0.02em]`}>
             What companies <span>think about us</span>
           </h2>
         </div>
-        <div className="testi__controls">
-          <button className="testi__btn" type="button" aria-label="Previous testimonial" onClick={() => step(-1)}>
+        <div className="inline-flex flex-none gap-2.5">
+          <button className={arrowButton} type="button" aria-label="Previous testimonial" onClick={() => step(-1)}>
             <Arrow dir={-1} />
           </button>
-          <button className="testi__btn" type="button" aria-label="Next testimonial" onClick={() => step(1)}>
+          <button className={arrowButton} type="button" aria-label="Next testimonial" onClick={() => step(1)}>
             <Arrow dir={1} />
           </button>
         </div>
       </div>
 
       <div
-        className="testi__viewport"
+        className="relative w-full overflow-hidden"
         onMouseEnter={() => (paused.current = true)}
         onMouseLeave={() => (paused.current = false)}
         onTouchStart={(e) => {
@@ -158,7 +166,7 @@ export function Testimonials() {
       >
         <div
           ref={trackRef}
-          className="testi__track"
+          className="flex gap-4.5 will-change-transform data-animate:transition-transform data-animate:duration-340 data-animate:ease-out motion-reduce:data-animate:transition-none"
           onTransitionEnd={(e) => {
             if (e.target === e.currentTarget && e.propertyName === "transform") normalize();
           }}
@@ -166,18 +174,18 @@ export function Testimonials() {
           {TRACK.map((t, i) => {
             const copy = Math.floor(i / N);
             return (
-              <article key={i} className="testi-card" aria-hidden={copy !== 1 || undefined}>
-                {t.quote ? <p className="testi-card__quote">“{t.quote}”</p> : <div className="testi-card__quote testi-card__quote--empty" />}
-                <div className="testi-card__meta">
-                  <span className="testi-card__stack" aria-hidden="true">
-                    <span className="testi-card__avatar">
-                      <img src={t.avatar} alt="" width={44} height={44} loading="lazy" decoding="async" />
+              <article key={i} className="flex min-w-0 flex-[0_0_calc((100%-18px)/2)] flex-col justify-between gap-6 overflow-hidden rounded-[14px] border border-mist/14 bg-card p-7 transition-[border-color] duration-240 ease-[ease] hover:border-mist/28 max-tablet:flex-[0_0_88%] max-tablet:p-5" aria-hidden={copy !== 1 || undefined}>
+                {t.quote ? <p className="text-[16.5px] leading-[1.62] font-light">“{t.quote}”</p> : <div className="min-h-19.5" />}
+                <div className="flex items-center gap-3.5 border-t border-mist/10 pt-4.5 max-tablet:gap-2.5">
+                  <span className="inline-flex flex-none items-center" aria-hidden="true">
+                    <span className="relative z-1 size-11 flex-none overflow-hidden rounded-full border border-mist/22 bg-[#101214] max-tablet:size-9.5">
+                      <img className="size-full object-cover object-[center_20%]" src={t.avatar} alt="" width={44} height={44} loading="lazy" decoding="async" />
                     </span>
                     <LogoBadge kind={t.logo} />
                   </span>
-                  <span className="testi-card__names">
-                    <span className="testi-card__name">{t.name}</span>
-                    <span className="testi-card__role">{t.role}</span>
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <span className="truncate text-[16px] leading-[1.25] font-medium text-title">{t.name}</span>
+                    <span className="truncate text-[13px] leading-[1.3] font-light text-muted">{t.role}</span>
                   </span>
                 </div>
               </article>
@@ -186,11 +194,11 @@ export function Testimonials() {
         </div>
       </div>
 
-      <div className="testi__dots" role="tablist" aria-label="Testimonial slides">
+      <div className="flex items-center justify-center gap-2" role="tablist" aria-label="Testimonial slides">
         {testimonials.map((t, i) => (
           <button
             key={t.name}
-            className="testi__dot"
+            className="size-1.5 cursor-pointer rounded-full bg-mist/24 [transition:width_0.3s_var(--ease-out),background-color_0.25s_ease] aria-selected:w-6 aria-selected:bg-mist"
             type="button"
             role="tab"
             aria-selected={i === activeDot}

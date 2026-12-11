@@ -2,6 +2,16 @@
 
 import { useEffect } from "react";
 
+// Five stacked blurs, each stronger and closer to the screen edge, so content melts away gradually.
+// --edge is the direction towards that edge.
+const blurLayers = [
+  "backdrop-blur-[1px] [mask-image:linear-gradient(var(--edge),transparent_0%,black_22%,black_48%,transparent_72%)]",
+  "backdrop-blur-[2.5px] [mask-image:linear-gradient(var(--edge),transparent_18%,black_42%,black_68%,transparent_92%)]",
+  "backdrop-blur-[5px] [mask-image:linear-gradient(var(--edge),transparent_36%,black_60%,black_86%,transparent_100%)]",
+  "backdrop-blur-[9px] [mask-image:linear-gradient(var(--edge),transparent_54%,black_78%,black_100%)]",
+  "backdrop-blur-[16px] [mask-image:linear-gradient(var(--edge),transparent_68%,black_90%,black_100%)]",
+];
+
 /**
  * Page-wide scroll behaviour, applied as attributes on <html> so the CSS can react:
  * - data-scrolled:      the page has left the very top (shows the top edge blur, hides the scroll cue)
@@ -58,17 +68,17 @@ export function ScrollEffects() {
 
   return (
     <>
-      <div className="edge-blur edge-blur--top" aria-hidden="true">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <div key={n} className={`edge-blur__layer edge-blur__layer--${n}`} />
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-20 h-24 opacity-0 transition-opacity duration-200 ease-fade [--edge:to_top] max-tablet:h-15 [html[data-scrolled]:not([data-over-light],[data-menu-open])_&]:opacity-100" aria-hidden="true">
+        {blurLayers.map((layer) => (
+          <div key={layer} className={`absolute inset-0 ${layer}`} />
         ))}
-        <div className="edge-blur__layer edge-blur__fade" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.24)_55%,rgba(0,0,0,0)_100%)]" />
       </div>
-      <div className="edge-blur edge-blur--bottom" aria-hidden="true">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <div key={n} className={`edge-blur__layer edge-blur__layer--${n}`} />
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 h-16 transition-opacity duration-320 ease-fade [--edge:to_bottom] max-tablet:hidden near-bottom:opacity-0" aria-hidden="true">
+        {blurLayers.map((layer) => (
+          <div key={layer} className={`absolute inset-0 ${layer}`} />
         ))}
-        <div className="edge-blur__layer edge-blur__fade" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0)_40%,rgba(0,0,0,0.38)_100%)]" />
       </div>
     </>
   );

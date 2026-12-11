@@ -4,7 +4,7 @@ The Asccentify Studio website, built with Next.js 16 on the Bun runtime and depl
 static HTML. The site is moving off its original Framer export one page at a time:
 
 - **Rebuilt in Next.js:** the home page, `/contact` and `/creative-posting` (`app/`). Plain React
-  components and CSS, no Framer.
+  components and Tailwind CSS, no Framer.
 - **Still on the Framer export:** About, Work and the case studies, the other three service pages,
   Privacy and Terms, served from `content/*.html` and hydrated by Framer's runtime in `public/assets/`.
   Links from these pages to a Next.js page always do a full page load (see `lib/render-page.ts`), so
@@ -48,8 +48,8 @@ app/
   [...path]/route.ts     Serves the Framer pages in `bun run dev`
   sitemap.ts, robots.ts  /sitemap.xml and /robots.txt
 components/              Nav, footer, hero, logo strip, CTA, section dots; home/, contact/, service/ for page sections
-styles/                  globals.css (tokens, buttons), chrome.css (nav, menu), hero.css, home.css,
-                         contact.css, service.css, footer.css
+styles/globals.css       Tailwind setup: design tokens (@theme), page-state variants, scroll reveal
+components/ui.ts         Class lists used in several places (buttons, section labels, page gutters)
 lib/
   content.ts             Site copy: services, recent work cards, stats, logos, service steps. Edit text here
   contact.ts             Contact page copy, testimonials and FAQs

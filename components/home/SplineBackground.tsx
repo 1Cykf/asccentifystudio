@@ -25,6 +25,9 @@ export function SplineBackground({ fadeTargetId }: { fadeTargetId: string }) {
         document.head.appendChild(script);
       }
       viewer = document.createElement("spline-viewer");
+      // touch-pan-y: let the page scroll when a swipe starts on the scene.
+      viewer.className =
+        "block size-full opacity-0 transition-opacity duration-1200 ease-out group-data-ready/scene:opacity-100 max-tablet:touch-pan-y";
       viewer.setAttribute("url", SCENE_URL);
       viewer.setAttribute("loading-anim-type", "none");
       viewer.addEventListener("load-complete", () => el.setAttribute("data-ready", ""), { once: true });
@@ -75,5 +78,5 @@ export function SplineBackground({ fadeTargetId }: { fadeTargetId: string }) {
     };
   }, [fadeTargetId]);
 
-  return <div ref={wrap} className="spline-bg" aria-hidden="true" />;
+  return <div ref={wrap} className="group/scene fixed inset-0 z-0 h-lvh" aria-hidden="true" />;
 }

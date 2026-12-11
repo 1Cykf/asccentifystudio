@@ -13,7 +13,7 @@ const stackText = localFont({
     { path: "./fonts/stack-sans-text-400.woff2", weight: "400" },
     { path: "./fonts/stack-sans-text-500.woff2", weight: "500" },
   ],
-  variable: "--font-text",
+  variable: "--face-text",
   display: "swap",
 });
 
@@ -22,14 +22,14 @@ const stackHeadline = localFont({
     { path: "./fonts/stack-sans-headline-200.woff2", weight: "200" },
     { path: "./fonts/stack-sans-headline-400.woff2", weight: "400" },
   ],
-  variable: "--font-headline",
+  variable: "--face-headline",
   display: "swap",
 });
 
 const fragmentMono = localFont({
   src: "./fonts/fragment-mono-400.woff2",
   weight: "400",
-  variable: "--font-mono",
+  variable: "--face-mono",
   display: "swap",
 });
 
@@ -37,7 +37,7 @@ const fragmentMono = localFont({
 const wordmark = localFont({
   src: "./fonts/poppins-600.woff2",
   weight: "600",
-  variable: "--font-wordmark",
+  variable: "--face-wordmark",
   display: "swap",
   preload: false,
 });
@@ -74,15 +74,16 @@ const revealFlag = `document.documentElement.classList.add("js")`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
+    // No visible page scrollbar: the page still scrolls, and the section dots show where you are.
     <html
       lang="en"
-      className={`${stackText.variable} ${stackHeadline.variable} ${fragmentMono.variable} ${wordmark.variable}`}
+      className={`bg-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${stackText.variable} ${stackHeadline.variable} ${fragmentMono.variable} ${wordmark.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: revealFlag }} />
       </head>
-      <body>
+      <body className="bg-ink font-sans font-light text-mist antialiased [html[data-menu-open]_&]:overflow-hidden">
         {children}
         <SectionDots />
       </body>

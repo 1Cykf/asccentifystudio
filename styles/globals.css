@@ -1,148 +1,94 @@
-/* Shared tokens, reset and building blocks for the Next.js pages. */
+/* Tailwind setup for the Next.js pages: design tokens, variants and the few styles that can't be utilities.
+   Everything else is styled with classes in the components (shared class lists: components/ui.ts). */
 
-:root {
-  --ink: #000000;
-  --paper: #ffffff;
-  --text: #c9d0d2;
-  --text-strong: #ebf0f2;
-  --muted: #8d9496;
-  --line: rgba(201, 208, 210, 0.16);
-  --line-strong: rgba(201, 208, 210, 0.32);
-  --panel: rgb(18, 21, 22);
+/* Scan only the Next.js code, not the Framer export in public/ and content/. */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+
+@theme {
+  /* 1 unit = 4px whatever the browser font size, e.g. p-6 = 24px. */
+  --spacing: 4px;
+
+  /* Desktop-first: max-desktop: is tablet and down, max-tablet: is mobile. */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 810px;
+  --breakpoint-laptop: 1020.02px;
+  --breakpoint-desktop: 1200px;
+  --breakpoint-wide: 1600px;
+
+  --color-*: initial;
+  --color-ink: #000000;
+  --color-ink-soft: #090b0c;
+  --color-card: #08090a;
+  --color-panel: #121516;
+  --color-paper: #ffffff;
+  --color-mist: #c9d0d2; /* body text; hairlines are mist at 14–32% */
+  --color-title: #e5e9ea;
+  --color-bright: #ebf0f2;
+  --color-muted: #8d9496;
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fade: cubic-bezier(0.25, 0, 0, 1);
 
-  --gutter: 48px;
-  --page-max: 2560px;
+  --default-font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
 
-  --f-text: var(--font-text), "Inter", system-ui, sans-serif;
-  --f-headline: var(--font-headline), "Inter", system-ui, sans-serif;
-  --f-mono: var(--font-mono), ui-monospace, monospace;
-  --f-wordmark: var(--font-wordmark), var(--font-text), sans-serif;
-}
+  /* Upward shadow on the stacked Recent Work cards. */
+  --shadow-stack:
+    0 -0.8px 1.45px rgba(0, 0, 0, 0.01), 0 -1.9px 3.44px rgba(0, 0, 0, 0.01), 0 -3.49px 6.27px rgba(0, 0, 0, 0.02),
+    0 -5.79px 10.43px rgba(0, 0, 0, 0.04), 0 -9.36px 16.84px rgba(0, 0, 0, 0.06), 0 -15.32px 27.57px rgba(0, 0, 0, 0.1),
+    0 -26.38px 47.48px rgba(0, 0, 0, 0.18), 0 -48px 86.4px rgba(0, 0, 0, 0.32);
 
-@media (max-width: 1199.98px) {
-  :root { --gutter: 40px; }
-}
-@media (max-width: 809.98px) {
-  :root { --gutter: 24px; }
-}
+  --animate-menu-in: menu-in 0.35s var(--ease-out);
+  --animate-cue-dot: cue-dot 1.85s var(--ease-out) infinite;
+  --animate-tags-marquee: tags-marquee 28s linear infinite;
+  --animate-arrow-jump: arrow-jump 1.15s var(--ease-out) 0.72s 2;
+  --animate-arrow-jump-loop: arrow-jump 0.85s var(--ease-out) infinite;
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--ink);
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  background: var(--ink);
-  color: var(--text);
-  font-family: var(--f-text);
-  font-weight: 300;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  @keyframes menu-in {
+    from { opacity: 0; }
+  }
+  @keyframes cue-dot {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    75% { transform: translateY(15px); opacity: 1; }
+    100% { transform: translateY(18px); opacity: 0; }
+  }
+  @keyframes tags-marquee {
+    to { transform: translateX(-100%); }
+  }
+  @keyframes arrow-jump {
+    0%, 100% { transform: translateY(0); }
+    35% { transform: translateY(-6px); }
+    55% { transform: translateY(-1px); }
+    75% { transform: translateY(-4px); }
+  }
 }
 
-h1, h2, h3, p {
-  margin: 0;
-  font-weight: inherit;
+/* The --face-* variables come from next/font in app/layout.tsx. */
+@theme inline {
+  --font-sans: var(--face-text), "Inter", system-ui, sans-serif;
+  --font-headline: var(--face-headline), "Inter", system-ui, sans-serif;
+  --font-mono: var(--face-mono), ui-monospace, monospace;
+  --font-wordmark: var(--face-wordmark), var(--face-text), sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@custom-variant hocus (&:is(:hover, :focus-visible));
+/* Page state, set on <html> by ScrollEffects and SiteNav. */
+@custom-variant scrolled (html[data-scrolled] &);
+@custom-variant near-bottom (html[data-near-bottom] &);
+@custom-variant over-light (html[data-over-light]:not([data-menu-open]) &);
+/* Services dropdown opened over a light section. */
+@custom-variant menu-light (&:is([data-theme="light"], [data-theme="light"] *));
+
+@layer base {
+  html { line-height: normal; }
+  :focus-visible { outline: 2px solid var(--color-mist); outline-offset: 3px; }
 }
 
-img {
-  display: block;
-  max-width: 100%;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-}
-
-:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
-}
-
-.page-width {
-  width: 100%;
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-
-/* Small monospaced section label: "ABOUT US", "WHAT WE DO", ... */
-.eyebrow {
-  font-family: var(--f-mono);
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 1.2;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-@media (max-width: 809.98px) {
-  .eyebrow { font-size: 13px; }
-}
-
-/* ── Buttons: label rolls up on hover ── */
-.btn {
-  --btn-bg: var(--text);
-  --btn-fg: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  height: 48px;
-  padding: 0 24px;
-  border-radius: 8px;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  font-family: var(--f-text);
-  font-size: 14.94px;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: background-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
-}
-.btn:active { transform: scale(0.98); }
-.btn--dark { --btn-bg: var(--ink); --btn-fg: var(--paper); }
-.btn--sm { height: 38px; padding: 0 20px; font-size: 12px; }
-
-.roll {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  height: 1.2em;
-  line-height: 1.2;
-  overflow: hidden;
-}
-.roll > span {
-  display: block;
-  transition: transform 0.45s var(--ease-out);
-}
-a:hover .roll > span,
-button:hover .roll > span,
-.card:hover .roll > span {
-  transform: translateY(-100%);
-}
-
-@media (max-width: 809.98px) {
-  .btn { height: 40px; padding: 0 20px; font-size: 13.5px; }
-}
-
-/* ── Scroll reveal (see components/Reveal.tsx). Hidden only once JS has flagged <html>. ── */
+/* Scroll reveal (see components/ScrollEffects.tsx). Hidden only once JS has flagged <html>.
+   Outside a layer on purpose, so it wins over an element's own transition and transform classes. */
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(16px);
@@ -158,7 +104,6 @@ button:hover .roll > span,
   transform: none;
   filter: none;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] {
     opacity: 1;
@@ -166,81 +111,4 @@ button:hover .roll > span,
     filter: none;
     transition: none;
   }
-  .roll > span { transition: none; }
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-/* ── No visible page scrollbar: the page still scrolls, and the section dots show where you are ── */
-html { scrollbar-width: none; }
-html::-webkit-scrollbar { display: none; }
-
-/* ── Section dots: fixed on the right, the active one shows where you are ── */
-.section-dots {
-  position: fixed;
-  top: 50%;
-  right: 18px;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  transform: translateY(-50%);
-  /* White marks inverted against whatever is underneath, so they read on the dark page and the white CTA. */
-  mix-blend-mode: difference;
-}
-.section-dots__btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 5px 0 5px 8px;
-  border: 0;
-  background: none;
-  color: #fff;
-  cursor: pointer;
-}
-.section-dots__label {
-  font-family: var(--f-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateX(6px);
-  transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
-  pointer-events: none;
-}
-.section-dots__btn:hover .section-dots__label,
-.section-dots__btn:focus-visible .section-dots__label {
-  opacity: 0.9;
-  transform: none;
-}
-.section-dots__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #fff;
-  opacity: 0.35;
-  transition: height 0.3s var(--ease-out), opacity 0.3s ease;
-}
-.section-dots__btn:hover .section-dots__dot { opacity: 0.7; }
-.section-dots__btn[aria-current="true"] .section-dots__dot { height: 18px; opacity: 1; }
-.section-dots__btn:focus-visible { outline: none; }
-.section-dots__btn:focus-visible .section-dots__dot { box-shadow: 0 0 0 2px #fff; }
-@media (max-width: 809.98px) {
-  .section-dots { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .section-dots__label,
-  .section-dots__dot { transition: none; }
 }
